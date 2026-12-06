@@ -1,0 +1,15 @@
+/* Apuntes del Plan · portadas ilustradas (las dibuja herramientas/portadas.py).
+   Se enlaza desde las páginas de apuntes/ y desde index.html (tarjetas de la portada). */
+
+/* Tarjeta con imagen: la ilustración ocupa el borde superior y sustituye a la raya de color */
+.ap-card-img{padding-top:0}
+.ap-card-img::before{display:none}
+.ap-img{display:block;margin:0 -24px 8px;aspect-ratio:16/9;overflow:hidden;background:var(--ft,#F6F7F9);border-bottom:1px solid var(--linea,#E3E8EF)}
+.ap-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease,ease)}
+.ap-card-img:hover .ap-img img{transform:scale(1.03)}
+@media (prefers-reduced-motion:reduce){.ap-img img{transition:none}.ap-card-img:hover .ap-img img{transform:none}}
+
+/* Portada del artículo: 16:9, debajo de la entradilla */
+.art-portada{margin:28px 0 8px;border-radius:24px;overflow:hidden;aspect-ratio:16/9;background:var(--ft,#F6F7F9)}
+.art-portada img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:699px){.art-portada{margin-left:-4px;margin-right:-4px;border-radius:18px}}
