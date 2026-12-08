@@ -1,0 +1,124 @@
+/* Datos y condiciones (aviso legal, privacidad, cookies, condiciones, fuentes). Usa los tokens de estilos.css y la tipografía de artículo de sub.css */
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* cabecera de la página */
+.lg-top{padding:48px 0 0}
+.lg-top h1{font-size:34px;line-height:40px;letter-spacing:-.6px;margin-top:12px;max-width:760px}
+.lg-entrada{font-size:18px;line-height:28px;color:var(--suave);max-width:660px;margin-top:14px}
+.lg-meta{font-size:14px;color:var(--suave);margin-top:14px}
+@media (min-width:700px){.lg-top h1{font-size:46px;line-height:52px;letter-spacing:-1px}}
+
+/* las cinco páginas, como pestañas */
+.lg-paginas{margin-top:28px;border-bottom:1px solid var(--linea)}
+.lg-paginas ul{list-style:none;padding:0;margin:0 -24px;padding-inline:24px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.lg-paginas ul::-webkit-scrollbar{display:none}
+.lg-paginas a{display:flex;align-items:center;min-height:48px;padding:0 14px;white-space:nowrap;font-size:15px;color:var(--suave);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.lg-paginas a:hover{color:var(--tinta)}
+.lg-paginas a[aria-current=page]{color:var(--tinta);font-weight:500;border-bottom-color:var(--azul)}
+@media (min-width:700px){.lg-paginas ul{margin:0;padding:0}.lg-paginas a:first-child{padding-left:0}.lg-paginas li:first-child a{padding-left:0}}
+
+/* rejilla: índice lateral + texto */
+.lg-grid{display:grid;gap:0;padding:32px 0 80px}
+.lg-lado{display:none}
+.lg-art{min-width:0;max-width:720px}
+@media (min-width:1024px){
+  .lg-grid{grid-template-columns:232px minmax(0,1fr);column-gap:72px;padding-top:40px}
+  .lg-lado{display:block;position:sticky;top:calc(var(--cab) + 32px);align-self:start;max-height:calc(100vh - var(--cab) - 64px);overflow:auto}
+  .lg-indice-m{display:none}
+}
+.lg-lado-t{font-size:13px;line-height:18px;font-weight:500;color:var(--suave);margin-bottom:10px}
+.lg-indice{list-style:none;padding:0;margin:0;display:grid}
+.lg-indice a{display:block;padding:7px 0 7px 14px;font-size:14px;line-height:19px;color:var(--suave);text-decoration:none;border-left:2px solid var(--linea);transition:color .2s,border-color .2s}
+.lg-indice a:hover{color:var(--tinta)}
+.lg-indice a.activo{color:var(--tinta);font-weight:500;border-left-color:var(--azul)}
+@media (prefers-reduced-motion:reduce){.lg-indice a{transition:none}}
+
+/* índice plegable en móvil y tablet */
+.lg-indice-m{margin:20px 0 8px;border:1px solid var(--linea);border-radius:14px}
+.lg-indice-m summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;font-size:15px;font-weight:500}
+.lg-indice-m summary::-webkit-details-marker{display:none}
+.lg-indice-m summary:after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.lg-indice-m[open] summary:after{transform:rotate(-135deg) translateY(-2px)}
+.lg-indice-m .lg-indice{padding:0 16px 12px}
+
+/* «En pocas palabras»: lo único con color de marca */
+.lg-resumen{position:relative;padding:24px 24px 22px;border-radius:20px;background:var(--gris);overflow:hidden}
+.lg-resumen:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--marca)}
+.lg-resumen-t{font-size:15px;line-height:20px;font-weight:600}
+.lg-resumen ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.lg-resumen li{position:relative;padding-left:26px;font-size:17px;line-height:26px}
+.lg-resumen li:before{content:"";position:absolute;left:2px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--azul)}
+.lg-resumen li:nth-child(2):before{background:var(--agua)}
+.lg-resumen li:nth-child(3):before{background:var(--rosa)}
+.lg-resumen li:nth-child(4):before{background:var(--amar)}
+
+/* texto */
+.lg-cuerpo h2{scroll-margin-top:calc(var(--cab) + 20px);padding-top:8px}
+.lg-cuerpo h2:first-child{margin-top:36px}
+.lg-cuerpo li strong,.lg-cuerpo p strong{font-weight:500}
+.lg-cuerpo a{color:var(--azul-o)}
+
+/* datos del titular */
+.lg-datos{margin:8px 0 20px;display:grid;border-top:1px solid var(--linea)}
+.lg-datos div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.lg-datos dt{color:var(--suave);font-size:15px}
+.lg-datos dd{margin:0}
+
+/* tablas: en móvil, cada fila es una ficha */
+.lg-tabla-env{margin:8px 0 22px;overflow-x:auto}
+.lg-tabla{width:100%;border-collapse:collapse;font-size:15px;line-height:22px}
+.lg-tabla th,.lg-tabla td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--linea)}
+.lg-tabla thead th{font-size:13px;line-height:18px;font-weight:500;color:var(--suave);border-bottom:1.5px solid var(--tinta)}
+.lg-tabla tbody th{font-weight:500;min-width:140px}
+.lg-tabla code{font-size:.88em}
+@media (max-width:640px){
+  .lg-tabla thead{display:none}
+  .lg-tabla,.lg-tabla tbody,.lg-tabla tr,.lg-tabla th,.lg-tabla td{display:block}
+  .lg-tabla tr{padding:14px 0;border-bottom:1px solid var(--linea)}
+  .lg-tabla tbody th{font-size:16px;border:0;padding:0 0 6px}
+  .lg-tabla td{border:0;padding:4px 0}
+  .lg-tabla td:before{content:attr(data-et);display:block;font-size:13px;line-height:18px;color:var(--suave)}
+}
+
+/* tres vías */
+.lg-vias{display:grid;gap:12px;margin:8px 0 18px}
+@media (min-width:700px){.lg-vias{grid-template-columns:repeat(3,1fr)}}
+.lg-via{padding:18px;border-radius:16px;background:var(--vt);font-size:15px;line-height:23px}
+.lg-via p{margin:0}
+.lg-via-t{font-weight:600;font-size:17px;line-height:22px;color:var(--vo);margin-bottom:6px!important}
+.v-agua{--vt:var(--agua-t);--vo:var(--agua-o)}.v-azul{--vt:var(--azul-t);--vo:var(--azul-o)}.v-rosa{--vt:var(--rosa-t);--vo:var(--rosa-o)}
+
+/* pasos */
+.lg-pasos{list-style:none;padding:0!important;margin:8px 0 20px;counter-reset:p;display:grid}
+.lg-pasos li{counter-increment:p;position:relative;padding:0 0 18px 44px;margin:0!important}
+.lg-pasos li:before{content:counter(p);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--azul-t);color:var(--azul-o);font-weight:600;font-size:14px}
+.lg-pasos li:not(:last-child):after{content:"";position:absolute;left:14.5px;top:36px;bottom:4px;width:1px;background:var(--linea)}
+.lg-pasos li.pago:before{background:var(--amar);color:var(--noche)}
+.lg-pasos b{font-weight:500}
+
+/* derechos */
+.lg-derechos{columns:1}
+@media (min-width:700px){.lg-derechos{columns:2;column-gap:32px}.lg-derechos li{break-inside:avoid}}
+
+/* fuentes: una ficha por pieza */
+.lg-piezas{display:grid;gap:14px;margin:8px 0 20px}
+.lg-pieza{position:relative;padding:20px 20px 16px 24px;border-radius:16px;border:1px solid var(--linea);background:#fff;font-size:15px;line-height:23px}
+.lg-pieza:before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:var(--fc)}
+.lg-pieza p{margin:0}
+.lg-pieza-cab{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
+.lg-cuerpo .lg-pieza h3{margin:0;font-size:18px;line-height:24px}
+.lg-pieza-ref{font-size:20px;line-height:26px;font-weight:500;color:var(--fo);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lg-pieza-nivel{font-size:13px;line-height:18px;color:var(--suave);margin:2px 0 8px!important}
+.lg-f{list-style:none;padding:10px 0 0!important;margin:12px 0 0!important;border-top:1px solid var(--linea);display:grid;gap:4px;font-size:14px;line-height:21px}
+.lg-f li{margin:0!important}
+.lg-f:empty{display:none}
+.lg-f-fecha{color:var(--suave)}
+
+/* cierre */
+.lg-dudas{margin-top:48px;padding:24px;border-radius:20px;background:var(--noche);color:#C9D0DC;font-size:16px;line-height:25px}
+.lg-dudas-t{color:#fff;font-size:20px;line-height:26px;font-weight:500;margin-bottom:6px}
+
+/* pie con tres columnas también aquí */
+@media (min-width:900px){.lg-pie .pie-in{grid-template-columns:2fr 1fr 1fr}}
+.lg-tabla td:last-child{white-space:nowrap}
+@media (max-width:640px){.lg-tabla td:last-child{white-space:normal}}

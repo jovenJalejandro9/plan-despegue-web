@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="estilos.css">
 <link rel="stylesheet" href="sub.css">
 <link rel="stylesheet" href="apuntes/apuntes.css">
+<link rel="stylesheet" href="nl.css">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -197,6 +198,17 @@
     </div>
     <div class="ap-grid"><!-- apuntes:inicio --><a class="ap-card ap-card-img f-google" href="apuntes/un-47-convence-mas-que-un-5.html"><span class="ap-img"><img src="apuntes/img/un-47-convence-mas-que-un-5-800.webp" srcset="apuntes/img/un-47-convence-mas-que-un-5-800.webp 800w, apuntes/img/un-47-convence-mas-que-un-5-1600.webp 1600w" sizes="(min-width:1080px) 380px, (min-width:700px) 50vw, 100vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></span><span class="ap-fr">En Google</span><h3>Por qué un 4,7 puede convencer más que un 5,0</h3><p>En un estudio de la Universidad Northwestern, la probabilidad de compra solía llegar a su punto más alto con notas de entre 4,0 y 4,7 estrellas, y bajaba al acercarse al 5,0. La nota perfecta hace sospechar.</p><span class="ap-mas">2 min de lectura <span aria-hidden="true">→</span></span></a><a class="ap-card ap-card-img f-web" href="apuntes/primera-pantalla-del-movil.html"><span class="ap-img"><img src="apuntes/img/primera-pantalla-del-movil-800.webp" srcset="apuntes/img/primera-pantalla-del-movil-800.webp 800w, apuntes/img/primera-pantalla-del-movil-1600.webp 1600w" sizes="(min-width:1080px) 380px, (min-width:700px) 50vw, 100vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></span><span class="ap-fr">En tu web</span><h3>En tu web, lo que se ve sin bajar se lleva el 57 % de la mirada</h3><p>Nielsen Norman Group siguió la mirada de 120 personas en webs reales: el 57 % del tiempo se fue en lo que se ve al abrir, sin desplazarse. El estudio es de ordenador; en el móvil, arriba cabe todavía menos.</p><span class="ap-mas">2 min de lectura <span aria-hidden="true">→</span></span></a><a class="ap-card ap-card-img f-web" href="apuntes/whatsapp-con-mensaje-escrito.html"><span class="ap-img"><img src="apuntes/img/whatsapp-con-mensaje-escrito-800.webp" srcset="apuntes/img/whatsapp-con-mensaje-escrito-800.webp 800w, apuntes/img/whatsapp-con-mensaje-escrito-1600.webp 1600w" sizes="(min-width:1080px) 380px, (min-width:700px) 50vw, 100vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></span><span class="ap-fr">En tu web</span><h3>Tu enlace de WhatsApp puede llevar el mensaje ya escrito</h3><p>El cliente pulsa, se abre tu chat aunque no tenga tu número guardado y el mensaje ya está escrito: solo le queda enviarlo. Y WhatsApp lo usa de forma habitual el 94,6 % de quienes navegan por internet en España, según la CNMC.</p><span class="ap-mas">2 min de lectura <span aria-hidden="true">→</span></span></a><!-- apuntes:fin --></div>
     <p class="ap-todos"><a class="btn-texto" href="apuntes/">Ver los 12 apuntes <span aria-hidden="true">→</span></a></p>
+    <div class="nl" id="newsletter">
+      <h3>Recíbelos cada mes en tu correo</h3>
+      <p>Un correo al mes con los apuntes nuevos. Sin publicidad y te das de baja con un clic.</p>
+      <form data-nl="web-apuntes" novalidate>
+        <label class="nl-trampa" aria-hidden="true">No rellenar<input name="web" tabindex="-1" autocomplete="off"></label>
+        <input type="email" name="email" placeholder="tu@correo.com" autocomplete="email" required aria-label="Tu correo">
+        <button class="btn" type="submit">Apuntarme</button>
+      </form>
+      <div class="nl-msg" role="status" aria-live="polite"></div>
+      <small>Usamos tu correo solo para enviarte los Apuntes. Más en la <a href="legal/privacidad.html">política de privacidad</a>.</small>
+    </div>
   </div>
 </section>
 
@@ -241,5 +253,6 @@
 <script src="rellenar.js"></script>
 <script src="notas.js"></script>
 <script src="revision.js"></script>
+<script src="nl.js" defer></script>
 </body>
 </html>
