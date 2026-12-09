@@ -1,0 +1,32 @@
+body{background:var(--gris)}
+.ct-cab{background:#fff;border-bottom:1px solid var(--linea);padding:40px 0 22px;position:sticky;top:0;z-index:20}
+.ct-cab h1{font-size:34px;line-height:40px;letter-spacing:-.6px;margin-top:8px}
+.ct-sub{margin-top:8px;color:var(--suave);max-width:46em}
+.ct-barra{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+#cuenta{font-weight:500;margin-right:8px}
+.ct-sec{margin:44px 0 0}
+.ct-sec h2{font-size:24px;line-height:30px;display:flex;align-items:center;gap:10px}
+.ct-sec h2 i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.ct-sec>p{color:var(--suave);margin-top:4px}
+.ct-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:18px}
+.ct-av{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.ct-it{position:relative;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--linea);cursor:pointer;transition:box-shadow .2s var(--ease)}
+.ct-it:hover{box-shadow:0 0 0 1.5px #C9D3F7}
+.ct-it:has(input:checked){box-shadow:0 0 0 2px var(--azul),0 14px 30px -18px rgba(58,91,255,.5)}
+.ct-vis{display:grid;place-items:center;min-height:200px;padding:14px;border-radius:12px;background:linear-gradient(180deg,#F3F5F9,#fff)}
+.ct-av .ct-vis{min-height:96px}
+.ct-pie{display:flex;align-items:center;gap:10px;font-size:14px;line-height:20px}
+.ct-pie input{width:20px;height:20px;accent-color:var(--azul);flex:0 0 auto}
+.ct-pie b{font-weight:500}
+.ct-pie small{display:block;color:var(--suave);font-size:12px}
+/* las piezas fuera del mapa: quietas y en su sitio */
+.ct-vis .pz{position:relative;left:auto;top:auto;translate:none;rotate:0deg;opacity:1;transform:none;filter:none;width:var(--w)}
+.ct-vis .pz-obj{animation:none}
+.ct-vis .av-n{position:relative;opacity:1;transform:none}
+.ct-ok{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--tinta);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .3s;z-index:50}
+.ct-ok.ve{opacity:1}
+.ct-vis{overflow:hidden}
+.ct-vis .pz-web{width:100%!important}
+.ct-vis .pz{max-width:100%}
+@media (max-width:700px){.ct-cab{position:relative}.ct-barra{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:12px 16px;margin:0;box-shadow:0 -1px 0 var(--linea);z-index:30}body{padding-bottom:110px}}
+.ct-vis .tj-r{display:none}.ct-vis .tj-g{transform:none!important;animation:none!important}

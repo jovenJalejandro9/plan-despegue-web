@@ -1,0 +1,243 @@
+/* Versión N · «El camino de un cliente» (sirve en n.html, completa.html y negocio-local: todo cuelga de .op-n) */
+
+/* ===== La escena va a sangre: todo el ancho del hero, nunca la caja de 1240 (eso cortaba el mapa) ===== */
+.op-n .r4 .mp-in{position:static}
+.op-n .r4 .mp-mapa{position:absolute;inset:0;z-index:1;margin:0;height:auto;flex:none;order:0}
+.op-n .r4 .mp-txt{position:relative;z-index:4}
+.op-n .n-escena{position:absolute;inset:0;overflow:hidden}
+.n-ancla{--k:1;position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+.n-ancla .pz{translate:-50% -100%}
+.n-ancla .pz:before{display:none}
+.n-ancla .pz-obj{animation:none}
+.op-n .av-capa{z-index:60}
+.op-n .pz-marca .pz-obj{box-shadow:0 0 0 1px rgba(16,34,58,.06),0 2px 4px rgba(16,34,58,.08),0 50px 70px -36px rgba(16,34,58,.45)}
+
+/* Web de escritorio: solo la web, sin barra de navegador ni marco; esquinas suaves y la sombra de contacto de las demás piezas */
+.pz-web{--w:460px}
+.pz-web .pz-obj{--rad:10px;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(16,34,58,.08),0 2px 4px rgba(16,34,58,.08),0 40px 64px -32px rgba(16,34,58,.55)}
+.pz-web .pz-obj img{display:block;width:100%;height:auto;aspect-ratio:902/558}
+@media (max-width:899px){.pz-web .pz-obj{--rad:7px;border-radius:7px}}
+
+/* indicador y texto */
+@media (min-width:900px){
+  .op-n .r4-baja{left:max(32px,calc((100% - 1240px)/2));translate:0 0;flex-direction:row;gap:12px;bottom:22px;padding:6px 0}
+  .op-n .r4-baja.ido{translate:0 10px}
+  .op-n .r4 .mp-txt:before{content:"";position:absolute;inset:-60px -40px -60px -200px;background:radial-gradient(closest-side,rgba(255,255,255,.92),rgba(255,255,255,.7) 60%,rgba(255,255,255,0));z-index:-1;pointer-events:none}
+}
+@media (max-width:899px){
+  .op-n .r4-baja{left:20px;translate:0 0;flex-direction:row;gap:8px;bottom:12px;padding:4px 0}
+  .op-n .r4-baja.ido{translate:0 10px}
+  .op-n .r4-baja i{width:16px;height:24px}
+  .op-n .r4-baja i:before{top:5px;height:7px}
+}
+
+/* ===== Intro: el logo se construye sobre el mapa grande y todo se recoloca en una sola coreografía =====
+   El titular está en el DOM y pintado desde el primer momento (debajo de un velo): es el LCP. */
+.op-n:not(.n-hecho) .r4 .mp-mapa,.op-n.n-sale:not(.n-hecho) .r4 .mp-mapa{z-index:6}
+.op-n:not(.n-hecho) .r4 .mp-txt:after,.op-n.n-sale:not(.n-hecho) .r4 .mp-txt:after{content:"";position:absolute;inset:-40px -40px -80px -60px;background:#fff;z-index:5;pointer-events:none;transition:opacity .55s cubic-bezier(.16,1,.3,1) calc(var(--n-dur,1300ms) * .5)}
+.op-n.n-sale:not(.n-hecho) .r4 .mp-txt:after{opacity:0}
+.op-n:not(.n-hecho) .r4 .mp-txt>*,.op-n.n-sale:not(.n-hecho) .r4 .mp-txt>*{transform:translateY(34px);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.op-n.n-sale:not(.n-hecho) .r4 .mp-txt>*{transform:none}
+.op-n.n-sale:not(.n-hecho) .r4 .mp-txt>:nth-child(1){transition-delay:calc(var(--n-dur,1300ms) * .5)}
+.op-n.n-sale:not(.n-hecho) .r4 .mp-txt>:nth-child(2){transition-delay:calc(var(--n-dur,1300ms) * .56)}
+.op-n.n-sale:not(.n-hecho) .r4 .mp-txt>:nth-child(3){transition-delay:calc(var(--n-dur,1300ms) * .64)}
+.op-n.n-sale:not(.n-hecho) .r4 .mp-txt>:nth-child(4){transition-delay:calc(var(--n-dur,1300ms) * .7)}
+.op-n.n-sale:not(.n-hecho) .r4 .mp-txt>:nth-child(5){transition-delay:calc(var(--n-dur,1300ms) * .75)}
+.op-n:not(.n-hecho) .r4 .r4-baja,.op-n:not(.n-hecho) .r4 .mp-pausa{opacity:0;transition:opacity .6s}
+.op-n.n-sale:not(.n-hecho) .r4 .r4-baja,.op-n.n-sale:not(.n-hecho) .r4 .mp-pausa{opacity:1;transition:opacity .8s .9s}
+/* red de seguridad: sin JS (o si algo falla) el velo se va solo */
+.op-n:not(.n-hecho) .r4 .mp-txt:after{animation:n-velo .01s 6s forwards}
+.op-n:not(.n-hecho) .r4 .mp-txt>*{animation:n-velo-t .01s 6s forwards}
+/* con la coreografía de n.js el velo y el desplazamiento de CSS se apagan: el texto lo entra n.js cuando el logo ya ha pasado */
+.n-coreo .r4 .mp-txt:after{opacity:0!important;transition:none!important}
+.n-coreo .r4 .mp-txt>*{transition:none!important}
+@keyframes n-velo{to{opacity:0}}
+@keyframes n-velo-t{to{transform:none}}
+@media (prefers-reduced-motion:reduce){.op-n:not(.n-hecho) .r4 .mp-txt:after{display:none}.op-n:not(.n-hecho) .r4 .mp-txt>*{transform:none}}
+
+.ni{position:absolute;inset:0;bottom:auto;height:min(100%,calc(100svh - var(--arriba)));z-index:8;pointer-events:none;display:grid;place-items:center}
+.ni-c{position:relative;display:grid;justify-items:center;gap:24px;padding:40px 56px;translate:0 -4%}
+.ni-c:before{content:"";position:absolute;inset:-55% -22%;background:radial-gradient(closest-side,rgba(255,255,255,.97),rgba(255,255,255,.9) 50%,rgba(255,255,255,0));z-index:-1;transition:opacity .6s}
+/* el logo: «PD» y, entre la P y la D, se abren «lan» y «espegue» */
+.ni-logo{position:relative;display:flex;align-items:baseline;font:500 clamp(48px,6.6vw,100px)/1.1 var(--f);letter-spacing:-.01em;color:var(--tinta);white-space:nowrap;font-variation-settings:"opsz" 144}
+.ni-logo:not(.ok){visibility:hidden}
+.ni-logo>span{display:inline-block;will-change:transform}
+.ni-lan,.ni-esp{white-space:pre;will-change:transform,clip-path}
+.ni-lema{font:400 clamp(18px,1.75vw,26px)/1.4 var(--f);color:var(--suave);text-align:center;letter-spacing:-.005em;max-width:27em;text-wrap:balance}
+.ni-lema b{font-weight:600;color:var(--tinta)}
+.ni-lema span{display:inline-block;opacity:0;transform:translateY(12px);filter:blur(4px)}
+.ni.va .ni-lema span{opacity:1;transform:none;filter:none;transition:opacity .7s ease,transform 1s cubic-bezier(.16,1,.3,1),filter .7s ease;transition-delay:calc(var(--i) * 40ms + 1.55s)}
+.ni.fuera .ni-lema,.ni.fuera .ni-c:before{opacity:0;transform:translateY(-10px);transition:opacity .45s ease,transform .6s ease}
+@media (max-width:899px){.ni-c{gap:16px;padding:24px 18px;translate:0 -10%}.ni-c:before{inset:-30% -6%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.75) 55%,rgba(255,255,255,0))}.ni-logo{font-size:clamp(40px,11.4vw,56px)}.ni-lema{font-size:16.5px;max-width:20em}}
+/* durante la intro el hueco del logo en la cabecera está vacío: lo ocupa el logo que llega volando */
+.op-n:not(.n-hecho):not(.n-logo) .cab .logo{visibility:hidden}
+
+/* ===== Disposiciones del banner (?d=1…4; la 1 es la de arriba) ===== */
+@media (min-width:900px){
+  /* 2 · texto centrado arriba y el mapa grande debajo */
+  .r4:is(.n-d2 *,[data-n-disp="2"]){height:max(760px,calc(100svh - var(--arriba) + clamp(200px,26vw,400px)))}
+  .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-in{align-items:flex-start;justify-content:center;padding-top:clamp(16px,4vh,56px)}
+  .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt{width:min(100%,1000px);text-align:center}
+  .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt .acciones{justify-content:center;margin-top:22px}
+  .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt h1{font-size:clamp(34px,3.2vw,54px);line-height:1.08;text-wrap:balance;max-width:20em;margin-inline:auto}
+  .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-pie{display:none}
+  .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt .entrada{max-width:38em;margin-inline:auto;text-wrap:balance}
+  /* el hero puede ser más alto que la pantalla (el mapa sigue con el scroll): el indicador y la pausa, en el primer pantallazo */
+  .r4:is(.n-d2 *,[data-n-disp="2"]) .r4-baja{bottom:auto;top:calc(100svh - var(--arriba) - 62px)}
+  .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-pausa{bottom:auto;top:calc(100svh - var(--arriba) - 64px)}
+  .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt:before{inset:-60px -160px -40px}
+  /* 3 · mapa a la izquierda, texto a la derecha */
+  .n-d3 .r4 .mp-in{justify-content:flex-end}
+  .n-d3 .r4 .mp-txt{width:min(40%,500px)}
+  .n-d3 .r4 .mp-txt:before{inset:-60px -200px -60px -40px}
+  .n-d3 .r4-baja{left:auto;right:max(32px,calc((100% - 1240px)/2) + 0px);right:max(32px,calc((100% - 1240px)/2))}
+  .n-d3 .r4 .mp-pausa{right:auto;left:24px}
+  /* 4 · texto abajo a la izquierda, sobre el mapa a pantalla completa (estilo Apple) */
+  .n-d4 .r4 .mp-in{align-items:flex-end;padding-bottom:76px}
+  .n-d4 .r4 .mp-txt{width:min(46%,600px)}
+  .n-d4 .r4 .mp-txt h1{font-size:clamp(36px,3.3vw,52px);line-height:1.08}
+  .n-d4 .r4 .mp-pie{display:none}
+  .n-d4 .r4 .mp-txt:before{inset:-120px -120px -80px -220px}
+}
+@media (max-width:899px){
+  .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt{text-align:center}
+  .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt .ante-plan a{justify-content:center}
+  .n-d4 .r4 .mp-in{justify-content:flex-end;padding-bottom:42px}
+  .n-d4 .r4 .mp-txt{background:linear-gradient(rgba(255,255,255,0),#fff 34px);padding-top:30px}
+}
+/* selector de disposición: solo en maqueta */
+.n-disp{position:fixed;left:50%;translate:-50% 0;bottom:14px;z-index:90;display:flex;align-items:center;gap:4px;padding:5px 6px 5px 12px;border-radius:999px;background:rgba(16,34,58,.86);backdrop-filter:blur(8px);font:500 11px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7);box-shadow:0 8px 24px -10px rgba(16,34,58,.5)}
+.n-disp span{margin-right:6px}
+.n-disp a{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;text-decoration:none;font-size:12px;letter-spacing:0}
+.n-disp a:hover{background:rgba(255,255,255,.14)}
+.n-disp a[aria-current]{background:#fff;color:var(--tinta)}
+
+/* avisos pequeños (constelación y oleada) y sin desenfoque de fondo: hay varios a la vez */
+.op-n .n-avisos .av-n{-webkit-backdrop-filter:none;backdrop-filter:none}
+.op-n .av.n-peq .av-n{gap:9px;padding:7px 13px 7px 7px;border-radius:14px}
+.op-n .av.n-peq .av-i{flex-basis:30px;height:30px;border-radius:9px}
+.op-n .av.n-peq .av-i svg{width:16px;height:16px}
+.op-n .av.n-peq .av-t em{font-size:10.5px;line-height:13px}
+.op-n .av.n-peq .av-t b{font-size:13.5px;line-height:17px}
+.op-n .av.n-peq .av-t small{font-size:11.5px;line-height:15px}
+.n-disp i{width:1px;height:16px;background:rgba(255,255,255,.25);margin:0 6px 0 4px}
+.op-n .n-capa .pz[data-entra].sale{transition:opacity .5s cubic-bezier(.4,0,.2,1),transform .55s cubic-bezier(.4,0,.2,1),filter .5s ease;transform:translateY(-6px) scale(.98);filter:blur(1.5px)}
+
+/* Hero de negocio-local: pastilla «En marcha», cifras vivas y barra (crece con transform, sin mover el layout) */
+.n-marcha{letter-spacing:0;text-transform:none;font-size:14px;line-height:20px}
+.n-marcha a{display:inline-flex;align-items:center;gap:9px;padding:5px 13px 5px 11px;border-radius:999px;background:#E8F7EE;color:var(--tinta);text-decoration:none;font-weight:500}
+.n-late{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:#12A150}
+.n-late:after{content:"";position:absolute;inset:0;border-radius:50%;background:#12A150;animation:n-late 1.9s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes n-late{from{transform:scale(1);opacity:.6}to{transform:scale(3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.n-late:after{animation:none;opacity:0}}
+.n-quieto .n-late:after{animation:none;opacity:0}
+.n-vivo{width:min(100%,420px);margin:18px auto 0}
+.n-vivo-t{margin:0;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+.n-vivo-c{margin:0 0 9px;font-size:16px;line-height:24px;color:var(--tinta)}
+.n-vivo-c b{font-weight:700;font-variant-numeric:tabular-nums}.n-vivo-c .n-num{display:inline-block;min-width:2ch;text-align:right}
+.n-barra{height:4px;border-radius:4px;background:#E7EBF2;overflow:hidden}
+.n-barra i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(var(--v,.7294));background:var(--marca);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.n-vivo.n-cero .n-barra i{transform:scaleX(0);transition:none}
+.mp-txt .n-vivo + .acciones{margin-top:22px}
+@media (max-width:899px){.n-vivo{margin-top:14px}.n-vivo-c{font-size:15px;line-height:22px}.n-marcha{font-size:13px}}
+
+/* d2 en móvil: el hero pasa del primer pantallazo para que el mapa vaya a todo lo ancho; indicador y pausa, en el primer pantallazo */
+@media (max-width:899px){
+  .r4:is(.n-d2 *,[data-n-disp="2"]){height:calc(100svh - var(--arriba) + 150px)}
+  .r4:is(.n-d2 *,[data-n-disp="2"]) .r4-baja{bottom:auto;top:calc(100svh - var(--arriba) - 74px);left:50%;translate:-50% 0}
+  .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-pausa{bottom:auto;top:calc(100svh - var(--arriba) - 58px)}
+}
+
+/* Maqueta: «Ver la entrada otra vez», junto al botón de pausa (oculto con ?limpio: solo se crea en maqueta) */
+.n-otra{position:absolute;z-index:8;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:var(--suave);box-shadow:0 0 0 1px rgba(16,34,58,.1),0 2px 6px rgba(16,34,58,.08);cursor:pointer;right:70px;bottom:22px}
+.n-otra:hover{color:var(--tinta)}
+.n-otra:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+.r4:is(.n-d2 *,[data-n-disp="2"]) .n-otra{bottom:auto;top:calc(100svh - var(--arriba) - 64px)}
+@media (max-width:899px){.n-otra{right:62px;bottom:14px}.r4:is(.n-d2 *,[data-n-disp="2"]) .n-otra{top:calc(100svh - var(--arriba) - 58px)}}
+.op-n:not(.n-hecho):not(.n-sale) .n-otra{opacity:.6}
+
+/* Titular: el municipio con un degradado de marca contenido (azul → rosa), con color sólido de respaldo; el punto, fuera */
+.n-grad{color:var(--azul-o)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .n-grad{background:linear-gradient(95deg,#00A693 0%,#3A5BFF 48%,#FF2E88 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.1em;margin-bottom:-.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+}
+.n-vivo{width:min(100%,560px)}
+.n-vivo-c{text-wrap:balance}
+.r4:is(.n-d2 *,[data-n-disp="2"]) .r4-baja{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.ni:not(.lista) .ni-c{visibility:hidden}
+
+/* Cuenta atrás del cierre, discreta: cifras tabulares de ancho fijo (no se mueve), peso normal, color suave; segundos aún más tenues */
+/* sin la tira de arriba (negocio-local), lo de arriba es solo la cabecera: el valor por defecto ya coincide (sin salto al medir) */
+:root:not(:has(#tira)){--arriba:65px}
+@media (max-width:899px){:root:not(:has(#tira)){--arriba:57px}}
+@media (min-width:900px){.n-vivo{width:fit-content;max-width:100%}.n-vivo-c{white-space:nowrap}}
+.ante-dl{font-size:24px;display:inline-flex;align-items:center;justify-content:center}.ante-dl svg{width:auto!important;height:1em!important}
+
+/* Cuenta atrás: bloque protagonista en azul noche con dígitos en fichas de alto contraste */
+.n-plazo{padding:56px 0 64px;box-sizing:border-box}
+.n-plazo-caja{position:relative;overflow:hidden;border-radius:28px;padding:38px 20px 36px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 0%,rgba(58,91,255,.26),transparent 62%),radial-gradient(circle at 82% 100%,rgba(49,210,190,.16),transparent 52%),var(--noche);box-shadow:0 28px 60px -28px rgba(14,18,32,.55),inset 0 0 0 1px rgba(255,255,255,.08)}
+.n-plazo-caja:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--marca)}
+.n-plazo-vivo{display:inline-flex;align-items:center;gap:9px;margin:0;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font:500 13px/18px var(--f);letter-spacing:.03em;color:#E8EEF6}
+.n-plazo-vivo i{width:8px;height:8px;border-radius:50%;background:var(--agua);box-shadow:0 0 0 4px rgba(49,210,190,.22);animation:nl-pulso 2.2s ease-in-out infinite}
+@keyframes nl-pulso{0%,100%{box-shadow:0 0 0 3px rgba(49,210,190,.22)}50%{box-shadow:0 0 0 7px rgba(49,210,190,.06)}}
+.n-plazo-r{margin:18px 0 0;font:500 22px/28px var(--f);letter-spacing:-.02em;color:#fff}
+.n-plazo-c{display:flex;justify-content:center;align-items:center;gap:6px;margin:26px auto 0;max-width:740px}
+.n-plazo-u{flex:1 1 0;min-width:0;max-width:154px;display:flex;flex-direction:column;align-items:center;padding:18px 8px 15px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.08)}
+.n-plazo-u b{display:block;font:600 clamp(30px,8vw,72px)/1 var(--f);font-variant-numeric:tabular-nums;font-feature-settings:"tnum";letter-spacing:-.03em;color:#fff}
+.n-plazo-u span{margin-top:9px;font:500 11px/14px var(--f);letter-spacing:.12em;text-transform:uppercase;color:#9BB0C9}
+.n-plazo-sep{font:500 clamp(22px,5vw,44px)/1 var(--f);font-style:normal;color:rgba(255,255,255,.28);transform:translateY(-10px);user-select:none}
+.n-plazo-s{background:rgba(49,210,190,.10);box-shadow:inset 0 1px 0 rgba(49,210,190,.35),inset 0 0 0 1px rgba(49,210,190,.24)}
+.n-plazo-s b{color:var(--agua)}
+.n-plazo-s span{color:rgba(49,210,190,.85)}
+.n-plazo-f{margin:24px 0 0;font-size:15px;line-height:23px;color:#AEBBD0;text-wrap:balance}
+.n-plazo-f span{color:var(--amar);font-weight:600}
+@media (min-width:900px){
+  .n-plazo{padding:88px 0 96px}
+  .n-plazo-caja{border-radius:36px;padding:56px 48px 52px}
+  .n-plazo-vivo{font-size:14px;padding:7px 16px}
+  .n-plazo-r{margin-top:22px;font-size:32px;line-height:38px}
+  .n-plazo-c{gap:14px;margin-top:34px}
+  .n-plazo-u{padding:26px 14px 20px;border-radius:22px}
+  .n-plazo-u span{margin-top:12px;font-size:13px;line-height:16px}
+  .n-plazo-sep{transform:translateY(-13px)}
+  .n-plazo-f{margin-top:32px;font-size:17px;line-height:26px}
+}
+@media (max-width:479px){.n-plazo-sep{display:none}.n-plazo-c{gap:8px}}
+@media (prefers-reduced-motion:reduce){.n-plazo-vivo i{animation:none}}
+
+/* ===== Escala del hero de negocio-local (estudio/GOOGLE.md, regla 9 y 22) =====
+   H1 36/44 a 390 → 64/72 desde 1280 · entrada 16/24 → 18/28 · pastilla 15–16 · botón píldora 16/500 de 48–50 de alto.
+   Solo en la disposición 2 (la de negocio-local): no toca otros botones ni otras portadas. */
+.r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt h1{font-size:clamp(36px,calc(23.73px + 3.146vw),64px);line-height:1.125;font-weight:500;letter-spacing:-.03125em;max-width:840px;margin-inline:auto;text-wrap:balance}
+.r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt h1 .n-br{display:block}
+.r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt .entrada{font-size:18px;line-height:28px;max-width:840px;margin-inline:auto;text-wrap:balance}
+.r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt .ante-plan{font-size:16px;line-height:24px}
+.r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt .acciones .btn{min-height:50px;padding:12px 24px;font-size:16px;line-height:22px;font-weight:500;border-radius:999px}
+@media (max-width:899px){
+  .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt h1{line-height:1.2223;letter-spacing:-.025em;margin-top:12px}
+  .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt .entrada{font-size:16px;line-height:24px;margin-top:12px}
+  .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt .ante-plan{font-size:15px;line-height:22px}
+  .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt .acciones{gap:10px}
+  .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt .acciones .btn{min-height:48px;padding:12px 18px}
+}
+
+/* Entrada NÍTIDA de las piezas del mapa: sin desenfoque, sin escalas de entrada (despliega/rebote rasterizaban a escala pequeña
+   y luego estiraban la textura), sin will-change. Solo opacidad; el desplazamiento corto lo pone n.js en el ancla. */
+.op-n .n-capa .pz,.op-n .n-capa .pz[data-entra],.op-n .n-capa .pz[data-entra].ve,.op-n .n-capa .pz[data-entra].sale{filter:none!important;animation:none!important;transform:none!important;will-change:auto}
+.op-n .n-capa .pz[data-entra]{opacity:0;transition:opacity .32s cubic-bezier(.2,.7,.3,1)}
+.op-n .n-capa .pz[data-entra].ve{opacity:1}
+.op-n .n-capa .pz[data-entra].sale{opacity:0;transition:opacity .45s cubic-bezier(.4,0,.2,1)}
+
+/* Micro-efectos de las piezas (n.js, FX): transición real en vídeo ultraligero de su web, o el «me gusta» del post.
+   Carga bajo demanda, pausa fuera de pantalla y se oculta con reduced-motion. */
+.n-capa .pz-web .pz-obj,.n-capa .pz-movil .mv-p{position:relative}
+.n-capa .pz-obj video.fx-vid,.n-capa .mv-p video.fx-vid{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:top center;opacity:0;pointer-events:none;transition:opacity .12s ease-out}
+.n-capa video.fx-vid.fx-on{opacity:1}
+.n-capa .pz-obj img.fx-capa,.n-capa .mv-p img.fx-capa{position:absolute;display:block;max-width:none;aspect-ratio:auto;opacity:0;pointer-events:none;
+  transition:opacity .75s cubic-bezier(.45,0,.2,1)}
+.n-capa img.fx-capa.fx-on{opacity:1}
+.n-capa .fx-like{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;margin:-15% 0 0 -15%;opacity:0;pointer-events:none}
+.n-capa .fx-like svg{display:block;width:100%;height:100%;fill:#fff;filter:drop-shadow(0 4px 14px rgba(0,0,0,.28))}
+.n-capa .fx-like.fx-on{animation:fx-like .85s cubic-bezier(.2,.8,.25,1) both}
+@keyframes fx-like{0%{opacity:0;transform:scale(.6)}22%{opacity:.95;transform:scale(1.06)}38%{transform:scale(.98)}62%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.n-capa .fx-capa,.n-capa .fx-vid,.n-capa .fx-like{display:none}}

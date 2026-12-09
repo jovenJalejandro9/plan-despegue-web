@@ -5,24 +5,27 @@
    Los dos se pintan en rosa, numerados, y bloquean ?limpio. */
 window.PD = {
   /* El nombre de la acción vive en una sola constante (DIRECCION §2: se valida en el panel) */
-  accion: { corto: 'Despegue 2026', largo: 'Despegue 2026', cierreISO: '2027-01-31T23:59:59+01:00' },
+  accion: { corto: 'Despegue Negocio Local', largo: 'Despegue Negocio Local', cierreISO: '2026-12-31T23:59:59+01:00' },
 
-  /* El Plan crece: lo que entra con la suscripción (precio sin cerrar, Alex 6-dic) */
-  crece: { t: 'Y el Plan crece.', d: 'Cada temporada añadimos piezas nuevas. Con la suscripción del Plan te llegan sin que hagas nada.',
-    chips: ['Estudio de tu mercado, cada mes', 'Lo que tienes que saber, en un correo', 'Cambia tú tus datos y tus fotos', 'Las piezas nuevas que vayan saliendo'],
-    relleno: 'Suscripción del Plan: qué incluye y su precio (propuesta de Alex: 30 €/mes, o 20 €/mes pagando el año). Sin cerrar' },
+  /* La suscripción, junto a los niveles (nota 13 de Alex: el plan de soporte para que nunca te quedes atrás) */
+  suscripcion: { nombre: 'Crecemos contigo', precio: 19, unidad: '€/mes', para: 'Tu presencia digital siempre al día.',
+    incluye: ['Tu web y tu ficha actualizadas: horario, precios y fotos', 'Cada mes, lo más útil de tu mercado en un informe fácil de entender', 'Las piezas nuevas del Plan, según salen'],
+    nota: 'Sin permanencia.',
+    relleno: '' },
 
   marca: {
-    frase: 'Plan para que cualquier negocio tenga lo que una gran agencia hace por una gran marca.',
-    mecanica: 'Analizamos tu negocio, te preparamos lo que necesita y tú decides si te lo quedas.',
+    frase: 'Cualquier negocio merece una presencia digital de gran agencia.',
+    mecanica: 'Nunca antes había costado tan poco dinero, tiempo ni esfuerzo. Lo preparamos todo por ti.',
   },
 
   /* Los cuatro frentes: cada uno es un trazo de la D y lleva su color en toda la página */
   frentes: [
     { id: 'web', donde: 'En tu web', color: 'var(--azul)' },
     { id: 'google', donde: 'En Google', color: 'var(--agua)' },
+    { id: 'redes', donde: 'En redes', color: 'var(--amar)' },
     { id: 'local', donde: 'En tu local', color: 'var(--rosa)' },
-    { id: 'mano', donde: 'En la mano', color: 'var(--amar)' },
+    /* La marca no es un quinto color: es el degradado, lo que une los cuatro frentes */
+    { id: 'mano', donde: 'Tu marca, en todo', color: 'var(--marca)' },
   ],
 
   /* 2 · Selección */
@@ -30,37 +33,84 @@ window.PD = {
     n: '150', barrios: '12',
     relleno: 'Número real de negocios seleccionados (PENDIENTES 9)',
     rellenoBarrios: 'Número real de barrios y municipios; tiene que cuadrar con los ejemplos del bloque 5',
-    criterios: ['Atienden al público en su barrio o en casa de sus clientes.', 'Sus clientes hablan bien de ellos en Google.', 'Aún no tienen web, o la suya no se ve bien en el móvil.'],
+    criterios: ['Es un negocio de aquí, no una cadena ni una franquicia.', 'Su web no está a su altura, o aún no tiene.', 'Puede atender a más clientes este año.'],
     criteriosRelleno: 'Criterios reales de la Selección, con la nota y el número mínimo de reseñas (Alex; estudio de Aplicar al 50 %)',
-    cierre: '31 de enero de 2027',
-    cierreHueco: 'Fecha de cierre de la Selección (propuesta: 31-ene-2027; ninguna propuesta vence después) (PENDIENTES 18)',
-    condicionesHueco: 'Página «Cómo funciona la Selección 2027»: quién, cómo se elige, plazo, qué se recibe y por qué el precio especial',
+    cierre: '31 de diciembre de 2026',
+    cierreHueco: 'Fecha de cierre de la Selección (31-dic-2026; ninguna propuesta vence después) (PENDIENTES 18)',
+    condicionesHueco: '',
     /* Quien ya tiene su propuesta pero no llega desde ella (sin ?desde=propuesta) */
-    yaTengo: 'Ábrela desde el enlace o el código QR que venía con ella. Si no lo encuentras, llámanos o escríbenos y te la volvemos a enviar.',
+    yaTengo: 'Ábrela desde el enlace o el código QR que venía con ella. Si no lo encuentras, escríbenos por WhatsApp o correo y te la volvemos a enviar.',
     /* Qué es «tu propuesta» y cómo se eligió: dos líneas cada uno, en una lista (ronda 3) */
-    propuesta: 'Tu web, ya hecha, con su precio y su fecha por escrito. Te llega por WhatsApp y la abres en tu móvil.',
-    propuestaHueco: 'Qué lleva exactamente la propuesta (si solo la web o más piezas, nombradas una a una) y cómo se ve: enlace privado, QR en la carta o en persona (PENDIENTES 19 y 24)',
-    elegidos: 'Los hemos elegido nosotros: atienden al público en su barrio o a domicilio, sus clientes hablan bien de ellos en Google y aún no tienen web, o la suya no se ve bien en el móvil.',
+    propuesta: 'Lo del plan Pista, ya hecho: tu estudio, tu imagen puesta a punto y tu web. Con su precio y su fecha por escrito.',
+    propuestaHueco: '',
+    elegidos: 'Los hemos elegido nosotros, según unos requisitos: son negocios de aquí, su web no está a su altura y pueden atender a más clientes.',
     /* Bajo «Si te ha llegado tu propuesta…»: que la página no parezca un anzuelo para venderle un nivel */
     distinta: 'El precio de tu propuesta es el que tienes por escrito y no cambia por lo que veas en esta página.',
     yaTengoHueco: 'Cómo vuelve a su propuesta quien no llega desde ella: página con el código de la propuesta, o el enlace/QR de la carta (PENDIENTES 24)',
   },
 
-  /* 3 · Qué incluye el Plan */
-  plan: {
-    web: { titulo: 'Tu web, hecha y publicada', texto: 'Con todo lo que busca un cliente y un botón de WhatsApp que abre el chat.', chips: ['Quiénes sois', 'Servicios y precios', 'Horario y cómo llegar', 'Reseñas', 'Botón de WhatsApp'] },
-    google: { titulo: 'Tu ficha de Google, completa', texto: 'Fotos, horario, servicios y el enlace a tu web.',
-      acceso: 'Tu ficha sigue siendo tuya. Nunca te pedimos la contraseña: nos das permiso para prepararla y nos lo quitas al terminar.', accesoHueco: 'Confirmar que se trabaja con permiso de gestor, sin pedir la contraseña (§5, punto 16)',
+  /* Imágenes de las piezas: se rellenan con lo que entregan las piezas nuevas (portada-viva, atril, marca, estudio-mini, detras) */
+  piezasImg: {
+    estudio: '<picture><source media="(max-width:639px)" srcset="img/estudio-mini/estudio-mini-movil.webp" width="600" height="620"><img class="pz-img pz-compo" src="img/estudio-mini/estudio-mini.webp" alt="Tres páginas de un estudio de muestra: la portada, el mercado con 2.800 búsquedas al mes y la competencia cercana, y una decisión de diseño con sus medidas" width="1120" height="880" loading="lazy" decoding="async"></picture>',
+    /* La web de ejemplo de Peine de Olivo en portátil + móvil con vídeos orgánicos en bucle */
+    web: '<div class="wc" data-wc><div class="wc-pc"><div class="wc-pc-marco"><i class="wc-cam" aria-hidden="true"></i><div class="wc-pant"><video muted loop playsinline preload="none" poster="img/olivo/web-pc-poster.webp" aria-label="La web de ejemplo de Peine de Olivo en ordenador"><source src="img/olivo/web-pc.mp4" type="video/mp4"></video><img class="wc-quieta" src="img/olivo/web-pc-poster.webp" alt="La web de ejemplo de Peine de Olivo en ordenador" width="768" height="480" loading="lazy" decoding="async"></div></div><div class="wc-pc-base" aria-hidden="true"><i></i></div></div><div class="wc-movil"><i class="wc-isla" aria-hidden="true"></i><div class="wc-pant"><video muted loop playsinline preload="none" poster="img/olivo/web-movil-poster.webp" aria-label="La misma web en móvil"><source src="img/olivo/web-movil.mp4" type="video/mp4"></video><img class="wc-quieta" src="img/olivo/web-movil-poster.webp" alt="La web de ejemplo de Peine de Olivo en móvil" width="336" height="690" loading="lazy" decoding="async"></div></div></div>',
+    local: '',
+    mano: '<picture><source media="(max-width:639px)" srcset="img/marca/marca-flor-corta.webp" width="640" height="420"><img class="pz-img pz-marca" src="img/marca/marca-flor-ancha.webp" alt="Lámina de marca de Floristería Verde: logotipo, sello, versión en negativo, símbolo, colores con sus códigos y letras" width="1120" height="808" loading="lazy" decoding="async"></picture><p class="pie-pz">La marca de Floristería Verde, lista para cualquier pieza</p>',
+    detras: '' },
+
+  /* 3 · Piezas vivas de la rejilla del Plan (no son copy de la sección: son lo que se ve dentro de las piezas).
+     Avisos: los elegidos por Alex en mapa-pruebas/catalogo/seleccion.json. */
+  /* El negocio de ejemplo de #plan: inventado (sus datos salen de estudio-muestra/datos.json) */
+  ejemplo: { n: 'Peine de Olivo', s: 'Peluquería', l: 'Centro de Linares · Jaén', nota: '4,8', resenas: 127, ig: 'peinedeolivo', web: 'estudio-muestra/web-muestra/' },
+  avisosPlan: {
+    google: [['Te han encontrado', 'Buscaban «peluquería cerca de mí»', 'lupa'], ['Han visitado tu web', 'Desde tu ficha de Google', 'web']],
+    redes: ['Te han escrito por Instagram', '«¿Tenéis hueco el sábado?»', 'mensaje'],
+    post: 'Cobrizo de Rocío. Tinte completo, desde 36 €. Si es tu primer tinte con nosotras, pásate 48 horas antes para la prueba de alergia.'
+  },
+  /* Datos reales del estudio de muestra (Peine de Olivo) para la tarjeta interactiva de #plan */
+  estudioMuestra: {
+    etiqueta: 'Muestra',
+    titulo: 'Quién te busca y qué encuentra.', total: '≈ 2.300',
+    terminos: [['peluquería linares', 880], ['peluquería cerca de mí', 720], ['barbería linares', 390], ['corte de pelo hombre', 170], ['mechas balayage', 90]],
+    meses: [78, 70, 88, 96, 128, 120, 104, 66, 102, 92, 94, 150], picos: { 4: 'Comuniones', 11: 'Navidad' },
+    competencia: {
+      total: '7 rivales a < 2 km',
+      brecha: 'Sin web en tu ficha · solo llamada para pedir cita',
+      lista: [
+        ['Peine de Olivo', '4,8', 127, true],
+        ['Estilistas Linarejos', '4,8', 176, false],
+        ['Peluquería San Marcos', '4,9', 37, false],
+        ['Estudio Burell', '4,5', 212, false]
+      ]
     },
-    local: { titulo: 'En el escaparate y el mostrador', texto: 'Carteles y un atril con QR para pedir reseñas.' },
-    mano: { titulo: 'Tarjetas y logo', texto: '250 tarjetas y tu logo, nítido en todo.' },
+    diseno: {
+      mirada: '57 %',
+      miradaTxt: 'de la atención se va en la primera pantalla',
+      paleta: [
+        ['Crema', '#F5F0E6', 58],
+        ['Papel', '#FBF8F2', 12],
+        ['Oliva', '#2E3820', 18],
+        ['Tabaco', '#8B5A36', 12]
+      ],
+      letras: ['Zodiak', 'General Sans']
+    }
   },
 
-  /* 4 · Cómo funciona */
+  /* 3 · Qué incluye (solo títulos orientados al resultado; el arte muestra el resto) */
+  plan: {
+    estudio: { titulo: 'Datos reales para ganar a tu competencia.' },
+    web: { titulo: 'Una web a la altura de tu negocio.' },
+    google: { titulo: 'Que en Google Maps den contigo y se fíen.' },
+    local: { titulo: 'Reseñas, carta y citas desde tu mostrador.' },
+    redes: { titulo: 'Un Instagram que da ganas de entrar.', relleno: '' },
+    mano: { titulo: 'Que te reconozcan de un vistazo.' },
+  },
+
+  /* 4 · Cómo funciona (al grano y explicativo) */
   pasos: [
-    { n: 'Analizamos tu negocio', t: 'Solo lo que cualquiera ve en Google: reseñas, fotos, horario y web.' },
-    { n: 'Te preparamos lo que necesita', t: 'Empezando por tu web, en [N] días y sin reuniones.', hueco: 'Plazo real de entrega de la web, en días (PENDIENTES 20)' },
-    { n: 'Tú decides si te lo quedas', t: 'Te lo presentamos terminado, en tu móvil. Si te lo quedas, es tuyo.', hueco: 'Cómo se ve la propuesta (PENDIENTES 24) y «es tuyo», que depende de qué se paga a partir del segundo año (PENDIENTES 1, 2 y 4)' },
+    { n: 'Analizamos tu negocio', t: 'Estudiamos tu zona, tus búsquedas y tu competencia para saber qué destacar.' },
+    { n: 'Lo preparamos todo', t: 'Diseñamos tu web, tu ficha y tu marca en 5 días, sin reuniones ni deberes.' },
+    { n: 'Lo ves y decides', t: 'Te lo enseñamos terminado. Si te encaja, te lo quedas; si no, lo borramos.' },
   ],
 
   /* 5 · Así queda en cada negocio. Demos sin permiso: se cambian por clientes con permiso (PENDIENTES 10).
@@ -79,9 +129,9 @@ window.PD = {
     agua: { n: 'Agua y Gas', s: 'Fontanería, gas y calefacción', l: 'Tres Cantos', web: 'https://jovenjalejandro9.github.io/aguaygas-tres-cantos/', pieza: 'tarjeta' },
     auto: { n: 'Autoescuela Tres Cantos', s: 'Autoescuela', l: 'Tres Cantos', web: 'https://jovenjalejandro9.github.io/autoescuela-trescantos/', pieza: 'tarjeta' },
   },
-  negociosRelleno: 'Demo sin permiso del dueño: se cambia por un cliente con permiso, y el barrio tiene que variar (PENDIENTES 10)',
-  ambito: 'Trabajamos con negocios de [ámbito real].',
-  ambitoHueco: 'Ámbito real: en qué ciudades, provincias o en toda España. Los ejemplos son todos de Tres Cantos porque son las demos que hay; no se les cambia el barrio a negocios reales (PENDIENTES 21)',
+  negociosRelleno: '',
+  ambito: 'Trabajamos con negocios de toda España, municipio a municipio.',
+  ambitoHueco: '',
 
   /* 6 · Precios. Una sola tabla: pieza, nivel en el que entra, precio de mercado SIN IVA y fuente.
      Todo lo que se enseña se calcula de aquí con el 21 % sumado y redondeando a favor del mercado. */
@@ -90,7 +140,7 @@ window.PD = {
   piezas: [
     { id: 'web', t: 'Web de una página', d: 'Diseño a medida, textos escritos para tu negocio y tus fotos, mejoradas', de: 'Wexpertos', nivel: 'pista', mercado: 1200, hasta: 1600, frente: 'web', fuente: 1 },
     { id: 'ficha', t: 'Ficha de Google, completa', de: 'Estudio Create y Seohub', nivel: 'vuelo', mercado: 150, frente: 'google', fuente: 2 },
-    { id: 'tarjetas', t: '250 tarjetas', grupo: 'mano', de: 'Estilos Multimedia y Vistaprint', nivel: 'vuelo', mercado: 45, frente: 'mano', fuente: 2 },
+    { id: 'tarjetas', t: 'Diseño de tus tarjetas', grupo: 'mano', de: 'Estilos Multimedia y Vistaprint', nivel: 'vuelo', mercado: 45, frente: 'mano', fuente: 2 },
     { id: 'logo', t: 'Logo redibujado', grupo: 'mano', de: 'Printum y Xeito Studio', nivel: 'vuelo', mercado: 30, frente: 'mano', fuente: 2 },
     { id: 'atril', t: 'Atril con QR', grupo: 'mano', de: 'Rankzilla', nivel: 'vuelo', mercado: 30, frente: 'local', fuente: 2 },
     { id: 'carteles', t: 'Carteles', nivel: 'altura', mercado: 240, unidad: 80, frente: 'local', fuente: 3 },
@@ -98,45 +148,42 @@ window.PD = {
   ],
   grupo: { t: 'Tarjetas, logo y atril con QR', de: 'Vistaprint, Printum y Rankzilla, entre otros' },
   niveles: [
-    { id: 'pista', nombre: 'Pista', precio: 149, para: 'Para empezar por tu web.', resumen: 'Solo tu web, hecha y publicada, con tu dirección web.',
-      incluye: ['Tu web de una página, con tus textos, tu horario y tus fotos, mejoradas', 'Botón de WhatsApp con el mensaje ya escrito, llamar y cómo llegar', 'Tu dirección web, a tu nombre'],
-      huecoInc: 'Qué incluye la dirección web y durante cuánto tiempo (PENDIENTES 1, 2 y 4)' },
-    { id: 'vuelo', nombre: 'Vuelo', precio: 249, destaca: 'El que recomendamos', para: 'Tu web, tu ficha de Google y tu logo en todo.', previo: 'Todo lo de Pista, y además:',
-      incluye: ['Tu ficha de Google, completa', 'Atril con QR para pedir reseñas a tus clientes', '250 tarjetas con tu logo y tus datos', 'Tu logo redibujado y nítido'] },
-    { id: 'altura', nombre: 'Altura', precio: 490, resumen: 'Todo lo de Vuelo, más 3 carteles para el escaparate y tu carta o tu tarifa.', para: 'Todo, también en el escaparate.', previo: 'Todo lo de Vuelo, y además:',
-      incluye: ['3 carteles para el escaparate, diseñados e impresos', 'Tu carta o tu tarifa, con tu logo y tus colores'] },
+    { id: 'pista', nombre: 'Pista', precio: 149, para: 'Tu web y tu estudio, hechos.',
+      incluye: ['Estudio de mercado y competencia', 'Imagen y colores puestos a punto', 'Web a medida (móvil y ordenador)', 'WhatsApp y llamada a un toque'] },
+    { id: 'vuelo', nombre: 'Vuelo', precio: 249, destaca: 'Recomendado', para: 'Presencia completa, online y en tu local.', previo: 'Todo lo de Pista, más:',
+      incluye: ['Tu propio dominio .com', 'Ficha de Google Maps completa', 'Logo redibujado para imprenta', 'Atril con QR impreso', 'Tarjetas de visita impresas'] },
+    { id: 'altura', nombre: 'Altura', precio: 490, para: 'Todo lo de Vuelo, más redes y escaparate.', previo: 'Todo lo de Vuelo, más:',
+      incluye: ['Instagram listo para publicar', '3 carteles de escaparate impresos', 'Carta o tarifa rediseñada', 'Web adaptada a cada temporada'] },
   ],
-  nivelesRelleno: 'Precios y contenido de Pista, Vuelo y Altura; impresión y envío de tarjetas, atril y carteles (§5, punto 8)',
-  pagoHueco: '«Pago único»: solo es verdad si no hay nada que pagar después (PENDIENTES 1 y 2)',
+  nivelesRelleno: '',
+  pagoHueco: '',
   tablaFrentes: [
-    { frente: 'En tu web', filas: [['Web de una página con tus fotos, tus textos y tu horario', 1, 1, 1], ['Botón de WhatsApp, llamar y cómo llegar', 1, 1, 1], ['Tu dirección web, a tu nombre', 1, 1, 1]] },
-    { frente: 'En Google', filas: [['Tu ficha de Google, completa', 0, 1, 1]] },
-    { frente: 'En tu local', filas: [['Atril con QR para reseñas', 0, 1, 1], ['3 carteles para el escaparate', 0, 0, 1]] },
-    { frente: 'En la mano', filas: [['250 tarjetas', 0, 1, 1], ['Tu logo redibujado', 0, 1, 1], ['Tu carta o tu tarifa', 0, 0, 1]] },
+    { frente: "Para que te encuentren", filas: [["<b>Sabrás cómo ganar a tu competencia.</b> Estudiamos qué busca la gente de tu zona y qué te falta para que te elijan a ti", 1, 1, 1], ["<b>Tu imagen, puesta a punto.</b> Ajustamos tu logo y tus colores para que luzcan igual en el móvil que en la puerta", 1, 1, 1], ["<b>Una web que da ganas de entrar.</b> La hacemos nosotros, con tus fotos retocadas, tu horario y tus precios, y la publicamos en tu dirección de Plan Despegue. Impecable en el móvil y en el ordenador", 1, 1, 1], ["<b>Te escriben o te llaman con un toque.</b> Y llegan a tu puerta sin perderse", 1, 1, 1]] },
+    { frente: "Para que te elijan", filas: [["<b>Tu propio .com, si lo prefieres.</b> Tu web ya funciona en tu dirección de Plan Despegue, y a muchos negocios les basta. Si quieres la tuya propia, te la conectamos", 0, 1, 1], ["<b>Impecable en Google Maps.</b> Quien busca lo que haces ve tus fotos, tu horario y cómo llegar. Y tus datos, bien en todos los buscadores", 0, 1, 1], ["<b>Un logo de marca grande.</b> Lo redibujamos con tus colores y tus letras para que se reconozca de un vistazo", 0, 1, 1], ["<b>Tu marca, a cualquier tamaño.</b> Te damos tu logo, tus colores y tus letras listos para la imprenta: de una pegatina a un rótulo, siempre nítido", 0, 1, 1], ["<b>Tu mostrador también vende.</b> Un atril con QR, impreso: escanean y te escriben, ven tu carta o te encargan", 0, 1, 1], ["<b>Tarjetas que dan ganas de guardar.</b> Impresas, con tu nueva imagen", 0, 1, 1]] },
+    { frente: "Para que te vean desde la calle", filas: [["<b>Tu Instagram, listo para publicar.</b> Perfil hecho y plantillas para publicar en minutos", 0, 0, 1], ["<b>Un escaparate que para a la gente.</b> 3 carteles impresos que cuentan lo que haces antes de que entren", 0, 0, 1], ["<b>Tu carta, a la altura de tu marca.</b> Tu menú o tu lista de precios, rediseñados", 0, 0, 1], ["<b>A tiempo para cada fecha.</b> Tu web se viste sola para Navidad, las rebajas, San Valentín, el Día de la Madre o el Black Friday", 0, 0, 1]] },
   ],
   fuentes: {
     1: 'Wexpertos, precio de una landing page en España, noviembre de 2026.',
     2: 'Ficha: Estudio Create y Seohub (150 €). Tarjetas: Estilos Multimedia y Vistaprint (unos 45 €). Logo: Printum y Xeito Studio (25–30 €). Atril: Rankzilla (20–40 €). Tarifas publicadas en 2026.',
     3: 'Nerade y Davod, tarifas de 2026.',
   },
-  fuentesHueco: 'Página «Fuentes de los precios» con cada tarifa, su fecha y su enlace',
+  fuentesHueco: '',
   fuentesFecha: 'Tarifas publicadas, consultadas entre noviembre y diciembre de 2026.',
-  plazo: 'Te lo preparamos en [N] días.',
-  plazoHueco: 'Plazo real de entrega, en días (PENDIENTES 20)',
-  despues: 'Lo estudiamos y en [N] días te presentamos tu propuesta. Pedirla no te compromete a nada.',
-  despuesNivel: 'Te lo enseñamos hecho en [N] días y decides. Pedirlo no te compromete a nada.',
-  despuesHueco: 'Plazo para enseñar la propuesta a quien la pide (PENDIENTES 20)',
+  plazo: 'Te lo preparamos en 5 días laborables.',
+  plazoHueco: '',
+  despues: 'Lo estudiamos y en 5 días laborables te presentamos tu propuesta. Pedirla no te compromete a nada.',
+  despuesNivel: 'Te lo enseñamos hecho en 5 días laborables y decides. Pedirlo no te compromete a nada.',
+  despuesHueco: '',
   especial: 'Los negocios de la Selección tienen un precio especial a cambio de [causa].',
-  especialHueco: 'La causa real del precio especial de la propuesta, por ejemplo «a cambio de poder enseñarla en tu barrio» (PENDIENTES 13)',
+  especialHueco: '',
   ritmoHueco: 'Ritmo real: cuántos negocios preparamos por semana o por mes (§5, punto 14)',
-  pistaHueco: 'Comprobar que la web de Pista lleva diseño a medida, textos escritos para el negocio y fotos retocadas (§5, punto 15)',
+  pistaHueco: '',
 
   letraPequena: [
-    { t: 'El pago incluye tu dirección web y tenerla publicada durante [N] años. A partir de ahí, [qué se paga, cuánto y a quién].', hueco: 'Qué cubre el pago, durante cuánto tiempo y qué pasa después, con su cifra; tiene que contestar la duda del año siguiente sin abrir otra (PENDIENTES 1 y 2)' },
-    { t: 'Un solo pago, que haces tú.', hueco: '«Un solo pago»: si hay algo que pagar después, pasa a «El pago lo haces tú.» (PENDIENTES 1 y 2)' },
+    { t: 'Un solo pago, que haces tú.' },
     { t: 'Nunca domiciliamos.' },
-    { t: 'Factura con todos los datos.', hueco: 'Modelo de factura (PENDIENTES 6)' },
-    { t: 'Tu web y tu dirección web, a tu nombre.', hueco: 'Confirmar que van a su nombre (PENDIENTES 4)' },
+    { t: 'Factura con todos los datos.' },
+    { t: 'Lo que es tuyo, a tu nombre.' },
   ],
 
   /* La otra puerta, dentro del bloque de la Selección y solo para el visitante: usa los mismos tres criterios */
@@ -144,14 +191,14 @@ window.PD = {
     t: 'Puedes pedirla si tu negocio cumple tres requisitos: es de aquí (no una cadena ni una franquicia), tu web no está a tu altura y quieres más clientes este año.',
     /* Un solo relato (añadido A de Alex): pedirla es la otra puerta, a mitad de precio; no entra en la Selección */
     igual: 'Si cumple, te preparamos tu web y te la presentamos. Si te la quedas, la pagas a mitad de precio.',
-    igualHueco: 'Mitad de precio (añadido A de Alex, «aplicar al 50 %»): confirmar sobre qué precio (Pista o el nivel que pida) y hasta cuándo (PENDIENTES 27)',
+    igualHueco: '',
     boton: 'Comprobar si mi negocio cumple',
-    hueco: 'Página de Aplicar al 50 % con su formulario: hasta que exista, lleva a «Hablar con nosotros»',
+    hueco: '',
   },
 
   /* 7 · Quién hay detrás */
   equipo: {
-    texto: 'Décadas haciendo este trabajo para grandes marcas. Ahora, para negocios de barrio.',
+    texto: 'Mucha experiencia en grandes proyectos para grandes marcas. Ahora nos dedicamos a que los negocios de barrio estén a su altura.',
     oficio: 'Hemos hecho webs, fichas, carteles y campañas para [tipo de marcas o sectores, con ejemplos que se puedan comprobar].',
     oficioHueco: 'Para quién se ha trabajado: tipo de marcas o sectores, sin caras pero comprobable (Alex; va con la firma, PENDIENTES 22)',
     firma: '— [Nombre de pila], [papel en Plan Despegue]',
@@ -163,50 +210,44 @@ window.PD = {
       { n: '+300', t: 'negocios con su web hecha por nosotros', hueco: 'Confirmar que se puede decir «negocios» y no solo «webs» (§5, punto 11)' },
       { n: '[año]', t: 'el año en que empezamos', hueco: 'Año de inicio de Plan Despegue (PENDIENTES 22)' },
       { n: '[N]', t: 'negocios preparados cada mes', hueco: 'Ritmo real: cuántos negocios preparamos al mes (PENDIENTES 22)' },
-      { n: '[ciudad]', t: 'desde donde trabajamos', hueco: 'Ciudad desde la que se trabaja (PENDIENTES 8)' },
+      { n: 'Tres Cantos', t: 'desde donde trabajamos' },
     ],
-    legal: 'Plan Despegue es una marca de [razón social] · NIF [—] · [ciudad].',
-    legalHueco: 'Razón social, NIF y ciudad (PENDIENTES 8)',
-    comprueba: [
-      { t: 'Registro Mercantil', hueco: 'Enlace a la inscripción en el Registro Mercantil (PENDIENTES 8)' },
-      { t: 'Nuestra ficha de Google y sus reseñas', hueco: 'Ficha de Google de Plan Despegue con reseñas reales (PENDIENTES 12)' },
-    ],
+    legal: 'Plan Despegue · Tres Cantos (Madrid).',
+    legalHueco: '',
   },
   /* Cita de EJEMPLO, inventada: enseña el tono (voz de comerciante de barrio). No se atribuye a nadie.
      Se cambia por una cita real con negocio, barrio, foto y permiso; sin eso, la banda no sale (PENDIENTES 11 y 25). */
   cita: { real: false, t: 'Ahora, cuando alguien busca mi negocio en el móvil, sale algo que da gusto ver.', a: '[Nombre]', hueco: 'Cita de ejemplo, inventada para enseñar el tono: se cambia por una cita real de un comerciante, con negocio, barrio, foto del local y permiso (PENDIENTES 11 y 25)' },
 
-  /* 8 · Preguntas (el dinero, primero). soloV / soloI: solo visitante / solo invitado */
+  /* 8 · Preguntas (concisas, sin repetir secciones de la página). soloV / soloI: visitante / invitado */
   preguntas: [
-    { q: '¿Por qué me habéis hecho una web sin pedirla?', soloI: true, a: 'Porque es más fácil decidir viéndola hecha. Tu negocio está en Despegue 2026: si no la quieres, desaparece y ahí acaba todo.', abierta: true, extra: 'La causa real del precio especial (PENDIENTES 13).' },
-    { q: '¿Quién hay detrás?', a: 'Un equipo con décadas de experiencia en agencias. Plan Despegue es una iniciativa privada de [razón social], NIF [—].', abierta: true, hueco: 'Razón social y NIF (PENDIENTES 8)' },
-    { q: '¿Cuánto cuesta?', a: 'Pista 149 €, Vuelo 249 € y Altura 490 €, IVA incluido y en un solo pago. Si estás en Despegue 2026, tu web tiene su propio precio.', relleno: 'Precios de los niveles; «en un solo pago» depende de PENDIENTES 1 y 2' },
-    { q: '¿Qué pasa si no me lo quedo?', a: 'Nada. Sin cobros ni nada que firmar: lo retiramos y ahí acaba todo.', hueco: 'Plazo para retirar lo preparado (PENDIENTES 3)' },
-    { q: '¿Qué es Despegue 2026?', a: 'Un impulso para negocios de barrio que elegimos nosotros: una web a precio de coste. No se puede pedir. Cierra el 31 de enero de 2027.' },
-    { q: '¿Puedo tener mi web a mitad de precio?', soloV: true, a: 'Sí, si tu negocio cumple los requisitos del Programa 50 %. Son 7 preguntas y te contestamos en menos de 48 horas.', hueco: 'Mitad de precio: sobre qué precio y hasta cuándo (PENDIENTES 27)' },
-    { q: '¿Por qué cuesta menos que por separado?', a: 'Preparamos muchos negocios a la vez, con el mismo equipo y el mismo método. Lo tuyo se hace para ti: no es una plantilla.' },
-    { q: '¿Cómo se paga?', a: 'En un solo pago que haces tú, con factura y el IVA incluido. Nunca domiciliamos.', hueco: 'Medio de pago (PENDIENTES 6); «un solo pago» (PENDIENTES 1 y 2)' },
+    { q: '¿Por qué me habéis hecho una web sin pedirla?', soloI: true, a: 'Porque es más fácil decidir viéndola hecha. Tu negocio está en Despegue Negocio Local: si no la quieres, la retiramos y ahí acaba todo.', abierta: true },
+    { q: '¿Cuánto cuesta y cómo se paga?', a: 'Un solo pago con tarjeta vía Stripe, IVA incluido: Pista 149 €, Vuelo 249 € o Altura 490 €. Si tu negocio entra en Despegue 50 %, a mitad de precio.' },
+    { q: '¿Qué pasa si no me lo quedo?', a: 'Nada. Sin cobros ni compromisos: nos lo dices y lo retiramos al momento (o desaparece solo a los 7 días).' },
+    { q: '¿Por qué cuesta tanto menos que una agencia?', a: 'Porque combinamos dirección de agencia con agentes de inteligencia artificial que ejecutan en horas lo que normalmente lleva semanas. Ese ahorro es tu precio, y cada pieza se hace a medida para tu negocio.' },
+    { q: '¿Y si todavía no tengo ficha de Google?', a: 'Te preparamos fotos, textos, horarios y categorías, y te guiamos paso a paso para darla de alta a tu nombre.' },
+    { q: '¿Cómo pido el 50 % de descuento?', soloV: true, a: 'Desde <a href="aplicar/">Despegue 50 %</a>: respondes unas preguntas rápidas sobre tu negocio y te confirmamos en menos de 48 horas.' },
   ],
 
-  /* 9 · Contacto. Cuando haya número, se escribe aquí y los botones pasan a ser enlaces de verdad. */
+  /* 9 · Contacto (WhatsApp o correo; nunca llamadas telefónicas) */
   contacto: {
-    whatsapp: '', telefono: '', telVisible: '[teléfono]',
-    quien: 'Te contesta [nombre], de lunes a viernes de [hora] a [hora].',
-    quienHueco: 'Nombre de quien contesta y horario; confirmar que contesta una persona (PENDIENTES 7)',
-    waHueco: 'Número de WhatsApp (PENDIENTES 7)',
-    telHueco: 'Teléfono (PENDIENTES 7)',
-    promesas: ['No te llamaremos si no nos lo pides.'],
-    /* La única vez que sale en la página, junto a los datos de la empresa */
-    claves: 'Nunca te pediremos claves ni datos bancarios por mensaje.',
+    whatsapp: '34747004805', telefono: '', telVisible: '',
+    quien: 'Te contesta una persona del equipo, sin bots ni llamadas comerciales.',
+    quienHueco: '',
+    waHueco: '', correo: 'equipo@plandespegue.com',
+    telHueco: '',
+    promesas: ['Nunca te pediremos claves ni datos bancarios por mensaje.'],
+    claves: '',
   },
   legal: {
-    texto: 'Plan Despegue es una iniciativa privada de [razón social], NIF [—], [domicilio].',
-    hueco: 'Razón social, NIF, domicilio con calle y registro (PENDIENTES 8)',
+    texto: 'Plan Despegue es una iniciativa privada. Los datos del titular están en el <a href="legal/aviso-legal.html">aviso legal</a>.',
+    hueco: '',
     enlaces: [
-      { t: 'Aviso legal', hueco: 'Página de aviso legal' },
-      { t: 'Privacidad', hueco: 'Página de privacidad' },
-      
-      { t: 'Fuentes de los precios', hueco: 'Página «Fuentes de los precios»' },
+      { t: 'Aviso legal', href: 'legal/aviso-legal.html' },
+      { t: 'Privacidad', href: 'legal/privacidad.html' },
+      { t: 'Cookies', href: 'legal/cookies.html' },
+      { t: 'Condiciones de contratación', href: 'legal/condiciones.html' },
+      { t: 'Fuentes de los precios', href: 'legal/fuentes.html' },
     ],
   },
 };

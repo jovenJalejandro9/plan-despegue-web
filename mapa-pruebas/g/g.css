@@ -1,0 +1,73 @@
+/* Opción G · Te encuentran (de C): de noche solo el hero. Una búsqueda nace en un punto, un arco de luz viaja
+   hasta un negocio, aterriza y allí surge su pieza con su aviso. La red se va encendiendo con cada conexión. */
+.op-g .mp{background:
+  radial-gradient(46% 56% at 68% 44%,rgba(58,91,255,.26),transparent 70%),
+  radial-gradient(30% 36% at 90% 80%,rgba(255,46,136,.14),transparent 70%),
+  radial-gradient(30% 40% at 46% 86%,rgba(49,210,190,.12),transparent 70%),
+  var(--noche);color:#fff}
+.op-g .mp h1{color:#fff}
+.op-g .mp .entrada{color:#C3CCDA}
+.op-g .ante-plan a{background:rgba(255,255,255,.08);color:#E6EBF3;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+.op-g .ante-plan b{color:var(--amar)}
+.op-g .mp .btn-borde{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.38)}
+.op-g .mp .btn-borde:hover{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px #fff}
+.op-g .mp .btn:focus-visible{outline-color:var(--amar)}
+.op-g .mp-pie{color:#97A3B6}
+.op-g .mp-pausa{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.op-g .mp-pausa:before{border-color:#fff}
+.op-g.parado .mp-pausa:before{border-left-color:#fff;border-top-color:transparent;border-bottom-color:transparent}
+.op-g .zonas{border-top:0}
+.g-lienzo{opacity:0;transition:opacity .8s ease}
+.g-listo .g-lienzo{opacity:1}
+.g-can{position:absolute;margin:0;font-size:12px;line-height:16px;color:#7D8AA0;pointer-events:none;z-index:2;translate:0 -100%;padding-bottom:6px}
+.g-capa{position:absolute;inset:0;pointer-events:none;z-index:3;color:var(--tinta)}
+.g-neg{--k:1}
+
+/* La búsqueda: un buscador nuestro, sin colores ni logo de nadie */
+.g-bus{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;padding:10px 18px 10px 12px;border-radius:999px;background:rgba(255,255,255,.97);color:var(--tinta);white-space:nowrap;
+  box-shadow:0 0 0 1px rgba(255,255,255,.2),0 0 0 6px rgba(255,255,255,.06),0 18px 40px -14px rgba(0,0,0,.7);font-size:16px;line-height:22px;
+  opacity:0;transform:translateY(8px) scale(.96);transform-origin:50% 100%;transition:opacity .3s ease,transform .5s var(--e-out)}
+.g-bus svg{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:var(--azul-o);stroke-width:2.2;stroke-linecap:round}
+.g-bus .g-q{font-weight:500}
+.g-bus .g-q:after{content:"";display:inline-block;width:2px;height:18px;margin-left:2px;vertical-align:-3px;background:var(--azul);animation:g-cursor 1s steps(1) infinite}
+.g-bus.g-fin .g-q:after{display:none}
+@keyframes g-cursor{50%{opacity:0}}
+.g-bus.ve{opacity:1;transform:none}
+.g-bus.va{opacity:0;transform:translateY(-6px) scale(.98);transition-duration:.25s,.3s}
+/* el pie de la búsqueda: un trazo que la une a su punto */
+.g-bus:after{content:"";position:absolute;left:var(--px,50%);top:100%;width:2px;height:16px;margin-left:-1px;background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,0))}
+
+/* El negocio que surge donde aterriza el arco */
+.g-neg{position:absolute;left:0;top:0;width:0;height:0}
+.g-neg .pz{opacity:0;transform:translateY(16px) scale(.95);filter:blur(6px)}
+.g-neg .pz.ve{opacity:1;transform:none;filter:none}
+.g-neg .pz.sale{opacity:0;transform:translateY(-12px) scale(.97);filter:blur(4px)}
+.g-neg .pz:before{display:none}
+.g-neg .pz-obj{box-shadow:0 0 0 1px rgba(255,255,255,.10),0 30px 60px -20px rgba(0,0,0,.8),0 0 60px -10px color-mix(in srgb,var(--fc) 45%,transparent)}
+.g-neg .pz-movil .pz-obj{box-shadow:inset 0 0 0 1.5px #3A4458,0 30px 60px -20px rgba(0,0,0,.85),0 0 60px -6px color-mix(in srgb,var(--fc) 50%,transparent)}
+.g-neg .pz-tarjeta .pz-obj,.g-neg .pz-atril .pz-obj{box-shadow:none}
+.g-tallo{position:absolute;width:2px;margin-left:-1px;border-radius:2px;transform-origin:50% 100%;transform:scaleY(0);transition:transform .5s var(--e-out);background:linear-gradient(to top,var(--fc),transparent)}
+.g-tallo.ve{transform:none}
+.g-tallo.va{transform:scaleY(0);transition-duration:.3s}
+.g-neg .pz-movil{--w:176px}.g-neg .pz-atril{--w:164px}.g-neg .pz-post{--w:222px}.g-neg .pz-tarjeta{--w:276px}.g-neg .pz-ficha{--w:262px}.g-neg .pz-marca{--w:300px}
+.g-capa .av-n{box-shadow:0 0 0 1px rgba(255,255,255,.15),0 22px 44px -16px rgba(0,0,0,.75)}
+
+@media (min-width:900px){
+  .op-g .mp-in{position:static}
+  .op-g .mp-mapa{left:0;right:0;top:0;bottom:0}
+  .op-g .mp-txt:before{content:"";position:absolute;z-index:-1;inset:-120px -90px -100px -60vw;background:radial-gradient(closest-side at 62% 50%,rgba(14,18,32,.92) 55%,rgba(14,18,32,.6) 78%,rgba(14,18,32,0));pointer-events:none}
+  .op-g .mp-pausa{right:24px;bottom:22px}
+}
+@media (max-width:899px){
+  .op-g .mp-mapa{order:0;height:720px;margin:0 -24px}
+  .op-g .mp-txt{padding:18px 0 8px}
+  .op-g .mp .entrada{margin-top:12px}
+  .op-g .mp .acciones{margin-top:18px}
+  .op-g .mp-pie{display:none}
+  .g-neg .pz-movil{--w:116px}.g-neg .pz-atril{--w:116px}.g-neg .pz-post{--w:160px}.g-neg .pz-tarjeta{--w:200px}.g-neg .pz-ficha{--w:196px}.g-neg .pz-marca{--w:214px}
+  .g-bus{font-size:14px;line-height:19px;padding:8px 14px 8px 10px;gap:8px}
+  .g-bus svg{width:17px;height:17px;flex-basis:17px}
+  .g-bus .g-q:after{height:15px}
+}
+@media (prefers-reduced-motion:reduce){.g-bus,.g-tallo,.g-neg .pz{transition:none!important}.g-bus .g-q:after{display:none}}
+.quieto .g-bus,.quieto .g-tallo,.quieto .g-neg .pz{transition:none!important}.quieto .g-bus .g-q:after{display:none}

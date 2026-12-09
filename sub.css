@@ -3,7 +3,7 @@
 .sub-nav{margin-left:auto;display:flex;align-items:center;gap:6px 22px;font-size:15px}
 .sub-nav a:not(.btn){text-decoration:none;color:var(--suave)}
 .sub-nav a:not(.btn):hover,.sub-nav a[aria-current=page]{color:var(--tinta)}
-@media (max-width:640px){.sub-nav a:not(.btn):not([aria-current=page]){display:none}.sub-nav .btn{min-height:36px;padding:6px 14px;font-size:14px}.sub .marca .logo{font-size:19px}}
+@media (max-width:640px){.sub-nav a:not(.btn):not([aria-current=page]){display:none}.sub-nav .btn{min-height:36px;padding:6px 14px;font-size:14px}.sub .marca .logo{font-size:23px}}
 .sub-pie{padding-bottom:48px}
 @media (min-width:900px){.sub-pie .pie-in{grid-template-columns:2fr 1fr}}
 
@@ -216,3 +216,5 @@
 }
 .sub .sub-nav{margin-left:0}
 .ap-todos .btn-texto{gap:6px}
+.apl-priv{margin-top:18px;max-width:560px;font-size:14px;line-height:21px;color:var(--suave)}
+.apl-priv a{color:var(--azul-o)}

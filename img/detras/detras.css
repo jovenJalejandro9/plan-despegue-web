@@ -1,0 +1,9 @@
+/* «Quién hay detrás» con ilustración: texto a la izquierda, arte a la derecha (en móvil, debajo) */
+.detras.con-arte{display:grid;gap:36px;align-items:center}
+.detras-arte{margin:0;max-width:460px;width:100%;justify-self:center}
+.detras-arte img{display:block;width:100%;height:auto}
+.detras.con-arte .detras-p{max-width:520px}
+@media (min-width:900px){
+  .detras.con-arte{grid-template-columns:minmax(0,1fr) minmax(0,560px);column-gap:56px}
+  .detras-arte{max-width:none}
+}

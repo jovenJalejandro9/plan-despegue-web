@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Despegue Negocio Local · Plan Despegue</title>
+<meta name="description" content="Cada mes abrimos un municipio: 85 negocios elegidos consiguen imagen y web de gran agencia a precio de coste.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fuentes/google-sans-flex-latin-718756.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fuentes/sans.css">
+<link rel="stylesheet" href="../estilos.css">
+<link rel="stylesheet" href="../mapa-pruebas/comun/base.css">
+<link rel="stylesheet" href="../mapa-pruebas/comun/grande.css">
+<link rel="stylesheet" href="../mapa-pruebas/comun/r4.css">
+<link rel="stylesheet" href="../mapa-pruebas/n/n.css">
+<link rel="stylesheet" href="../mapa-pruebas/proceso/proceso.css">
+<style>@media (max-width:639px){.tira .estrecho-m{display:none}}</style>
+</head>
+<body class="op-n ">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cab" id="cab">
+  <div class="cab-in">
+    <a href="../" class="marca" aria-label="Plan Despegue, inicio"><span class="logo" data-logo="nombre">Plan Despegue</span></a>
+    <nav class="nav" id="nav" aria-label="Secciones">
+      <a href="./" aria-current="page">Despegue Negocio Local</a><a href="../#plan">Qué incluye</a><a href="../#precios">Precios</a><a href="../#preguntas">Preguntas</a><a href="../apuntes/">Apuntes</a>
+      <a class="btn btn-borde btn-peq nav-btn" href="../#contacto">Hablar con nosotros</a>
+    </nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="sr">Menú</span><i></i><i></i></button>
+  </div>
+</header>
+<main id="contenido">
+<section class="mp mg r4" id="portada" data-n-disp="2" aria-labelledby="h-portada">
+  <div class="mp-in">
+    <div class="mp-txt">
+      <p class="antetitulo ante-plan"><a href="#zonas"><span class="ante-d ante-dl" data-logo="d" aria-hidden="true"></span><span><b>Despegue Negocio Local</b></span></a></p>
+      <!-- TEXTO DEL HERO: el mes, el municipio y las cifras los rellena n.js desde MP.ABIERTO -->
+      <h1 id="h-portada">En <span data-mes>diciembre</span>, <span class="n-br"></span>le toca a <span class="n-grad" data-municipio>Tres Cantos</span>.</h1>
+      <p class="entrada">Cada mes abrimos un municipio: <span data-total>85</span> negocios elegidos consiguen imagen y web de gran agencia a precio de coste.</p>
+      <div class="n-vivo">
+        <p class="n-vivo-c"><b><span class="n-num">62</span> de <span class="n-tot">85</span></b> negocios seleccionados ya están dentro</p>
+        <div class="n-barra" role="img" aria-label="62 de 85 negocios seleccionados ya están dentro"><i></i></div>
+      </div>
+      <div class="acciones">
+        <a class="btn" href="#proceso">Cómo funciona</a>
+        <a class="btn btn-borde" href="#zonas">Ver municipios</a>
+      </div>
+    </div>
+    <div class="mp-mapa" id="mapa">
+      <p class="sr">Mapa de España en puntos con relieve, tumbado en perspectiva. Sobre el punto de un negocio, marcado con un pin, aparecen sus piezas (su ficha, su web en el móvil, su atril con QR y la marca de Floristería Verde) y una estela recorre el camino de un cliente: le encuentran, visita su web, pide o reserva y deja una reseña.</p>
+      <div class="mp-vis" aria-hidden="true">
+<div class="mg-escena n-escena">
+          <canvas class="r4-lienzo n-puntos"></canvas>
+          <canvas class="r4-lienzo n-hilos"></canvas>
+          <canvas class="r4-lienzo n-estelas"></canvas>
+          <div class="pz-capa n-capa"></div>
+          <div class="av-capa n-avisos"></div>
+        </div>
+      </div>
+      <button class="mp-pausa" type="button" aria-pressed="false"><span class="sr">Parar el movimiento</span></button>
+    </div>
+  </div>
+  <a class="r4-baja" href="#proceso"><span>Desliza</span><i aria-hidden="true"></i></a>
+</section>
+<!-- CUENTA ATRÁS: n.js la rellena desde MP.ABIERTO.m y MP.CIERRE -->
+<section class="n-plazo" id="plazo" aria-labelledby="h-plazo">
+  <div class="env">
+    <div class="n-plazo-caja">
+      <p class="n-plazo-vivo"><i aria-hidden="true"></i>Plazo abierto · <span data-municipio>Tres Cantos</span></p>
+      <h2 class="n-plazo-r" id="h-plazo">Esta edición cierra en</h2>
+      <div class="n-plazo-c" aria-hidden="true">
+        <div class="n-plazo-u"><b data-cd="d">22</b><span>Días</span></div>
+        <i class="n-plazo-sep">:</i>
+        <div class="n-plazo-u"><b data-cd="h">06</b><span>Horas</span></div>
+        <i class="n-plazo-sep">:</i>
+        <div class="n-plazo-u"><b data-cd="m">12</b><span>Min</span></div>
+        <i class="n-plazo-sep">:</i>
+        <div class="n-plazo-u n-plazo-s"><b data-cd="s">40</b><span>Seg</span></div>
+      </div>
+      <p class="sr" data-cd="sr">Quedan 22 días.</p>
+      <p class="n-plazo-f">Cierra el <span data-cd="fecha">31 de diciembre</span> · después pasamos al siguiente municipio.</p>
+    </div>
+  </div>
+</section>
+<section id="proceso"></section>
+<section class="zonas" id="zonas" aria-labelledby="h-zonas"></section>
+</main>
+<footer class="pie" id="pie">
+  <div class="env pie-in">
+    <div class="pie-a"><span class="logo pie-logo" data-logo="nombre">Plan Despegue</span>
+      <p class="pie-frase">Despegue Negocio Local es una iniciativa de Plan Despegue.</p>
+      <p>Plan Despegue es una iniciativa privada. Los datos del titular están en el <a href="../legal/aviso-legal.html">aviso legal</a>.</p>
+      <p class="copy">© 2026 Plan Despegue</p></div>
+    <nav class="pie-nav" aria-label="Pie"><p class="pie-t">Despegue Negocio Local</p><ul><li><a href="#proceso">Cómo funciona</a></li><li><a href="#zonas">Municipios</a></li><li><a href="ayuntamientos/">Para ayuntamientos</a></li><li><a href="../">Plan Despegue</a></li><li><a href="../#contacto">Hablar con nosotros</a></li></ul></nav>
+    <div class="pie-nav"><p class="pie-t">Datos y condiciones</p><ul><li><a href="../legal/aviso-legal.html">Aviso legal</a></li><li><a href="../legal/privacidad.html">Privacidad</a></li><li><a href="../legal/cookies.html">Cookies</a></li><li><a href="../legal/condiciones.html">Condiciones de contratación</a></li></ul></div>
+  </div>
+</footer>
+<script>window.MP_RAIZ = "../mapa-pruebas/";</script>
+<script src="../letras.js"></script>
+<script src="../mapa-pruebas/comun/base.js"></script>
+<script src="../mapa-pruebas/comun/piezas.js"></script>
+<script src="../mapa-pruebas/comun/r4.js"></script>
+<script src="../mapa-pruebas/comun/olas.js" defer></script>
+<script src="../mapa-pruebas/comun/estelas.js" defer></script>
+<script src="../mapa-pruebas/n/n.js" defer></script>
+<script src="../mapa-pruebas/proceso/proceso.js" defer></script>
+</body>
+</html>

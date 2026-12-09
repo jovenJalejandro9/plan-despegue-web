@@ -1,0 +1,443 @@
+{
+ "_nota": "Peine de Olivo es un negocio INVENTADO (ejemplo de Plan Despegue). Única fuente de sus datos: la web (web-muestra/), el estudio (estudio.js) y la portada (contenido.js) se comprueban contra este fichero con herramientas/coherencia.py.",
+ "nombre": "Peine de Olivo",
+ "sector": "Peluquería",
+ "desde": 2009,
+ "barrio": "Centro",
+ "ciudad": "Linares",
+ "provincia": "Jaén",
+ "direccion": "Calle de la Corredera, 39, local 2",
+ "cp": "23700",
+ "lat": 38.0952,
+ "lon": -3.6360,
+ "whatsapp": "34722727457",
+ "telefono": "722 72 74 57",
+ "instagram": "peinedeolivo",
+ "nota": 4.8,
+ "resenas": 127,
+ "horario": {
+  "0": null,
+  "1": null,
+  "2": [
+   "9:30",
+   "20:00"
+  ],
+  "3": [
+   "9:30",
+   "20:00"
+  ],
+  "4": [
+   "9:30",
+   "20:00"
+  ],
+  "5": [
+   "9:30",
+   "20:00"
+  ],
+  "6": [
+   "9:00",
+   "14:30"
+  ]
+ },
+ "horarioTexto": [
+  [
+   "Lunes",
+   "Cerrado",
+   1
+  ],
+  [
+   "Martes a viernes",
+   "9:30–20:00",
+   [
+    2,
+    3,
+    4,
+    5
+   ]
+  ],
+  [
+   "Sábado",
+   "9:00–14:30",
+   6
+  ],
+  [
+   "Domingo",
+   "Cerrado",
+   0
+  ]
+ ],
+ "excepciones": "24 y 31 de diciembre, de 9:00 a 14:00. En agosto cerramos los sábados, y del 10 al 23, por vacaciones.",
+ "cerrados": [
+  "2026-12-08",
+  "2026-12-25",
+  "2027-01-01",
+  "2027-01-06"
+ ],
+ "franjas": [
+  {
+   "id": "manana",
+   "n": "Por la mañana",
+   "d": ""
+  },
+  {
+   "id": "tarde",
+   "n": "Por la tarde",
+   "d": ""
+  },
+  {
+   "id": "igual",
+   "n": "Me da igual",
+   "d": "lo antes posible"
+  }
+ ],
+ "equipo": [
+  {
+   "id": "rocio",
+   "n": "Rocío",
+   "rol": "Color y canas · la dueña",
+   "txt": "Abrió Peine de Olivo en 2009, después de doce años en un salón de Chamberí. Si vienes por color, mechas o a dejar de taparte las canas, te atiende ella.",
+   "alt": "Rocío, la dueña, con un cuenco de tinte y una paletina, sonriendo en el salón"
+  },
+  {
+   "id": "nerea",
+   "n": "Nerea",
+   "rol": "Corte, rizos y recogidos",
+   "txt": "Corta el rizo en seco, rizo a rizo, y hace los recogidos de bodas y comuniones. Está con nosotros desde 2018.",
+   "alt": "Nerea, con el pelo rizado recogido y un cepillo redondo en la mano, riéndose"
+  },
+  {
+   "id": "dani",
+   "n": "Dani",
+   "rol": "Caballero y niños",
+   "txt": "Degradados, barba y el primer corte de los peques. Los sábados por la mañana su silla no para.",
+   "alt": "Dani, de brazos cruzados con unas tijeras y un peine de madera de olivo"
+  }
+ ],
+ "grupos": [
+  {
+   "t": "Corte y peinado",
+   "servicios": [
+    {
+     "id": "lavar",
+     "n": "Lavar y peinar",
+     "d": "Con cepillo; con plancha u ondas, +5 €",
+     "precio": "desde 16 €",
+     "corto": "Lavar y peinar",
+     "msj": "lavar y peinar"
+    },
+    {
+     "id": "corte",
+     "n": "Lavar, cortar y peinar",
+     "d": "1 h",
+     "precio": "29,50 €",
+     "corto": "Corte",
+     "msj": "un corte"
+    },
+    {
+     "id": "rizo",
+     "n": "Corte para pelo rizado",
+     "d": "En seco, rizo a rizo · 1 h 15 min",
+     "precio": "36 €",
+     "corto": "Corte de rizo",
+     "msj": "cortarme el rizo"
+    },
+    {
+     "id": "flequillo",
+     "n": "Retoque de flequillo",
+     "d": "Sin cita, si hay hueco",
+     "precio": "5 €",
+     "corto": "Flequillo",
+     "msj": "retocar el flequillo"
+    }
+   ]
+  },
+  {
+   "t": "Color",
+   "servicios": [
+    {
+     "id": "raiz",
+     "n": "Tinte en raíz",
+     "d": "Sin amoniaco, +5 € · con peinado",
+     "precio": "27,50 €",
+     "corto": "Tinte de raíz",
+     "msj": "el tinte de raíz"
+    },
+    {
+     "id": "tinte",
+     "n": "Tinte completo",
+     "d": "Con peinado · 1 h 30 min",
+     "precio": "desde 36 €",
+     "corto": "Tinte",
+     "msj": "un tinte completo"
+    },
+    {
+     "id": "mechas",
+     "n": "Mechas papel de plata o peine",
+     "d": "Pelo largo, +6 € · 2 h",
+     "precio": "desde 45 €",
+     "corto": "Mechas",
+     "msj": "unas mechas"
+    },
+    {
+     "id": "balayage",
+     "n": "Balayage con matiz",
+     "d": "Con peinado · 2 h 30 min a 3 h",
+     "precio": "desde 79 €",
+     "corto": "Balayage",
+     "msj": "un balayage"
+    },
+    {
+     "id": "matiz",
+     "n": "Matiz o baño de brillo",
+     "d": "20 min",
+     "precio": "16 €",
+     "corto": "Matiz",
+     "msj": "un matiz"
+    }
+   ]
+  },
+  {
+   "t": "Peinados y recogidos",
+   "servicios": [
+    {
+     "id": "recogido",
+     "n": "Recogido o semirecogido",
+     "d": "Invitadas, comuniones y graduaciones",
+     "precio": "45 € / 32 €",
+     "corto": "Recogido",
+     "msj": "un recogido"
+    },
+    {
+     "id": "novia",
+     "n": "Novia",
+     "d": "Prueba (40 €) y peinado del día (95 €)",
+     "precio": "135 €",
+     "corto": "Novia",
+     "msj": "un peinado de novia, con prueba"
+    }
+   ]
+  },
+  {
+   "t": "Caballero y niños",
+   "servicios": [
+    {
+     "id": "caballero",
+     "n": "Corte caballero",
+     "d": "Con lavado · 30 min",
+     "precio": "14,50 €",
+     "corto": "Caballero",
+     "msj": "un corte de caballero"
+    },
+    {
+     "id": "barba",
+     "n": "Corte y barba",
+     "d": "Solo arreglo de barba, 8 €",
+     "precio": "21 €",
+     "corto": "Corte y barba",
+     "msj": "corte y barba"
+    },
+    {
+     "id": "nino",
+     "n": "Corte niño y niña",
+     "d": "Hasta 12 años",
+     "precio": "11 €",
+     "corto": "Niño",
+     "msj": "un corte de niño"
+    }
+   ]
+  },
+  {
+   "t": "Tratamientos",
+   "servicios": [
+    {
+     "id": "hidratacion",
+     "n": "Tratamiento hidratante o reparador",
+     "d": "Con masaje · 20 min",
+     "precio": "18 €",
+     "corto": "Hidratación",
+     "msj": "una hidratación"
+    },
+    {
+     "id": "keratina",
+     "n": "Alisado orgánico o de keratina",
+     "d": "Dura 3 o 4 meses · de 2 h 30 min a 4 h",
+     "precio": "desde 120 €",
+     "corto": "Keratina",
+     "msj": "un alisado de keratina"
+    }
+   ]
+  }
+ ],
+ "trabajos": [
+  {
+   "id": "bob",
+   "t": "Bob francés con flequillo",
+   "sub": "Corte",
+   "serv": "corte",
+   "quien": "nerea",
+   "alt": "Bob a la altura de la mandíbula con flequillo recto, castaño oscuro"
+  },
+  {
+   "id": "balayage",
+   "t": "Balayage miel",
+   "sub": "Color",
+   "serv": "balayage",
+   "quien": "rocio",
+   "alt": "Melena larga ondulada con balayage miel y caramelo, vista de espaldas"
+  },
+  {
+   "id": "rizos",
+   "t": "Corte para rizo",
+   "sub": "Corte en seco",
+   "serv": "rizo",
+   "quien": "nerea",
+   "alt": "Pelo rizado por los hombros, rizos definidos con volumen"
+  },
+  {
+   "id": "degradado",
+   "t": "Degradado con textura",
+   "sub": "Caballero",
+   "serv": "caballero",
+   "quien": "dani",
+   "alt": "Hombre con degradado en los laterales y textura arriba, de perfil"
+  },
+  {
+   "id": "pixie",
+   "t": "Pixie con canas",
+   "sub": "Corte",
+   "serv": "corte",
+   "quien": "rocio",
+   "alt": "Pixie corto con canas naturales plateadas, de perfil"
+  },
+  {
+   "id": "cobrizo",
+   "t": "Cobrizo",
+   "sub": "Tinte completo",
+   "serv": "tinte",
+   "quien": "rocio",
+   "alt": "Melena lisa por la clavícula de color cobrizo intenso, de perfil"
+  },
+  {
+   "id": "recogido",
+   "t": "Recogido de invitada",
+   "sub": "Peinado",
+   "serv": "recogido",
+   "quien": "nerea",
+   "alt": "Moño bajo pulido con raya al lado, visto de espaldas"
+  },
+  {
+   "id": "shag",
+   "t": "Capas con flequillo cortina",
+   "sub": "Corte",
+   "serv": "corte",
+   "quien": "nerea",
+   "alt": "Media melena en capas con flequillo cortina, castaño claro"
+  },
+  {
+   "id": "rubio",
+   "t": "Babylights rubio ceniza",
+   "sub": "Mechas",
+   "serv": "mechas",
+   "quien": "rocio",
+   "alt": "Pelo largo liso con mechas finas rubio ceniza, visto de espaldas"
+  },
+  {
+   "id": "clasico",
+   "t": "Clásico a tijera",
+   "sub": "Caballero",
+   "serv": "caballero",
+   "quien": "dani",
+   "alt": "Hombre mayor con pelo canoso cortado a tijera con raya al lado"
+  }
+ ],
+ "resenasLista": [
+  {
+   "n": "Pilar Gómez",
+   "autor": "Local Guide · 41 reseñas",
+   "color": "#7A6A4F",
+   "estrellas": 5,
+   "cuando": "hace 3 semanas",
+   "t": "Voy con Rocío desde que abrieron y ahora también traigo a mi hija. Tengo bastantes canas y me las cubre sin que quede ese color plano de tinte. Y antes de empezar te dice lo que va a costar, así que al pagar no hay sorpresas."
+  },
+  {
+   "n": "Lucía Ramos",
+   "autor": "12 reseñas",
+   "color": "#8B5A36",
+   "estrellas": 4,
+   "cuando": "hace un mes",
+   "t": "Fui a arreglar unas mechas que me habían dejado naranjas en otro sitio y Rocío me lo igualó en una sola sesión, encantada con el color. Le pongo 4 porque aun teniendo cita esperé casi 20 minutos, eso sí me avisaron por whatsapp antes de salir de casa."
+  },
+  {
+   "n": "Sergio M.",
+   "autor": "4 reseñas",
+   "color": "#4F6A7A",
+   "estrellas": 5,
+   "cuando": "hace 2 meses",
+   "t": "Dani me corta desde que me vine a vivir a Linares, hace ya dos años. Degradado perfecto y 14,50€ con lavado. Recomiendo 100%"
+  },
+  {
+   "n": "Raquel Peña",
+   "autor": "6 reseñas · 2 fotos",
+   "color": "#6B4F7A",
+   "estrellas": 5,
+   "cuando": "hace 1 año",
+   "t": "Tengo el pelo muy rizado y siempre salía de las peluquerías con forma de triángulo. Nerea me lo corta en seco, rizo a rizo, y por fin tiene forma. Tarda más que un corte normal pero merece la pena!!"
+  },
+  {
+   "n": "Ana Belén Torres",
+   "autor": "3 reseñas",
+   "color": "#5C6B45",
+   "estrellas": 5,
+   "cuando": "hace 5 días",
+   "t": "Nerea le hizo el recogido a mi hija para la comunion y aguanto perfecto todo el dia, hasta despues del convite. Repetiremos seguro 😊"
+  },
+  {
+   "n": "MERCEDES ALONSO",
+   "autor": "1 reseña",
+   "color": "#7A4F55",
+   "estrellas": 5,
+   "cuando": "hace 4 meses",
+   "t": "Muy bien, como siempre."
+  }
+ ],
+ "notasCarta": [
+  [
+   "gota",
+   "Si es tu primer tinte con nosotras, pásate 48 horas antes para la prueba de alergia. Es gratis y son 5 minutos."
+  ],
+  [
+   "reloj",
+   "Si no puedes venir, avísanos con 24 horas (48 para mechas y alisados) y le damos tu hueco a otra persona."
+  ],
+  [
+   "tarjeta",
+   "Pagas con tarjeta, en efectivo o por Bizum. Tenemos tarjeta regalo del importe que quieras."
+  ],
+  [
+   "regalo",
+   "Si vas a cortarte más de 20 cm, te lo guardamos para donarlo a una asociación que hace pelucas para pacientes de cáncer."
+  ]
+ ],
+ "frasePie": "Peluquería en Linares desde 2009.",
+ "fichaGoogle": "https://www.google.com/maps/search/?api=1&query=Calle+de+la+Corredera+39+23700+Linares+Jaen",
+ "comoLlegarUrl": "https://www.google.com/maps/dir/?api=1&destination=Calle+de+la+Corredera+39+23700+Linares+Jaen",
+ "comoLlegar": [
+  [
+   "bus",
+   "Parada «Corredera»: líneas urbanas hacia el centro de Linares."
+  ],
+  [
+   "tren",
+   "Estación Linares-Baeza, a 15 minutos en coche."
+  ],
+  [
+   "coche",
+   "Aparcamiento público del Centro, a 5 minutos andando."
+  ]
+ ],
+ "mapa": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "pieReferencia": "Bus: parada Corredera"
+}

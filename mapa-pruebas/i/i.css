@@ -1,0 +1,66 @@
+/* Opción I · «Ventas en directo» */
+
+/* Piezas: grandes en escritorio, contenidas en móvil (nunca tapan España entera) */
+.op-i .i-slot{--k:1.1}
+.op-i .i-slot.k-marca{--k:1.08}
+.op-i .i-slot.k-movil{--k:1.02}
+.op-i .i-slot.k-atril{--k:1.14}
+.op-i .i-slot .pz{rotate:-1.5deg}
+.op-i .i-slot.k-atril .pz,.op-i .i-slot.k-movil .pz{rotate:1.5deg}
+
+/* Indicador de desplazar: abajo a la izquierda, bajo la columna del texto */
+@media (min-width:900px){
+  .op-i .r4 .mp-in{position:static}
+  .op-i .r4-baja{left:max(32px,calc((100% - 1240px) / 2));translate:0 0;flex-direction:row;gap:10px;padding:6px 0;bottom:20px}
+  .op-i .r4-baja.ido{translate:0 10px}
+}
+
+/* ===== Feed en directo: pila de notificaciones sobre Francia ===== */
+.i-feed{position:absolute;top:12px;right:22px;width:272px;z-index:6;padding:10px 10px 4px 12px;border-radius:18px;
+  background:rgba(255,255,255,.76);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+  box-shadow:0 0 0 1px rgba(16,34,58,.07),0 2px 4px rgba(16,34,58,.05),0 22px 44px -24px rgba(16,34,58,.4);overflow:hidden}
+.i-feed:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--marca)}
+.i-feed-c{display:flex;align-items:center;gap:8px;font-size:11.5px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta)}
+.i-vivo{position:relative;width:8px;height:8px;border-radius:50%;background:var(--rosa)}
+.i-vivo:after{content:"";position:absolute;inset:-4px;border-radius:50%;box-shadow:0 0 0 2px var(--rosa);opacity:0;animation:i-vivo 1.8s var(--e-out) infinite}
+@keyframes i-vivo{0%{transform:scale(.4);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+.i-cuenta{margin-left:auto;font-weight:500;letter-spacing:0;text-transform:none;color:var(--suave);font-size:12px}
+.i-cuenta b{display:inline-block;font-weight:600;color:var(--tinta);font-variant-numeric:tabular-nums}
+.i-cuenta b.late{animation:i-late .5s var(--muelle)}
+@keyframes i-late{from{transform:translateY(-4px);color:var(--azul)}to{transform:none}}
+.i-feed-l{position:relative;list-style:none;margin:8px 0 0;padding:0;height:88px;
+  -webkit-mask-image:linear-gradient(transparent,#000 22px);mask-image:linear-gradient(transparent,#000 22px)}
+.i-feed-l li{--i:0;position:absolute;left:0;right:0;bottom:0;height:38px;display:flex;align-items:center;gap:9px;
+  transform:translateY(calc(var(--i) * -42px)) scale(calc(1 - max(var(--i),0) * .03));transform-origin:50% 100%;
+  opacity:calc(1 - max(var(--i),0) * .38);transition:transform .7s var(--muelle),opacity .45s ease}
+.i-feed-l li[style*="--i: -1"]{opacity:0}
+.i-feed-l li.fuera{opacity:0!important;transform:translateY(-150px) scale(.9)}
+.i-ic{flex:0 0 28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--c)}
+.i-ic svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
+.i-feed .f-google .i-ic svg,.i-feed .f-redes .i-ic svg{stroke:var(--tinta)}
+.i-tx{display:grid;min-width:0;flex:1}
+.i-tx b{font-weight:500;font-size:13px;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.i-tx small{font-size:11.5px;line-height:15px;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.i-feed time{flex:none;align-self:flex-start;margin-top:3px;font-size:11px;line-height:14px;color:var(--suave)}
+.i-feed li.llega time{color:var(--rosa-o,#D4126A);font-weight:600}
+
+/* Avisos junto al impacto: más compactos que los de las piezas */
+.op-i .i-avisos .av-n{box-shadow:0 0 0 1px rgba(16,34,58,.07),0 2px 4px rgba(16,34,58,.08),0 18px 36px -16px rgba(16,34,58,.42)}
+
+@media (max-width:899px){
+  .i-feed{display:none}
+  .op-i .i-slot{--k:.7}
+  .op-i .i-slot.k-marca{--k:.72}
+  .op-i .i-slot.k-movil{--k:.68}
+  .op-i .i-slot.k-atril{--k:.7}
+  .op-i .i-slot.k-ficha,.op-i .i-slot.k-post{--k:.74}
+}
+.quieto .i-vivo:after{animation:none;opacity:0}
+@media (prefers-reduced-motion:reduce){.i-vivo:after,.i-cuenta b{animation:none!important}.i-feed-l li{transition:none}}
+
+/* el aviso vuela por encima del cristal del feed; las líneas viejas, apagadas: el ojo va a una sola cosa */
+.op-i .i-avisos{z-index:7}
+.i-feed li .i-tx b,.i-feed li .i-tx small,.i-feed li .i-ic,.i-feed li time{transition:color .6s ease,filter .6s ease,opacity .6s ease}
+.i-feed li:not(.llega) .i-tx b{font-weight:400;color:var(--suave)}
+.i-feed li:not(.llega) .i-tx small{color:#8A97A8}
+.i-feed li:not(.llega) .i-ic{filter:saturate(.45);opacity:.7}

@@ -319,3 +319,7 @@ figcaption span{flex:0 0 auto;font-weight:500;color:var(--cota-o);font-variant-n
   .pensar-l h3{font-size:19px;line-height:26px}
 }
 @media print{.pensar{break-inside:avoid}}
+/* La conclusión de la temporada (regla T) */
+.temp-lee{margin-top:40px;font-size:14px;line-height:21px;color:#33445A}
+.temp-lee b{font-weight:600;color:var(--tinta)}
+.temp-lee + .fuente{margin-top:14px}

@@ -106,7 +106,8 @@ const DATOS = {
       medidas: 'antesDespues',   // las etiquetas salen de los ejemplos que hay: nunca una mejora sin su ejemplo
       antesDespues: [
         { n: 'tienda', w: 1100, h: 825, t: 'Luz · Tu tienda de Descubridores', cambio: 'Luz y color equilibrados y más contraste. La tienda, tal cual es.' },
-        { n: 'corona', w: 880, h: 1100, t: 'Fondo desenfocado · Corona', cambio: 'La tienda queda desenfocada detrás y la corona se lleva toda la atención. La corona y su cinta, como son.' },
+        { n: 'corona', w: 880, h: 1100, t: 'Fondo desenfocado · Corona', cambio: 'La tienda queda desenfocada detrás, con el mismo tono a los dos lados, y la corona se lleva toda la atención. La corona, como es.' },
+        { n: 'cinta', w: 495, h: 880, t: 'Datos personales fuera · La cinta de la corona', cambio: 'La cinta llevaba la dedicatoria de un cliente. En tu web va lisa: ningún encargo enseña lo que es de otro.' },
         { n: 'portada', w: 880, h: 1100, aw: 1, ah: 1, lado: true, t: 'Sin fondo · Ramo Alegría', cambio: 'La foto de tu catálogo y tu portada nueva: el mismo ramo, sin fondo, de pie sobre tu mostrador.' },
         { n: 'tono', w: 1320, h: 550, t: 'Tono de tu web · Tu catálogo', cambio: 'Cada foto llegaba con un fondo de un color. Ahora todas comparten el salvia de tu web, así el catálogo se ve como una sola serie.' },
         { n: 'domicilio', w: 880, h: 1100, aw: 3, ah: 4, lado: true, t: 'Encuadre · Ramo a domicilio', cambio: 'Encuadre más cerrado y más luz: el ramo ocupa casi toda la foto y la calle pasa a segundo plano.' }
@@ -264,10 +265,10 @@ const DATOS = {
     const totalB = parseInt(String(B.total).replace(/\D/g, ''), 10);
     // A · lo que se pierde por el camino
     if (totalB) {
-      const v = Math.round(totalB / 10 / 10) * 10;
-      out.push({ q: `De las ${num(totalB)} búsquedas al mes, ¿cuántas acaban en tu web o en tu ${D.local || 'tienda'}?`,
-        t: `Si solo 1 de cada 10 entra en tu web, son unas ${num(v)} visitas al mes. Cada una es alguien que ya quiere lo que vendes. Lo que vea ahí decide si te llama o sigue buscando.`,
-        d: 'Supuesto prudente: 1 de cada 10 búsquedas', rel: B.relleno });
+
+      out.push({ q: `Cada mes, ${num(totalB)} búsquedas de lo que vendes en ${D.zona}. ¿Cuántas acaban en tu ${D.local || 'tienda'}?`,
+        t: `Es mucha gente que ya quiere comprar. Cada visita a tu web que convence es un cliente más; cada una que no, se va a otro. Tu web tiene que convertir el máximo posible.`,
+        d: `Búsquedas al mes en ${D.zona}`, rel: B.relleno });
     }
     // B / B′ · reseñas frente a la zona
     const yo = propios.reduce((m, x) => x[4] > m[4] ? x : m, propios[0]);
@@ -275,11 +276,11 @@ const DATOS = {
     if (yo && rival && yo[4] >= rival[4] && (yo[4] - rival[4]) / yo[4] < .25) {
       out.push({ q: `Imagina que tu tienda de ${sitio(yo)} tuviera 100 reseñas más.`,
         t: `Hoy es la que más reseñas tiene a ${num(R)} km a la redonda, con ${num(yo[4])}, pero la siguiente tiene ${num(rival[4])}. Con ${num(yo[4] + 100)}, nadie se le acercaría. Google tiene en cuenta cuántas reseñas tienes al ordenar quién sale primero.`,
-        d: `Google Maps · ${num(yo[4])} frente a ${num(rival[4])} reseñas` });
+        d: `Reseñas en Google Maps · tu tienda: ${num(yo[4])} · la siguiente: ${num(rival[4])}` });
     } else if (yo && rival && rival[4] > yo[4] && rival[4] <= yo[4] * 2) {
       out.push({ q: `Te faltan ${num(rival[4] - yo[4] + 1)} reseñas para ser la que más tiene de la zona.`,
         t: `La que más tiene a ${num(R)} km suma ${num(rival[4])}; tú, ${num(yo[4])}. ¿Cuántos clientes contentos pasan por tu mostrador en un mes?`,
-        d: `Google Maps · ${num(yo[4])} frente a ${num(rival[4])} reseñas` });
+        d: `Reseñas en Google Maps · tu tienda: ${num(yo[4])} · la que más tiene: ${num(rival[4])}` });
     }
     // C · la distancia no protege
     const lejos = otros.filter(x => x[2] > 3);
@@ -314,6 +315,20 @@ const DATOS = {
     }
     return out.slice(0, 4);
   };
+  /* Lo que dice la temporada: los meses fuertes (con su fecha) y el mes flojo, para planificar (REFLEXIONES.md, regla T) */
+  const temporadaLectura = (() => {
+    if (!T || !T.meses) return '';
+    const media = T.meses.reduce((a, b) => a + b, 0) / 12;
+    const altos = T.meses.map((v, i) => ({ i, v })).filter(x => x.v / media > 1.15).sort((a, b) => b.v - a.v).slice(0, 3).sort((a, b) => a.i - b.i);
+    const bajo = T.meses.map((v, i) => ({ i, v })).sort((a, b) => a.v - b.v)[0];
+    if (!altos.length) return '';
+    const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const nom = x => `<b>${MES[x.i]}</b>${T.picos && T.picos[x.i] ? ` (${esc(T.picos[x.i])})` : ''}`;
+    const lista = altos.map(nom), y = lista.length > 1 ? lista.slice(0, -1).join(', ') + ' y ' + lista.at(-1) : lista[0];
+    const max = Math.round((altos.reduce((m, x) => x.v > m ? x.v : m, 0) / media - 1) * 100);
+    const menos = Math.round((1 - bajo.v / media) * 100);
+    return `Tus meses fuertes son ${y}: hasta un ${max} % más de búsquedas que un mes normal. Ten la web, la ficha y el escaparate listos unas semanas antes.${menos >= 20 ? ` En ${MES[bajo.i]} se busca un ${menos} % menos: buen momento para preparar el siguiente pico.` : ''}`;
+  })();
   const pensar = (() => {
     const r = reflexiones(); if (!r.length) return '';
     return `
@@ -346,6 +361,7 @@ const DATOS = {
         <div class="meses">${T.meses.map((v, i) => `
           <span class="${T.picos[i] ? 'pico' : ''}" style="--h:${pct(v, maxM)}"><i style="height:${pct(v, maxM)}"></i><small>${MESES[i]}</small>${T.picos[i] ? `<b>${esc(T.picos[i])}</b>` : ''}</span>`).join('')}
         </div>
+        ${temporadaLectura ? `<p class="temp-lee">${temporadaLectura}</p>` : ''}
         <p class="fuente">Mismo origen · cada barra, un mes</p>
       </article>
     </div>

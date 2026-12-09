@@ -1,0 +1,41 @@
+/* «Cómo funciona» (#como): una ilustración por paso; el 01/02/03 y los textos, como estaban.
+   Ilustraciones en img/como/ (fuente: mapa-pruebas/proceso/img/fuente/c-p*.png). Tokens de estilos.css. */
+
+#como .pasos{display:grid;grid-template-columns:minmax(0,1fr);row-gap:44px;column-gap:0;align-items:start}
+#como .paso{border:0;padding:0;display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:6px;align-content:start}
+#como .paso-ilu{grid-column:1/-1;grid-row:1;margin:0 0 20px;aspect-ratio:3/2;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--linea),0 1px 2px rgba(16,34,58,.04),0 22px 40px -30px rgba(16,34,58,.30);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+#como .paso-ilu img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;will-change:transform}
+#como .paso{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+#como.anim-listo .paso{opacity:0;transform:translateY(22px)}
+#como.anim-listo.dentro .paso{opacity:1;transform:none}
+#como.anim-listo.dentro .p2{transition-delay:.12s}
+#como.anim-listo.dentro .p3{transition-delay:.24s}
+#como.dentro .p1 .paso-ilu img{animation:como-respira 7.5s ease-in-out infinite}
+#como.dentro .p2 .paso-ilu img{animation:como-respira 8.5s ease-in-out 1.4s infinite}
+#como.dentro .p3 .paso-ilu img{animation:como-respira 9.5s ease-in-out 2.8s infinite}
+@keyframes como-respira{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.032) translateY(-3px)}}
+@media (hover:hover){#como .paso:hover .paso-ilu{transform:translateY(-4px);box-shadow:0 0 0 1px var(--linea),0 26px 48px -28px rgba(16,34,58,.36)}}
+@media (prefers-reduced-motion:reduce){#como.anim-listo .paso{opacity:1;transform:none}#como .paso-ilu img{animation:none!important}}
+#como .paso-n{grid-column:1;grid-row:2/span 2;align-self:start}
+#como .paso h3{grid-column:2;grid-row:2}
+#como .paso p{grid-column:2;grid-row:3}
+
+/* tableta: la ilustración a la izquierda y el paso a su lado */
+@media (min-width:640px) and (max-width:899px){
+  #como .pasos{row-gap:32px}
+  #como .paso{grid-template-columns:minmax(0,5fr) 64px minmax(0,6fr);grid-template-rows:auto auto;column-gap:0;align-items:center}
+  #como .paso-ilu{grid-column:1;grid-row:1/span 2;margin:0 28px 0 0}
+  #como .paso-n{grid-column:2;grid-row:1/span 2;align-self:center}
+  #como .paso h3{grid-column:3;grid-row:1;align-self:end;margin-top:0}
+  #como .paso p{grid-column:3;grid-row:2;align-self:start}
+}
+
+/* escritorio: tres columnas, la ilustración arriba */
+@media (min-width:900px){
+  #como .pasos{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;row-gap:0}
+  #como .paso{grid-area:auto;grid-template-columns:80px minmax(0,1fr);column-gap:4px}
+  #como .paso-ilu{margin-bottom:28px}
+  #como .paso h3{margin-top:4px}
+  #como .paso p{max-width:none}
+}
+@media (min-width:1200px){#como .pasos{column-gap:40px}}

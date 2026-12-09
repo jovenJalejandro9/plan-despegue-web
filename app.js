@@ -9,7 +9,7 @@ const eur = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const abajo = (n, k) => Math.floor(n / k) * k;
 const invitado = document.documentElement.classList.contains('invitado');
 const q = new URLSearchParams(location.search);
-const PUBLICADA = false;
+const PUBLICADA = true;
 const A = D.accion;
 
 /* Volver a su propuesta */
@@ -21,9 +21,10 @@ document.addEventListener('click', e => { const v = e.target.closest('[data-volv
 
 /* La D de colores (LETRAS.icon, sin tocar letras.js): un trazo por frente */
 const CUT = [[93, 122], [22, 47.5], [47.5, 70], [70, 93]];
-const icono = () => LETRAS.icon(C, CUT);
-$$('[data-icono]').forEach(el => el.innerHTML = icono());
-$('#indice-d').innerHTML = icono();
+/* 8-dic: la D de todas las pastillas es la D del logo (decidida), no el icono */
+const icono = () => LETRAS.Dp('Google Sans Flex', 500, { c: C, top: 'no', ang: 70, chip: 'palo' });
+const pintaIconos = () => { $$('[data-icono]').forEach(el => el.innerHTML = icono()); const i = $('#indice-d'); if (i) i.innerHTML = icono(); };
+document.fonts.load("500 100px 'Google Sans Flex'").then(pintaIconos).catch(pintaIconos);
 
 /* Piezas reales */
 const movil = (id, alt, cls = '') => `<div class="movil ${cls}"><div class="movil-pant"><img src="img/trabajos/movil-${id}.webp" alt="${esc(alt)}" width="560" height="2872" loading="lazy" decoding="async"></div></div>`;
@@ -41,11 +42,17 @@ const impresa = (id, tipo) => {
   const alt = tipo === 'cartel' ? `Prueba de imprenta del cartel A3 de ${n.n}` : tipo === 'tarjeta' ? `Prueba de imprenta de la tarjeta de ${n.n}: anverso y reverso, 85 × 55 mm` : `Prueba de imprenta del cartel A3 y del atril con QR de ${n.n}`;
   return prueba(`img/piezas/${tipo}-${id}.webp`, alt, w, h, `prueba-${tipo}`);
 };
+/* La tarjeta como objeto: anverso y, al segundo, se da la vuelta sola (tocándola vuelve a girar) */
+const naipe = id => {
+  const n = D.negocios[id];
+  return `<figure class="naipe"><button class="naipe-c" type="button" aria-pressed="false" aria-label="Tarjeta de ${esc(n.n)}: dar la vuelta">
+    <img class="na" src="img/piezas/tarjeta-${id}-a.webp" alt="Anverso de la tarjeta de ${esc(n.n)}" width="880" height="570" decoding="async">
+    <img class="nr" src="img/piezas/tarjeta-${id}-r.webp" alt="Reverso de la tarjeta de ${esc(n.n)}" width="880" height="570" decoding="async">
+  </button></figure>`;
+};
 
-/* Portada: la ficha que asoma junto al móvil */
-$('#ficha-portada').innerHTML = ficha('flor', '', hecho).replace('<figcaption class="rotulo"></figcaption>', '');
 
-/* 2 · Despegue 2026: un solo reloj para toda la página (fecha real de cierre) */
+/* 2 · Despegue Negocio Local: un solo reloj para toda la página (fecha real de cierre) */
 const CIERRE = new Date(D.accion.cierreISO).getTime();
 const dos = n => String(n).padStart(2, '0');
 const reloj = () => {
@@ -58,46 +65,153 @@ const reloj = () => {
 };
 reloj(); const relojT = setInterval(() => { if (!reloj()) clearInterval(relojT); }, 1000);
 
-/* 3 · Qué incluye el Plan */
-const P = D.plan, F = Object.fromEntries(D.frentes.map(f => [f.id, f]));
-const et = id => `<p class="frente-et"><i></i>${F[id].donde}</p>`;
+/* 3 · Qué incluye el Plan: rejilla de tarjetas al estilo de Stripe (reglas en estudio/stripe-bento/NOTAS.md).
+   Fila 1: web (2) + Google (1) · fila 2: redes, marca y mostrador · fila 3: el estudio (3).
+   Se mueven tres, cada una a su manera: los avisos de la ficha (bucle lento), las barras del estudio (al entrar, una vez)
+   y el vídeo del atril. El resto, quietas. Todo se para fuera de pantalla y con reduced-motion. */
+const P = D.plan, F = Object.fromEntries(D.frentes.map(f => [f.id, f])), AV = D.avisosPlan, EM = D.estudioMuestra;
+const et = (id, t) => `<p class="bc-et"><i></i>${t || F[id].donde}</p>`;
+const bcTxt = (id, extra = '', t) => `<div class="bc-txt">${et(id, t)}<h3>${P[id].titulo}</h3>${extra}</div>`;
+const IC = {
+  lupa: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="M15 15l5 5"/>',
+  web: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+  mensaje: '<path d="M4 5.5h16v10H9l-5 4z"/>'
+};
+const aviso = ([t, d, i], cls = '') => `<div class="bc-av ${cls}"><span class="bc-av-i"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg></span><span class="bc-av-t"><b>${t}</b><small>${d}</small></span></div>`;
+const n = D.ejemplo;
+const IG = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-5 4z"/></svg><svg viewBox="0 0 24 24"><path d="M20 4L3 11l7 2 2 7z"/></svg>';
+const MES = ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+const maxT = EM.terminos[0][1], maxM = Math.max(...EM.meses);
+const miles = v => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 $('#frentes').innerHTML = `
-<article class="frente frente-web" id="f-web" style="--c:var(--azul);--t:var(--azul-t);--i:0">
-  <div class="frente-txt">${et('web')}<h3>${P.web.titulo}</h3><p>${P.web.texto}</p>
-</div>
-  <div class="frente-pz"${R(D.negociosRelleno)}>${movil('flor', 'La web de Floristería Verde en un móvil', 'pasa-sola')}</div>
+<article class="bc bc-2 bc-web" id="f-web" style="--c:var(--azul);--t:var(--azul-t)">
+  ${bcTxt('web', `<a class="btn-texto bc-abrir" href="${n.web}">Abrir la web de ejemplo <span aria-hidden="true">→</span></a>`)}
+  <div class="bc-vis">${D.piezasImg.web}</div>
 </article>
-<article class="frente" id="f-google" style="--c:var(--agua);--t:var(--agua-t);--i:1">
-  ${et('google')}<h3>${P.google.titulo}</h3><p>${P.google.texto}</p>
-  <div class="frente-pz"${R(D.negociosRelleno)}>${ficha('flor', 'Así queda tu ficha en Google', hecho)}</div>
+<article class="bc bc-google" id="f-google" style="--c:var(--agua);--t:var(--agua-t)">
+  ${bcTxt('google')}
+  <div class="bc-vis">
+    <div class="bc-avisos" aria-hidden="true">${AV.google.map((a, i) => aviso(a, i ? '' : 'es')).join('')}</div>
+    <figure class="bc-ficha"><img src="img/olivo/fotos-olivo.webp" alt="Fotos de ${esc(n.n)}: su fachada con el rótulo, el salón por dentro y un balayage" width="720" height="400" loading="lazy" decoding="async">
+      <figcaption><b>${esc(n.n)}</b><span>${n.nota} <span class="bc-est" role="img" aria-label="${n.nota} de 5 estrellas">★★★★★</span> (${n.resenas}) · ${esc(n.s)}</span><span>${esc(n.l)}</span>
+      <span class="bc-bts" aria-hidden="true"><i>Llamar</i><i>Cómo llegar</i><i>Web</i></span></figcaption></figure>
+  </div>
 </article>
-<article class="frente" id="f-local" style="--c:var(--rosa);--t:var(--rosa-t);--i:2">
-  ${et('local')}<h3>${P.local.titulo}</h3><p>${P.local.texto}</p>
-  <div class="frente-pz"${R(D.negociosRelleno)}>${impresa('flor', 'cartel-atril')}<p class="pie-pz">Cartel A3 y atril con QR · prueba de imprenta</p></div>
+<article class="bc bc-redes" id="f-redes" style="--c:var(--amar);--t:var(--amar-t)">
+  ${bcTxt('redes')}
+  <div class="bc-vis"${R(P.redes.relleno)}>
+    <figure class="bc-post"><div class="ig-c"><img src="img/olivo/avatar-olivo.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><b>${n.ig}</b></div>
+      <img class="ig-img" src="img/olivo/post-olivo-600.webp" alt="Post de Instagram de ${esc(n.n)}: una clienta de perfil con su melena cobriza, con el sello de la peluquería" width="600" height="600" loading="lazy" decoding="async">
+      <div class="ig-a" aria-hidden="true">${IG}</div><p class="ig-p"><b>${n.ig}</b> ${AV.post}</p></figure>
+    ${aviso(AV.redes, 'bc-av-redes')}
+  </div>
 </article>
-<article class="frente" id="f-mano" style="--c:var(--amar);--t:var(--amar-t);--i:3">
-  ${et('mano')}<h3>${P.mano.titulo}</h3><p>${P.mano.texto}</p>
-  <div class="frente-pz"${R(D.negociosRelleno)}>${impresa('flor', 'tarjeta')}<p class="pie-pz">Tarjeta de 85 × 55 mm · anverso y reverso</p></div>
+<article class="bc bc-marca" id="f-mano" style="--c:var(--tinta);--t:var(--gris)">
+  ${bcTxt('mano')}
+  <div class="bc-vis"><img class="bc-lamina" src="img/olivo/marca-olivo.webp" alt="Lámina de marca de ${esc(n.n)}: logotipo, versión en negativo, símbolo de hoja y peine, sus cuatro colores con sus códigos, sus dos letras y el rótulo de la fachada" width="780" height="1240" loading="lazy" decoding="async"></div>
+</article>
+<article class="bc bc-local" id="f-local" style="--c:var(--rosa);--t:var(--rosa-t)">
+  ${bcTxt('local')}
+  <div class="bc-vis atril"><div class="atril-v">
+    ${quieto ? '' : `<video muted loop playsinline preload="none" poster="img/atril-olivo/poster.webp" aria-label="Un móvil escanea el atril de ${esc(n.n)} y abre, por turnos, la página para dejar una reseña, sus trabajos y un WhatsApp con la cita ya escrita"><source src="img/atril-olivo/atril.webm" type="video/webm"><source src="img/atril-olivo/atril.mp4" type="video/mp4"></video>`}
+    <img class="atril-quieta" src="img/atril-olivo/atril-mesa.webp" alt="El atril de ${esc(n.n)} sobre el mostrador de la peluquería, con su QR" width="1024" height="1223" loading="lazy" decoding="async">
+  </div></div>
+</article>
+<article class="bc bc-3 bc-estudio" id="f-estudio" style="--c:var(--tinta);--t:var(--gris)">
+  ${bcTxt('estudio', `<a class="btn-texto" href="estudio-muestra/">Ver un estudio de muestra <span aria-hidden="true">→</span></a>`, 'Tu estudio')}
+  <div class="bc-vis">
+    <div class="em-hoja" data-em>
+      <div class="em-tabs" role="tablist" aria-label="Vistas del estudio">
+        <button type="button" role="tab" aria-selected="true" data-em-t="0"><i>01</i> Mercado</button>
+        <button type="button" role="tab" aria-selected="false" data-em-t="1"><i>02</i> Competencia</button>
+        <button type="button" role="tab" aria-selected="false" data-em-t="2"><i>03</i> Diseño</button>
+      </div>
+      <div class="em-panes">
+        <div class="em-pane es" data-em-p="0">
+          <div class="em-g">
+            <div class="em-t"><p class="em-et">Búsquedas al mes</p><p class="em-n">${EM.total}</p>
+              <ul class="em-b">${EM.terminos.map(([t, v], i) => `<li style="--d:${[0, 60, 110, 150, 180][i]}ms"><span>«${t}»</span><b>${miles(v)}</b><i><s style="--v:${(v / maxT).toFixed(3)}"></s></i></li>`).join('')}</ul></div>
+            <div class="em-t em-tm"><p class="em-et">Picos de demanda</p>
+              <div class="em-m">${EM.meses.map((v, i) => `<span class="${EM.picos[i] ? 'pico' : ''}" style="--h:${(v / maxM).toFixed(3)};--d:${Math.round(240 + 420 * Math.sqrt(i / 11))}ms"><i></i><small>${MES[i]}</small>${EM.picos[i] ? `<b>${EM.picos[i]}</b>` : ''}</span>`).join('')}</div></div>
+          </div>
+        </div>
+        <div class="em-pane" data-em-p="1">
+          <div class="em-comp">
+            <div class="em-comp-top"><p class="em-et">En tu zona</p><p class="em-n">${EM.competencia.total}</p></div>
+            <ul class="em-rk">${EM.competencia.lista.map(([nom, nota, res, tu]) => `<li class="${tu ? 'tu' : ''}"><span><b>${nom}</b>${tu ? '<em>Tú</em>' : ''}</span><span class="em-rk-m">★ ${nota} · ${res}</span><i><s style="--v:${(res / 212).toFixed(3)}"></s></i></li>`).join('')}</ul>
+            <p class="em-gap"><span>Oportunidad</span>${EM.competencia.brecha}</p>
+          </div>
+        </div>
+        <div class="em-pane" data-em-p="2">
+          <div class="em-g">
+            <div class="em-t"><p class="em-et">Primera pantalla</p><p class="em-n">${EM.diseno.mirada}</p><p class="em-sub">${EM.diseno.miradaTxt}</p>
+              <div class="em-split" aria-hidden="true"><i style="width:57%;background:var(--azul)"></i><i style="width:43%;background:#D5DCE8"></i></div>
+              <div class="em-fonts">${EM.diseno.letras.map(f => `<span>${f}</span>`).join('')}</div></div>
+            <div class="em-t"><p class="em-et">Paleta de tu local</p>
+              <ul class="em-pal">${EM.diseno.paleta.map(([nom, hex, pct]) => `<li><i style="background:${hex}"></i><span>${nom}</span><b>${pct}%</b></li>`).join('')}</ul>
+              <div class="em-pal-bar" aria-hidden="true">${EM.diseno.paleta.map(([, hex, pct]) => `<span style="width:${pct}%;background:${hex}"></span>`).join('')}</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </article>`;
-$('#crece').innerHTML = `<p class="crece-t"><span class="crece-mas" aria-hidden="true">+</span><span><b>${D.crece.t}</b> ${D.crece.d}</span></p><ul class="crece-l"${R(D.crece.relleno)}>${D.crece.chips.map(c => `<li>${c}</li>`).join('')}</ul>`;
-/* En móvil, las cuatro tarjetas van en carrusel: «1 de 4» y cuatro puntos que se pueden pulsar */
-const fr = $('#frentes'), frs = $$('.frente');
-fr.insertAdjacentHTML('afterend', `<div class="fr-ind" id="fr-ind"><span class="fr-n" aria-live="polite">Desliza · <b>1</b> de ${frs.length}</span><span class="fr-puntos">${frs.map((f, i) => `<button type="button" aria-label="Tarjeta ${i + 1}: ${esc(D.frentes[i].donde)}" style="--c:${D.frentes[i].color}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</span></div>`);
-const frB = $$('#fr-ind button');
-frB.forEach((b, i) => b.addEventListener('click', () => fr.scrollTo({ left: frs[i].offsetLeft - frs[0].offsetLeft, behavior: quieto ? 'auto' : 'smooth' })));
-let frT; fr.addEventListener('scroll', () => { cancelAnimationFrame(frT); frT = requestAnimationFrame(() => {
-  const k = Math.round(fr.scrollLeft / (frs[1].offsetLeft - frs[0].offsetLeft));
-  frB.forEach((b, i) => i === k ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
-  $('#fr-ind b').textContent = k + 1;
-}); }, { passive: true });
+/* Estudio: alterna suavemente entre Mercado, Competencia y Diseño cuando está en pantalla (y responde a clic) */
+{ const em = $('[data-em]');
+  if (em) {
+    const tbs = [...em.querySelectorAll('[data-em-t]')], pns = [...em.querySelectorAll('[data-em-p]')];
+    let k = 0, t = 0, tocado = false;
+    const pon = i => {
+      k = i % tbs.length;
+      tbs.forEach((b, j) => b.setAttribute('aria-selected', j === k));
+      pns.forEach((p, j) => p.classList.toggle('es', j === k));
+    };
+    tbs.forEach((b, i) => b.addEventListener('click', () => { tocado = true; clearInterval(t); t = 0; pon(i); }));
+    const on = () => { if (!tocado && !t) t = setInterval(() => { if (!document.hidden) pon(k + 1); }, 4800); };
+    const off = () => { clearInterval(t); t = 0; };
+    if (!quieto && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? on() : off()), { threshold: .35 }).observe(em);
+  }
+}
+/* Lo que se mueve solo corre mientras se ve (y nunca con reduced-motion) */
+const enVista = (el, on, off) => { if (!el || quieto || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? on() : off()), { threshold: .25 }).observe(el); };
+/* Portada: palabra rotatoria (dinero · tiempo · esfuerzo), pausada si se para el movimiento o sale de pantalla */
+{ const g = $('[data-gira]');
+  if (g) {
+    const ws = [...g.querySelectorAll('b')]; let k = 0, t = 0;
+    const paso = () => {
+      if (document.hidden || document.body.classList.contains('parado')) return;
+      const a = ws[k]; a.classList.remove('es'); a.classList.add('sale');
+      setTimeout(() => a.classList.remove('sale'), 340);
+      k = (k + 1) % ws.length; ws[k].classList.add('es');
+    };
+    enVista($('#portada'), () => { if (!t) t = setInterval(paso, 2400); }, () => { clearInterval(t); t = 0; });
+  }
+}
+/* Ficha: los dos avisos se relevan cada 4,5 s */
+{ const avs = $$('#f-google .bc-av'); let k = 0, t = 0;
+  const paso = () => { if (document.hidden) return; const a = avs[k]; a.classList.remove('es'); a.classList.add('sale'); setTimeout(() => a.classList.remove('sale'), 700); k = (k + 1) % avs.length; avs[k].classList.add('es'); };
+  enVista($('#f-google'), () => { if (!t) t = setInterval(paso, 4500); }, () => { clearInterval(t); t = 0; }); }
+/* Atril y web en PC + móvil: los vídeos solo corren mientras se ven (y nunca con reduced-motion) */
+{ const v = $('#f-local video'); if (v) enVista(v, () => v.play().catch(() => {}), () => v.pause()); }
+{ const vs = $$('#f-web video');
+  if (vs.length) {
+    if (quieto) vs.forEach(v => v.remove());
+    else enVista($('#f-web'), () => vs.forEach(v => v.play().catch(() => {})), () => vs.forEach(v => v.pause()));
+  }
+}
 
 /* 4 · Cómo funciona */
 const PS = D.pasos;
-const revisa = `<ul class="revisa"><li>Fotos</li><li>Horario</li><li>Reseñas</li><li>Web</li></ul>`;
-$('#pasos').innerHTML = `
-<div class="paso-pz pz1"${R(D.negociosRelleno)}>${ficha('argania', 'Lo que analizamos de tu ficha de Google', revisa)}</div>
-<div class="paso-pz pz2"${R(D.negociosRelleno)}>${movil('argania', 'La web de Horno Argania en un móvil', 'movil-paso')}</div>
-${PS.map((p, i) => `<div class="paso p${i + 1}"><span class="paso-n">0${i + 1}</span><h3>${p.n}</h3><p${H(p.hueco)}>${p.t}</p></div>`).join('')}`;
+/* una ilustración por paso (img/como/paso-N, decorativas); estilos y animación sutil en como.css */
+const ilu = n => `<figure class="paso-ilu"><img src="img/como/paso-${n}.webp" srcset="img/como/paso-${n}.webp 1x, img/como/paso-${n}@2x.webp 2x" width="480" height="320" alt="" loading="lazy" decoding="async"></figure>`;
+$('#pasos').innerHTML = PS.map((p, i) => `<div class="paso p${i + 1}">${ilu(i + 1)}<span class="paso-n">0${i + 1}</span><h3>${p.n}</h3><p${H(p.hueco)}>${p.t}</p></div>`).join('');
+{ const cm = $('#como');
+  if (cm && !quieto && 'IntersectionObserver' in window) {
+    cm.classList.add('anim-listo');
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) cm.classList.add('dentro'); }), { threshold: .18 }).observe(cm);
+  }
+}
 
 /* 5 · Así queda en cada negocio */
 const tabs = $('#neg-tabs'), panel = $('#neg-panel');
@@ -109,7 +223,7 @@ const escena = id => {
   return `<div class="escena"${R(D.negociosRelleno)}>
     <div class="esc-movil" style="--i:0">${movil(id, `La web de ${n.n} en un móvil`)}</div>
     <div class="esc-ficha" style="--i:1">${ficha(id, 'Así queda su ficha en Google', hecho)}</div>
-    <div class="esc-impresa esc-${n.pieza}" style="--i:2">${impresa(id, n.pieza)}<p class="pie-pz">${n.pieza === 'cartel' ? 'Cartel A3 · prueba de imprenta' : 'Tarjeta de 85 × 55 mm · anverso y reverso'}</p></div>
+    <div class="esc-impresa esc-${n.pieza}" style="--i:2">${n.pieza === 'tarjeta' ? naipe(id) : impresa(id, n.pieza)}<p class="pie-pz">${n.pieza === 'cartel' ? 'Cartel A3 · prueba de imprenta' : 'Su tarjeta, diseñada y lista para imprimir · tócala para darle la vuelta'}</p></div>
   </div>`;
 };
 const pieNeg = (s, k) => {
@@ -126,6 +240,11 @@ const ponNeg = (si, k, anim) => {
   const pon = () => {
     panel.innerHTML = escena(s.negocios[negAct]) + pieNeg(s, negAct);
     if (document.body.classList.contains('maqueta')) numera();
+    const c = panel.querySelector('.naipe-c');
+    if (c) {
+      c.addEventListener('click', () => c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'));
+      if (!quieto) setTimeout(() => { if (c.isConnected && c.getAttribute('aria-pressed') === 'false') c.setAttribute('aria-pressed', 'true'); }, 1400);
+    }
     requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.remove('sale')));
   };
   if (!anim || quieto) return pon();
@@ -145,7 +264,7 @@ const suma = hasta => pz.filter(p => nivelIdx[p.nivel] <= hasta).reduce((a, p) =
 const vueloSep = suma(1);
 const web = pz.find(p => p.id === 'web'), webDesde = abajo(web.mercado * I, 50), webHasta = abajo(web.hasta * I, 100);
 const [NP, NV, NA] = D.niveles;
-const fuentesA = `<span class="enlace-hueco"${H(D.fuentesHueco)}>Ver las fuentes, con su fecha</span>`;
+const fuentesA = `<a href="legal/fuentes.html">Ver las fuentes, con su fecha</a>`;
 
 /* Comparación sobria, después de los niveles: la web, la ficha y lo pequeño agrupado (tarjetas, logo y atril) */
 const precioPz = p => p.hasta ? `desde ${eur(webDesde)} €` : `${eur(Math.floor(p.mercado * I))} €`;
@@ -160,32 +279,37 @@ $('#compara').innerHTML = `<table class="t-compara">
 </table>
 <p class="t-fuentes">Todos los precios llevan el IVA: a las tarifas, publicadas sin IVA, les hemos sumado el 21 %. ${D.fuentesFecha} ${fuentesA}</p>`;
 /* En escritorio se ve abierta; en móvil va plegada para no alargar la página */
-$('#porque').outerHTML = `<p class="porque"${H(D.ritmoHueco)}>Cuesta menos porque preparamos muchos negocios a la vez con el mismo equipo y el mismo método: no hay reuniones ni visitas.</p>`;
+$('#porque').outerHTML = `<p class="porque">Combinamos dirección de agencia con agentes de inteligencia artificial que ejecutan en horas lo que normalmente lleva semanas, sin reuniones ni visitas.</p>`;
 
 $('#niv-sub').innerHTML = `IVA incluido. <span${H(D.pagoHueco)}>Un solo pago.</span>`;
-$('#aviso-sel').innerHTML = `<p class="aviso-t">¿Estás en Despegue 2026? Tu web tiene su propio precio.</p>
-  <a class="solo-i" href="${esc(volver)}" data-volver>Volver a mi web <span aria-hidden="true">→</span></a>`;
-const waTxt = n => `Hola, estoy interesado en el plan ${n}.`;
-const boton = (n, cls, txt) => D.contacto.whatsapp
-  ? `<a class="${cls}" href="https://wa.me/${D.contacto.whatsapp}?text=${encodeURIComponent(waTxt(n))}" target="_blank" rel="noopener">${txt}</a>`
-  : `<a class="${cls}" href="#contacto"${H(`${D.contacto.waHueco}: abrirá WhatsApp con «${waTxt(n)}»`)}>${txt}</a>`;
+$('#aviso-sel').innerHTML = `<a class="solo-i" href="${esc(volver)}" data-volver>Volver a mi web <span aria-hidden="true">→</span></a>`;
+const waTxt = (n, esSusc) => esSusc ? `Hola, quiero información sobre ${n}.` : `Hola, estoy interesado en el plan ${n}.`;
+const boton = (n, cls, txt, esSusc = false) => D.contacto.whatsapp
+  ? `<a class="${cls}" href="https://wa.me/${D.contacto.whatsapp}?text=${encodeURIComponent(waTxt(n, esSusc))}" target="_blank" rel="noopener">${txt}</a>`
+  : `<a class="${cls}" href="mailto:${D.contacto.correo}?subject=${encodeURIComponent((esSusc ? 'Información · ' : 'Plan ') + n)}&body=${encodeURIComponent(waTxt(n, esSusc))}">${txt}</a>`;
 $('#lista-niveles').innerHTML = D.niveles.map(n => {
   const dest = !!n.destaca;
-  const pedir = dest
-    ? `${boton(n.nombre, 'btn', `Pedir ${n.nombre}`)}`
-    : boton(n.nombre, 'btn-texto niv-pedir', `<span>Pedir ${n.nombre}</span><span aria-hidden="true">→</span>`);
+  const pedir = boton(n.nombre, dest ? 'btn niv-cta' : 'btn btn-borde niv-cta', `Elegir ${n.nombre}`);
   const cuerpo = `${n.previo ? `<p class="niv-previo">${n.previo}</p>` : ''}
-    <ul class="niv-lista">${n.incluye.map((x, k) => `<li${n.huecoInc && k === n.incluye.length - 1 ? H(n.huecoInc) : ''}>${x}</li>`).join('')}</ul>`;
+    <ul class="niv-lista">${n.incluye.map((x, k) => `<li${n.huecoInc && k === n.incluye.length - 1 ? H(n.huecoInc) : ''}><span>${x}</span></li>`).join('')}</ul>`;
   return `<article class="nivel niv-${n.id}${dest ? ' niv-dest' : ''}"${R(D.nivelesRelleno)}>
-    ${dest ? `<p class="niv-badge">${n.destaca}</p>` : ''}
-    <div class="niv-cab"><h3>${n.nombre}</h3>
-    <p class="niv-precio">${n.precio}<span> €</span></p>
-    <p class="niv-iva">IVA incl. · <span${H(D.pagoHueco)}>pago único</span></p></div>
-    <p class="niv-para">${n.para}</p>
+    <div class="niv-top">
+      <div class="niv-tit"><h3>${n.nombre}</h3>${dest ? `<span class="niv-badge">${n.destaca}</span>` : ''}</div>
+      <p class="niv-para">${n.para}</p>
+      <div class="niv-pr"><p class="niv-precio">${n.precio}<span> €</span></p><p class="niv-iva">pago único · IVA incl.</p></div>
+      ${pedir}
+    </div>
+    <button class="niv-ver" type="button" aria-expanded="false" aria-controls="cuerpo-${n.id}">Ver qué incluye</button>
     <div class="niv-cuerpo" id="cuerpo-${n.id}">${cuerpo}</div>
-    ${dest ? pedir : `<div class="niv-acc"><button class="niv-ver" type="button" aria-expanded="false" aria-controls="cuerpo-${n.id}">Ver qué incluye</button>${pedir}</div>`}
   </article>`;
 }).join('');
+/* Crecemos contigo: la suscripción, en una banda bajo los niveles */
+const SU = D.suscripcion;
+$('#susc').innerHTML = `<div class="susc-in"${R(SU.relleno)}>
+  <div class="susc-cab"><p class="susc-et"><span class="crece-mas" aria-hidden="true">+</span>Suscripción</p><h3>${SU.nombre}</h3><p class="susc-para">${SU.para}</p></div>
+  <ul class="susc-l">${SU.incluye.map(x => `<li>${x}</li>`).join('')}</ul>
+  <div class="susc-pr"><p class="niv-precio">${SU.precio}<span> ${SU.unidad}</span></p><p class="susc-nota">${SU.nota}</p>${boton(SU.nombre, 'btn btn-borde', `Quiero ${SU.nombre}`, true)}</div>
+</div>`;
 $('#lista-niveles').addEventListener('click', e => {
   const b = e.target.closest('.niv-ver'); if (!b) return;
   const ab = b.getAttribute('aria-expanded') !== 'true';
@@ -197,48 +321,44 @@ ${D.tablaFrentes.map(g => `<tbody><tr class="t-grupo"><th scope="rowgroup" colsp
 <tfoot><tr><th scope="row">Precio, IVA incluido</th>${D.niveles.map(n => `<td><b>${n.precio} €</b></td>`).join('')}</tr></tfoot></table>`;
 const K = D.contacto;
 const tel = () => K.telefono ? `<a href="tel:${K.telefono}">${esc(K.telefono)}</a>` : `<span${H(K.telHueco)}>${K.telVisible}</span>`;
-$('#letra').innerHTML = `<h3>Sin letra pequeña</h3><ul class="checks">${D.letraPequena.map(l => `<li${H(l.hueco)}>${l.t}</li>`).join('')}</ul>`;
+
 /* Junto a los botones de los niveles: quién contesta y cuándo (Antonio y Carmen no llegan al final) */
 const wa = '<svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.9L3.5 20.5l4.2-1.1A8.5 8.5 0 1 0 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.6c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.4.9 1.3 1.8 2.3 2.3l.6-.6c.2-.2.4-.2.6-.1l1.5.7c.2.1.3.3.3.5v.4c0 .4-.2.8-.6 1-1.5.7-4.4-.6-6-2.9-.9-1.3-1.1-2.7-.6-3.8z" fill="currentColor"/></svg>';
-$('#niv-hablar').innerHTML = `${wa}<p>Los botones abren WhatsApp. ¿Prefieres llamar? ${tel()}.</p>`;
-$('#nav-tel').innerHTML = `¿Prefieres hablarlo? ${tel()}`;
+
+if ($('#nav-tel')) $('#nav-tel').innerHTML = '';
 
 /* 7 · Quién hay detrás y la cita */
 const E = D.equipo, Ct = D.cita;
 const c300 = E.cifras[0];
 $('#detras-in').innerHTML = `<div class="detras-txt"><p class="antetitulo">Quién hay detrás</p><h2 id="h-detras">Un equipo de agencia, para negocios de barrio.</h2>
-  <p class="detras-p">${E.texto}</p>
-  <p class="detras-p"${H(E.oficioHueco)}>${E.oficio}</p>
-  <p class="firma"${H(E.firmaHueco)}>${E.firma}</p></div>
-  <div class="comprueba">
-    <p class="comprueba-t">Comprueba quiénes somos, fuera de esta web</p>
-    <ul class="comprueba-l">${E.comprueba.map(c => `<li><span class="comprueba-a enlace-hueco"${H(c.hueco)}><span>${c.t}</span><span aria-hidden="true">↗</span></span></li>`).join('')}</ul>
-    <p class="comprueba-legal"${H(E.legalHueco)}>${E.legal}</p>
-    <p class="comprueba-300"${H(c300.hueco)}><b>${c300.n}</b> ${c300.t}</p>
-  </div>`;
+  <p class="detras-p">${E.texto}</p></div>
+  <figure class="detras-arte" aria-hidden="true"><picture>
+    <source srcset="img/detras/detras-quieto.svg" media="(prefers-reduced-motion: reduce)">
+    <img src="img/detras/detras.svg" width="600" height="470" alt="" loading="lazy" decoding="async">
+  </picture></figure>`;
 /* La banda de la cita solo sale con una cita real, con negocio, barrio y permiso */
 if (Ct.real) $('#detras').insertAdjacentHTML('afterend', `<section class="sec sec-noche cita-banda" id="cita" aria-label="Lo que dice un cliente"><div class="env"><figure class="cita"><blockquote><p>«${Ct.t}»</p></blockquote><figcaption>${Ct.a}</figcaption></figure></div></section>`);
 
-/* 8 · Preguntas */
+/* 8 · Preguntas: todas las concisas a la vista (sin cajón oculto si caben en 6) */
 const preg = (p, i) => `<details${p.soloV === true ? ' class="solo-v"' : p.soloI ? ' class="solo-i"' : ''}${p.abierta ? ' open' : ''}${H(p.hueco)}${R(p.relleno)}><summary><span>${p.q}</span></summary><div class="resp"><p>${p.a}${typeof p.soloV === 'string' ? `<span class="solo-v">${p.soloV}</span>` : ''}</p>${p.extra ? `<p class="resp-hueco"${H(p.extra)}>[Por qué tu web tiene un precio especial]</p>` : ''}</div></details>`;
-/* Las cinco primeras a la vista; el resto, tras «Ver más preguntas» (la página no se alarga) */
-const VIS = 4, resto = D.preguntas.length - VIS;
+const VIS = 6, resto = Math.max(0, D.preguntas.length - VIS);
 $('#lista-preg').innerHTML = D.preguntas.slice(0, VIS).map(preg).join('') +
-  `<div class="preg-mas" id="preg-mas" hidden>${D.preguntas.slice(VIS).map(preg).join('')}</div>`;
-$('#lista-preg').insertAdjacentHTML('afterend', `<button class="preg-ver" id="preg-ver" type="button" aria-expanded="false" aria-controls="preg-mas">Ver ${resto} preguntas más</button>`);
-$('#preg-ver').addEventListener('click', e => { const m = $('#preg-mas'); m.hidden = false; e.currentTarget.remove(); m.querySelector('summary').focus(); if (document.body.classList.contains('maqueta')) numera(); });
+  (resto ? `<div class="preg-mas" id="preg-mas" hidden>${D.preguntas.slice(VIS).map(preg).join('')}</div>` : '');
+if (resto) {
+  $('#lista-preg').insertAdjacentHTML('afterend', `<button class="preg-ver" id="preg-ver" type="button" aria-expanded="false" aria-controls="preg-mas">Ver ${resto} preguntas más</button>`);
+  $('#preg-ver').addEventListener('click', e => { const m = $('#preg-mas'); m.hidden = false; e.currentTarget.remove(); m.querySelector('summary').focus(); if (document.body.classList.contains('maqueta')) numera(); });
+}
 
-/* 9 · Contacto y pie */
-const bWa = K.whatsapp ? `<a class="btn" href="https://wa.me/${K.whatsapp}" target="_blank" rel="noopener">Escribir por WhatsApp</a>` : `<span class="btn"${H(K.waHueco)}>Escribir por WhatsApp</span>`;
-const bTel = K.telefono ? `<a class="btn btn-borde" href="tel:${K.telefono}">Llamar</a>` : `<span class="btn btn-borde"${H(K.telHueco)}>Llamar</span>`;
-$('#contacto-in').innerHTML = `<h2 id="h-cont">¿Prefieres hablarlo con alguien?</h2><p class="quien"${H(K.quienHueco)}>${K.quien}</p>
-  <div class="acciones">${bWa}${bTel}</div><ul class="promesas">${K.promesas.map(p => `<li>${p}</li>`).join('')}</ul>
-  <div class="cont-legal"><p${H(D.legal.hueco)}>${D.legal.texto}</p><p class="cont-claves">${K.claves}</p></div>`;
+/* 9 · Contacto (WhatsApp o correo; nunca llamadas) y pie */
+const bWa = K.whatsapp ? `<a class="btn" href="https://wa.me/${K.whatsapp}?text=${encodeURIComponent('Hola, tengo una duda sobre Plan Despegue.')}" target="_blank" rel="noopener">Escribir por WhatsApp</a>` : `<a class="btn" href="mailto:${K.correo}">Escribirnos</a>`;
+const bMail = `<a class="btn btn-borde" href="mailto:${K.correo}">Escribir por correo</a>`;
+$('#contacto-in').innerHTML = `<h2 id="h-cont">¿Alguna duda?</h2><p class="quien"${H(K.quienHueco)}>${K.quien}</p>
+  <div class="acciones">${bWa}${bMail}</div><ul class="promesas">${K.promesas.map(p => `<li>${p}</li>`).join('')}</ul>`;
 const L = D.legal;
 $('#pie-in').innerHTML = `<div class="pie-a"><span class="logo pie-logo" data-logo="nombre">Plan Despegue</span>
   <p class="pie-frase">${D.marca.frase}</p><p class="copy">© 2026 Plan Despegue</p></div>
-  <nav class="pie-nav" aria-label="Pie"><p class="pie-t">La página</p><ul><li><a href="#despegue">Despegue 2026</a></li><li><a href="despegue-2026/">Qué es Despegue 2026</a></li><li><a href="#plan">El Plan</a></li><li><a href="#precios">Precios</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="apuntes/">Apuntes del Plan</a></li><li><a href="aplicar/">Programa 50 %</a></li><li><a href="#contacto">Hablar con nosotros</a></li></ul></nav>
-  <div class="pie-nav"><p class="pie-t">Datos y condiciones</p><ul>${L.enlaces.map(e => `<li><span class="enlace-hueco"${H(e.hueco)}>${e.t}</span></li>`).join('')}</ul></div>`;
+  <nav class="pie-nav" aria-label="Pie"><p class="pie-t">La página</p><ul><li><a href="negocio-local/">Despegue Negocio Local</a></li><li><a href="#plan">Qué incluye</a></li><li><a href="#precios">Precios</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="apuntes/">Apuntes del Plan</a></li><li><a href="aplicar/">Despegue 50 %</a></li><li><a href="#contacto">Hablar con nosotros</a></li></ul></nav>
+  <div class="pie-nav"><p class="pie-t">Datos y condiciones</p><ul>${L.enlaces.map(e => e.href ? `<li><a href="${e.href}">${e.t}</a></li>` : `<li><span class="enlace-hueco"${H(e.hueco)}>${e.t}</span></li>`).join('')}</ul></div>`;
 
 /* Logo pintado con la letra real: la P y la D de colores */
 const FONT = 'Google Sans Flex', W = 500;
@@ -278,21 +398,11 @@ const vista = (el, fn, opt = { threshold: .3 }) => {
   io.observe(el);
 };
 const dentro = el => el.classList.add('dentro');
-$$('.frente').forEach(el => vista(el, dentro, { threshold: .2 }));
+vista($('#f-estudio'), dentro, { threshold: .35 });
 vista($('.revisa'), dentro, { threshold: .8 });
 $$('.crece').forEach(el => vista(el, dentro, { threshold: .6 }));
-vista($('.frente-web .movil'), dentro, { threshold: .4 });
 
-const pausa = $('#pausa');
-pausa.addEventListener('click', () => { const p = document.body.classList.toggle('parado'); pausa.setAttribute('aria-pressed', p); });
 
-/* Portada: la captura larga entra después de cargar y baja sola, despacio */
-const imgP = $('#img-portada');
-addEventListener('load', () => {
-  if (quieto) return;
-  const largo = new Image(); largo.decoding = 'async'; largo.src = imgP.dataset.largo;
-  largo.decode().then(() => { imgP.height = 2872; imgP.src = largo.src; imgP.closest('.movil').classList.add('pasa-sola', 'dentro'); }).catch(() => {});
-});
 
 /* «Ya tengo mi propuesta»: para quien la tiene pero no llega desde ella */
 const ya = $('#ya-tengo'), yaTxt = $('#ya-txt');
@@ -300,12 +410,10 @@ if (ya) { const ponYa = ab => { ya.setAttribute('aria-expanded', ab); yaTxt.hidd
   ya.addEventListener('click', () => ponYa(ya.getAttribute('aria-expanded') !== 'true'));
   $$('[data-ya]').forEach(a => a.addEventListener('click', () => ponYa(true))); }
 
-/* La captura de la portada solo corre mientras se ve (y empieza arriba del todo) */
-if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => imgP.closest('.movil').classList.toggle('fuera', !e.isIntersecting))).observe($('.escaparate'));
 
 /* Botón fijo en móvil: aparece al pasar la portada; se esconde en Precios y en Contacto,
    y también cuando un título de sección o el final de un bloque pasa por su franja (abajo) */
-const fijos = [$('#fijo'), $('#fijo-i')];
+const fijos = [$('#fijo'), $('#fijo-i')].filter(Boolean);
 const zonas = { portada: true, despegue: false, precios: false, contacto: false, cierre: false };
 const enBanda = new Set();
 const ponFijo = () => fijos.forEach(f => f.classList.toggle('ver', !zonas.portada && !zonas.despegue && !zonas.precios && !zonas.contacto && !zonas.cierre && !enBanda.size));

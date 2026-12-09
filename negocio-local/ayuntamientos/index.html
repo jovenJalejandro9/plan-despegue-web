@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para ayuntamientos · Despegue Negocio Local · Plan Despegue</title>
+<meta name="description" content="Proponga su municipio para Despegue Negocio Local.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../fuentes/sans.css">
+<link rel="stylesheet" href="../../estilos.css">
+<link rel="stylesheet" href="../../sub.css">
+<style>
+/* Formulario para ayuntamientos: mismo sistema que aplicar/ (sub.css), con varios campos por pantalla */
+.ay .ante-plan{margin:0}
+.ay .ante-dl{font-size:24px;display:inline-flex;align-items:center;justify-content:center}.ay .ante-dl svg{width:auto!important;height:1em!important}
+.ay-nw{white-space:nowrap}
+.ay .ante-plan a>span:last-child{color:var(--tinta)}
+.ay-campos{display:grid;gap:22px;margin-top:26px;max-width:520px}
+.ay-campos .apl-campo{margin-top:0}
+.ay-et{display:block;font-size:14px;line-height:20px;font-weight:500;color:var(--suave)}
+.ay-et small{font-weight:400;font-size:14px}
+.apl-campo textarea{font-size:19px;line-height:28px;resize:vertical;min-height:120px;border:2px solid #C9D3F7;border-radius:14px;padding:12px 14px}
+.apl-campo textarea:focus,.apl-campo input:focus{border-color:var(--azul)}
+.apl-campo input:focus{border-color:transparent;border-bottom-color:var(--azul)}
+.apl-campo input[aria-invalid=true]{border-bottom-color:var(--rosa-o)}
+.ay-nota{margin-top:28px;max-width:620px;font-size:15px;line-height:22px;color:var(--suave);padding:14px 16px;border-radius:14px;background:var(--gris)}
+.ay-nota b{color:var(--tinta);font-weight:500}
+/* pantalla final */
+.ay-res{display:grid;gap:0;margin:24px 0 0;max-width:620px;border-top:1px solid var(--linea)}
+.ay-res div{display:grid;grid-template-columns:150px 1fr;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--linea);font-size:15px;line-height:22px}
+.ay-res dt{color:var(--suave)}.ay-res dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+@media (max-width:520px){.ay-res div{grid-template-columns:1fr}}
+.ay-acc{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ay-copiado{font-size:14px;color:var(--agua-o);min-height:20px}
+.ay-correo{margin-top:36px;max-width:620px;border:1px solid var(--linea);border-radius:20px;background:#fff;overflow:hidden}
+.ay-correo-c{padding:14px 18px;background:var(--gris);display:grid;gap:6px;font-size:14px;line-height:20px}
+.ay-correo-c p{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:baseline}
+.ay-correo-c span{color:var(--suave)}.ay-correo-c b{font-weight:500;overflow-wrap:anywhere}
+.ay-mini{background:none;border:0;padding:4px 6px;min-height:32px;font:500 13px/1 var(--f);color:var(--azul-o);cursor:pointer;border-radius:8px}
+.ay-mini:hover{background:var(--azul-t)}
+@media (max-width:520px){.ay-correo-c p{grid-template-columns:1fr auto;gap:0 10px}.ay-correo-c p span{grid-column:1/-1}.ay-correo-c b{word-break:normal;overflow-wrap:anywhere}}
+.ay-cuerpo{margin:0;padding:18px;font:400 15px/23px var(--f);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--tinta)}
+.ay-ayuda-c{margin-top:12px;max-width:620px;font-size:14px;line-height:21px;color:var(--suave)}
+.ay-fin .apl-atras{margin-top:20px}
+</style>
+</head>
+<body class="sub ay">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cab sub-cab"><div class="cab-in">
+  <a href="../../" class="marca" aria-label="Plan Despegue, inicio"><span class="logo" data-logo="nombre">Plan Despegue</span></a>
+  <nav class="sub-nav" aria-label="Secciones"><a href="../">Despegue Negocio Local</a><a href="../#zonas">Municipios</a></nav>
+</div></header>
+
+<main id="contenido" class="apl">
+  <div class="apl-barra" id="barra" hidden>
+    <div class="apl-barra-in"><div class="apl-pista" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pista"><i></i></div><span class="apl-pasos" id="pasos"></span></div>
+  </div>
+
+  <div class="apl-esc"><div class="apl-env">
+  <form id="f" novalidate>
+
+    <!-- 0 · Portada -->
+    <section class="apl-p apl-intro activa" data-p="0">
+      <p class="antetitulo ante-plan"><a href="../"><span class="ante-d ante-dl" data-logo="d" aria-hidden="true"></span><span><b>Despegue Negocio Local</b> · <span class="ay-nw">Ayuntamientos</span></span></a></p>
+      <h1>Algunos municipios no esperan su turno. Lo piden.</h1>
+      <p class="apl-ayuda">Cuéntenos su municipio. Si vemos potencial, le enviaremos una propuesta para que sus negocios den el salto, con condiciones que solo ofrecemos a ayuntamientos.</p>
+      <div class="apl-sig"><button class="btn" type="button" data-sig>Proponer mi municipio</button></div>
+    </section>
+
+    <!-- 1 · Municipio -->
+    <section class="apl-p" data-p="1" data-tipo="txt" aria-labelledby="q1">
+      <p class="apl-n">1</p>
+      <h2 class="apl-q" id="q1">¿Qué municipio nos propone?</h2>
+      
+      <div class="ay-campos">
+        <div class="apl-campo"><label class="ay-et" for="i-municipio">Municipio</label><input id="i-municipio" name="municipio" autocomplete="address-level2" placeholder="Nombre del municipio" required data-falta="Escriba el municipio." aria-describedby="e1"></div>
+        <div class="apl-campo"><label class="ay-et" for="i-provincia">Provincia</label><input id="i-provincia" name="provincia" autocomplete="address-level1" placeholder="Provincia" required data-falta="Escriba la provincia." aria-describedby="e1"></div>
+      </div>
+      <p class="apl-err" id="e1" aria-live="polite"></p>
+      <div class="apl-sig"><button class="btn" type="button" data-sig>Seguir</button> <span class="apl-tecla">o pulse Intro ↵</span></div>
+    </section>
+
+    <!-- 2 · Quién escribe -->
+    <section class="apl-p" data-p="2" data-tipo="txt" aria-labelledby="q2">
+      <p class="apl-n">2</p>
+      <h2 class="apl-q" id="q2">¿Quién nos escribe?</h2>
+      
+      <div class="ay-campos">
+        <div class="apl-campo"><label class="ay-et" for="i-nombre">Nombre y apellidos</label><input id="i-nombre" name="nombre" autocomplete="name" placeholder="Nombre y apellidos" required data-falta="Escriba su nombre y apellidos." aria-describedby="e2"></div>
+        <div class="apl-campo"><label class="ay-et" for="i-area">Área</label><input id="i-area" name="area" autocomplete="organization-title" placeholder="Su área en el ayuntamiento" required data-falta="Escriba su área." aria-describedby="e2"></div>
+      </div>
+      <p class="apl-err" id="e2" aria-live="polite"></p>
+      <div class="apl-sig"><button class="btn" type="button" data-sig>Seguir</button> <span class="apl-tecla">o pulse Intro ↵</span></div>
+    </section>
+
+    <!-- 3 · Contacto -->
+    <section class="apl-p" data-p="3" data-tipo="txt" aria-labelledby="q3">
+      <p class="apl-n">3</p>
+      <h2 class="apl-q" id="q3">¿Dónde le respondemos?</h2>
+      <p class="apl-ayuda">Y un teléfono, si lo prefiere.</p>
+      <div class="ay-campos">
+        <div class="apl-campo"><label class="ay-et" for="i-correo">Correo electrónico</label><input id="i-correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="nombre@ayuntamiento.es" required data-falta="Escriba su correo." aria-describedby="e3"></div>
+        <div class="apl-campo"><label class="ay-et" for="i-tel">Teléfono <small>(opcional)</small></label><input id="i-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="900 00 00 00" aria-describedby="e3"></div>
+      </div>
+      <p class="apl-err" id="e3" aria-live="polite"></p>
+      <div class="apl-sig"><button class="btn" type="button" data-sig>Seguir</button> <span class="apl-tecla">o pulse Intro ↵</span></div>
+    </section>
+
+    <!-- 4 · Comentario -->
+    <section class="apl-p" data-p="4" data-tipo="txt" aria-labelledby="q4">
+      <p class="apl-n">4</p>
+      <h2 class="apl-q" id="q4"><label for="i-comentario">¿Hay algo que debamos saber de su municipio?</label></h2>
+      <p class="apl-ayuda" id="a4">Opcional.</p>
+      <div class="ay-campos">
+        <div class="apl-campo"><textarea id="i-comentario" name="comentario" rows="4" aria-describedby="a4"></textarea></div>
+      </div>
+      <p class="apl-err" aria-live="polite"></p>
+      <div class="apl-sig"><button class="btn" type="button" data-sig>Terminar</button></div>
+    </section>
+
+    <!-- 5 · El correo -->
+    <section class="apl-p ay-fin" data-p="5" data-tipo="fin" aria-labelledby="q5">
+            <h2 class="apl-q" id="q5">Su propuesta, lista.</h2>
+      <p class="apl-ayuda">La estudiaremos con calma y le escribiremos.</p>
+      
+      <div class="ay-acc">
+        <a class="btn" id="abrir" href="mailto:equipo@plandespegue.com">Enviar desde mi correo</a>
+        <button class="btn btn-borde" type="button" id="copiar">Copiar el texto</button>
+        <span class="ay-copiado" id="copiado" role="status" aria-live="polite"></span>
+      </div>
+      <section class="ay-correo" aria-label="El correo que se va a enviar">
+        <div class="ay-correo-c">
+          <p><span>Para</span><b id="c-para">equipo@plandespegue.com</b><button class="ay-mini" type="button" data-copia="c-para" aria-label="Copiar la dirección">Copiar</button></p>
+          <p><span>Asunto</span><b id="c-asunto"></b><button class="ay-mini" type="button" data-copia="c-asunto" aria-label="Copiar el asunto">Copiar</button></p>
+        </div>
+        <pre class="ay-cuerpo" id="c-cuerpo"></pre>
+      </section>
+      
+    </section>
+
+    <button class="apl-atras" type="button" id="atras" hidden>← Atrás</button>
+  </form>
+  </div></div>
+</main>
+
+<script src="../../letras.js"></script>
+<script src="../../sub.js"></script>
+<script>
+(() => {
+  const PARA = 'equipo@plandespegue.com';
+  const ps = [...document.querySelectorAll('.apl-p')], N = ps.length - 1, PREG = 4;
+  const resp = {};
+  let i = 0, hist = [];
+  const $ = s => document.querySelector(s);
+  const barra = $('#barra'), pista = $('#pista'), pasos = $('#pasos'), atras = $('#atras');
+
+  const ve = (k, alante = true) => {
+    if (alante) hist.push(i);
+    ps[i].classList.remove('activa'); i = k; ps[i].classList.add('activa');
+    barra.hidden = i === 0;
+    const hechas = i === N ? PREG : i - 1;
+    const pct = Math.round(hechas / PREG * 100);
+    pista.style.setProperty('--p', pct + '%'); pista.setAttribute('aria-valuenow', pct);
+    pasos.textContent = i === N ? 'Hecho' : `${i} de ${PREG}`;
+    atras.hidden = i === 0;
+    atras.textContent = i === N ? '← Corregir los datos' : '← Atrás';
+    const foco = i === N ? ps[i].querySelector('h2') : (ps[i].querySelector('input,textarea') || ps[i].querySelector('[data-sig],h2'));
+    if (foco) { if (foco.tagName === 'H2') foco.tabIndex = -1; foco.focus({ preventScroll: true }); }
+    scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  };
+
+  const valida = p => {
+    const err = p.querySelector('.apl-err');
+    let m = '', mal = null;
+    for (const inp of p.querySelectorAll('input,textarea')) {
+      const v = inp.value.trim();
+      let e = '';
+      if (inp.required && !v) e = inp.dataset.falta || 'Esto nos hace falta.';
+      else if (inp.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) e = 'Revise el correo: falta la @ o el dominio.';
+      else if (inp.type === 'tel' && v && v.replace(/\D/g, '').length < 9) e = 'Revise el teléfono: debe tener al menos 9 cifras.';
+      inp.setAttribute('aria-invalid', e ? 'true' : 'false');
+      if (e && !mal) { m = e; mal = inp; }
+      resp[inp.name] = v;
+    }
+    if (err) err.textContent = m;
+    if (mal) { mal.focus(); return false; }
+    return true;
+  };
+
+  /* El correo: formal, en nombre del ayuntamiento, sin nada que no haya escrito la persona */
+  const correo = () => {
+    const r = resp, ayto = `Ayuntamiento de ${r.municipio}`;
+    const asunto = `${ayto} · Despegue Negocio Local`;
+    const l = ['Hola:', '', `Desde el ${ayto} (${r.provincia}) nos gustaría que estudiaran nuestro municipio para Despegue Negocio Local.`];
+    if (r.comentario) l.push('', r.comentario);
+    l.push('', 'Quedamos a la espera de su propuesta.', '', 'Un saludo,', r.nombre, `${r.area} · ${ayto}`, r.correo);
+    if (r.tel) l.push(r.tel);
+    return { asunto, cuerpo: l.join('\n') };
+  };
+
+  const pinta = () => {
+    const { asunto, cuerpo } = correo();
+    const filas = [['Municipio', `${resp.municipio} (${resp.provincia})`], ['Quién escribe', `${resp.nombre} · ${resp.area}`], ['Correo', resp.correo]];
+    if (resp.tel) filas.push(['Teléfono', resp.tel]);
+    if (resp.comentario) filas.push(['Sobre el municipio', resp.comentario]);
+    const dl = $('#resumen'); if (dl) dl.textContent = '';
+    if (dl) filas.forEach(([t, v]) => { const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = t; dd.textContent = v; d.append(dt, dd); dl.append(d); });
+    $('#c-asunto').textContent = asunto;
+    $('#c-cuerpo').textContent = cuerpo;
+    $('#abrir').href = `mailto:${PARA}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo.replace(/\n/g, '\r\n'))}`;
+    $('#copiado').textContent = '';
+  };
+
+  const sigue = () => {
+    const p = ps[i];
+    if (p.dataset.tipo === 'txt' && !valida(p)) return;
+    if (i === N - 1) pinta();
+    ve(Math.min(i + 1, N));
+  };
+
+  const copia = async (txt, aviso) => {
+    try { await navigator.clipboard.writeText(txt); }
+    catch (e) {
+      const t = document.createElement('textarea'); t.value = txt; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(t); t.select(); try { document.execCommand('copy'); } catch (e2) {} t.remove();
+    }
+    $('#copiado').textContent = aviso;
+  };
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-sig]')) return sigue();
+    if (e.target.closest('#copiar')) return copia($('#c-cuerpo').textContent, 'Copiado. Péguelo en un correo a ' + PARA + '.');
+    const m = e.target.closest('[data-copia]');
+    if (m) copia($('#' + m.dataset.copia).textContent, m.dataset.copia === 'c-para' ? 'Dirección copiada.' : 'Asunto copiado.');
+  });
+  atras.addEventListener('click', () => { if (hist.length) ve(hist.pop(), false); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || !ps[i].contains(e.target)) return;
+    if (e.target.tagName === 'INPUT' || (e.target.tagName === 'TEXTAREA' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); sigue(); }
+  });
+  document.getElementById('f').addEventListener('submit', e => e.preventDefault());
+})();
+</script>
+</body>
+</html>
