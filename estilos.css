@@ -926,15 +926,15 @@ body.maqueta .t-compara [data-n]:after,body.maqueta .tabla-env [data-n]:after{ri
 }
 .nl-sub{margin-top:14px;max-width:560px;font-size:16px;line-height:24px;color:#3C4043;text-wrap:balance}
 .nl-sub strong{font-weight:600;color:var(--tinta)}
-.nl-vivo{width:min(100%,460px);margin-top:26px;padding:14px 18px 16px;border-radius:16px;background:rgba(246,248,252,.94);border:1px solid rgba(15,23,42,.08);box-shadow:0 12px 28px -22px rgba(15,23,42,.26);text-align:left}
+.nl-vivo{width:min(100%,520px);margin-top:26px;padding:15px 18px 17px;border-radius:18px;background:radial-gradient(circle at 20% 0%,rgba(58,91,255,.18),transparent 62%),var(--noche);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 36px -22px rgba(14,18,32,.55),inset 0 1px 0 rgba(255,255,255,.12);text-align:left}
 .nl-vivo-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 11px}
-.nl-c{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;line-height:20px;color:var(--tinta);margin:0}
-.nl-c b{font-weight:700;color:var(--tinta);font-variant-numeric:tabular-nums}
-.nl-dot{position:relative;flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:#12A150}
-.nl-dot:after{content:"";position:absolute;inset:0;border-radius:50%;background:#12A150;animation:nl-late 2.1s cubic-bezier(.2,.6,.3,1) infinite}
-.nl-quedan{flex:0 0 auto;padding:3px 10px;border-radius:999px;background:rgba(58,91,255,.09);color:var(--azul-o);font-size:12.5px;line-height:18px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nl-c{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;line-height:20px;color:#DCE6F4;margin:0}
+.nl-c b{font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.nl-dot{position:relative;flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--agua)}
+.nl-dot:after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--agua);animation:nl-late 2.1s cubic-bezier(.2,.6,.3,1) infinite}
+.nl-quedan{flex:0 0 auto;padding:3px 11px;border-radius:999px;background:rgba(255,194,26,.14);color:var(--amar);box-shadow:inset 0 0 0 1px rgba(255,194,26,.28);font-size:12.5px;line-height:18px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nl-quedan b{font-weight:700}
-.nl-barra{position:relative;height:8px;border-radius:999px;background:#E2E8F3;overflow:hidden;box-shadow:inset 0 1px 2px rgba(15,23,42,.06)}
+.nl-barra{position:relative;height:8px;border-radius:999px;background:rgba(255,255,255,.13);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.28)}
 .nl-barra i{position:relative;display:block;height:100%;width:calc(var(--v,.3765) * 100%);border-radius:999px;background:var(--marca);overflow:hidden}
 .nl-barra i:before{content:"";position:absolute;top:0;right:0;bottom:0;width:14px;border-radius:999px;background:radial-gradient(circle at 80% 50%,rgba(255,255,255,.85),rgba(255,255,255,0) 75%);animation:nl-pulso-punta 2.2s ease-in-out infinite}
 .nl-barra i:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,.52) 50%,transparent 75%);transform:translateX(-110%);animation:nl-brillo 2.8s cubic-bezier(.4,0,.2,1) infinite}
