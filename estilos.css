@@ -741,6 +741,8 @@ body.maqueta .t-compara [data-n]:after,body.maqueta .tabla-env [data-n]:after{ri
 .pie-nav ul{list-style:none;padding:0;margin-top:10px;display:grid;gap:6px}
 .pie-nav a{color:var(--tinta);text-decoration:none}.pie-nav a:hover{text-decoration:underline}
 .pie-nav .enlace-hueco{color:var(--tinta)}
+.pie-legal-static{margin-top:20px;padding-top:14px;border-top:1px solid var(--linea);font-size:12px;line-height:18px;color:var(--suave)}
+.pie-legal-static a{color:var(--tinta)}
 @media (min-width:900px){
   .preg-env{display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:72px;align-items:start}
   .contacto{margin-top:76px;padding:32px;position:sticky;top:96px}
