@@ -238,7 +238,7 @@ window.PD = {
     claves: '',
   },
   legal: {
-    texto: 'Plan Despegue es una iniciativa privada. Los datos del titular están en el <a href="legal/aviso-legal.html">aviso legal</a>.',
+    texto: 'Plan Despegue es una iniciativa de Alejandro Octavio Moreno Jiménez. Los datos del titular están en el <a href="legal/aviso-legal.html">aviso legal</a>.',
     hueco: '',
     enlaces: [
       { t: 'Aviso legal', href: 'legal/aviso-legal.html' },
