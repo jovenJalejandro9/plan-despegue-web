@@ -1,9 +1,16 @@
 /* Páginas secundarias: Apuntes y Aplicar al 50 %. Usa los tokens de estilos.css */
 .sub .cab{border-color:var(--linea)}
-.sub-nav{margin-left:auto;display:flex;align-items:center;gap:6px 22px;font-size:15px}
-.sub-nav a:not(.btn){text-decoration:none;color:var(--suave)}
-.sub-nav a:not(.btn):hover,.sub-nav a[aria-current=page]{color:var(--tinta)}
-@media (max-width:640px){.sub-nav a:not(.btn):not([aria-current=page]){display:none}.sub-nav .btn{min-height:36px;padding:6px 14px;font-size:14px}.sub .marca .logo{font-size:23px}}
+.sub-nav{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:15px}
+.sub-nav a:not(.btn){display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;text-decoration:none;color:var(--suave);white-space:nowrap;transition:background .18s ease,color .18s ease}
+.sub-nav a:not(.btn):hover{color:var(--tinta);background:var(--gris)}
+.sub-nav a:not(.btn)[aria-current=page]{color:var(--tinta);background:var(--gris);font-weight:600}
+.sub-nav .nav-sep{width:1px;height:18px;margin:0 6px;background:#DCE2EC;flex:0 0 1px}
+.sub-nav a.nav-nl{padding:6px 12px 6px 9px;background:rgba(58,91,255,.06);color:var(--tinta);font-weight:500}
+.sub-nav a.nav-nl:hover{background:rgba(58,91,255,.12);color:var(--azul-o)}
+.sub-nav a.nav-nl[aria-current=page]{background:#EBF0FF;color:var(--azul-o);font-weight:600;box-shadow:inset 0 0 0 1px rgba(58,91,255,.22)}
+.sub-nav .btn{margin-left:10px}
+@media (max-width:920px){.sub-nav a:not(.btn):not(.nav-nl):not([aria-current=page]),.sub-nav .nav-sep{display:none}}
+@media (max-width:640px){.sub-nav a:not(.btn):not([aria-current=page]){display:none}.sub-nav .btn{min-height:36px;padding:6px 14px;font-size:14px;margin-left:4px}.sub .marca .logo{font-size:23px}}
 .sub-pie{padding-bottom:48px}
 @media (min-width:900px){.sub-pie .pie-in{grid-template-columns:2fr 1fr}}
 

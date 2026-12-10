@@ -55,7 +55,7 @@ MP.IMG = {
   tarjeta: id => [`../img/piezas/tarjeta-${id}-a.webp`, `../img/piezas/tarjeta-${id}-r.webp`],
   fotos: { flor: '../img/piezas/fotos-flor.webp', cuba: '../img/piezas/fotos-cuba.webp', argania: '../img/piezas/fotos-argania.webp', sabuesos: '../img/piezas/fotos-sabuesos.webp', auto: '../img/piezas/fotos-auto.webp' }
 };
-MP.NEG = { flor: ['Floristería Verde', 'Floristería'], cuba: ['La Cuba 3C', 'Vinoteca'], argania: ['Argania', 'Panadería de masa madre'], sabuesos: ['Socias y Sabuesos', 'Peluquería canina'], auto: ['Autoescuela Tres Cantos', 'Autoescuela'] };
+MP.NEG = { flor: ['Floristería Brisa', 'Floristería'], cuba: ['Bodega Barrica', 'Vinoteca'], argania: ['Obrador Candela', 'Panadería de masa madre'], sabuesos: ['Peluquería Bigotes', 'Peluquería canina'], auto: ['Autoescuela Ruta Sur', 'Autoescuela'] };
 
 /* Avisos del día a día de un negocio con su web: sin nombres, no son de nadie */
 MP.AVISOS = [
@@ -81,15 +81,15 @@ MP.aviso = (a, cls = '') => `<div class="aviso-n ${cls}" style="--c:${a.c}"><spa
 /* Zonas: RELLENO de prueba. El cierre del municipio abierto, de la misma fuente que la tira
    (contenido.js → accion.cierreISO) cuando esto entre en la web. */
 const CIERRE = (window.D && D.accion && D.accion.cierreISO) || '2026-12-31T23:59:59+01:00';
-const ABIERTO = { m: 'Tres Cantos', ca: 'Comunidad de Madrid', prov: 'Madrid', n: 85, hechos: 62, desde: '2026-12-01T00:00:00+01:00' };   // RELLENO: cifras de prueba
+const ABIERTO = { m: 'Tres Cantos', ca: 'Comunidad de Madrid', prov: 'Madrid', n: 85, hechos: 32, desde: '2026-12-01T00:00:00+01:00' };   // RELLENO: cifras de prueba
 MP.ABIERTO = ABIERTO; MP.CIERRE = CIERRE;
 /* Bloque de Despegue Negocio Local en la web general (index, #despegue.nl): mes, municipio y cifras del dato.
    El HTML ya trae los actuales: si no cambian, no se toca nada (CLS 0) */
-{ const nl = $('.nl'); if (nl) {
+{ const nl = $('.nl, #despegue'); if (nl) {
   const pon = (sel, v) => $$(sel, nl).forEach(e => { if (e.textContent !== String(v)) e.textContent = v; });
   pon('[data-mes]', new Date(ABIERTO.desde).toLocaleDateString('es-ES', { month: 'long', timeZone: 'Europe/Madrid' }).toLowerCase());
-  pon('[data-municipio]', ABIERTO.m); pon('[data-prov]', ABIERTO.prov); pon('[data-hechos]', ABIERTO.hechos); pon('[data-total]', ABIERTO.n);
-  const b = $('.nl-barra', nl); if (b) { b.setAttribute('aria-label', `${ABIERTO.hechos} de ${ABIERTO.n} negocios seleccionados ya están dentro`); b.firstElementChild.style.setProperty('--v', (ABIERTO.hechos / ABIERTO.n).toFixed(4)); }
+  pon('[data-municipio]', ABIERTO.m); pon('[data-prov]', ABIERTO.prov); pon('[data-hechos]', ABIERTO.hechos); pon('[data-total]', ABIERTO.n); pon('[data-restan]', Math.max(0, ABIERTO.n - ABIERTO.hechos));
+  const b = $('.nl-barra', nl); if (b) { b.setAttribute('aria-label', `${ABIERTO.hechos} de ${ABIERTO.n} negocios elegidos ya están dentro`); b.firstElementChild.style.setProperty('--v', (ABIERTO.hechos / ABIERTO.n).toFixed(4)); }
 } }
 /* contador que sube hasta su cifra cuando se ve (una sola vez) */
 MP.cuenta = (el, hasta, ms = 1600) => {

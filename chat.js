@@ -84,7 +84,7 @@
     const d = document.createElement('div'); d.className = 'pdc-acc';
     const txt = encodeURIComponent('Hola, vengo del chat de la web de Plan Despegue.');
     let h = '';
-    if (c.whatsapp) h += `<a class="pdc-wa" href="https://wa.me/${c.whatsapp}?text=${txt}" target="_blank" rel="noopener">Escribir por WhatsApp</a>`;
+    if (c.whatsapp) h += `<a class="pdc-wa" href="https://wa.me/${c.whatsapp}?text=${txt}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.9L3.5 20.5l4.2-1.1A8.5 8.5 0 1 0 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.6c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.4.9 1.3 1.8 2.3 2.3l.6-.6c.2-.2.4-.2.6-.1l1.5.7c.2.1.3.3.3.5v.4c0 .4-.2.8-.6 1-1.5.7-4.4-.6-6-2.9-.9-1.3-1.1-2.7-.6-3.8z" fill="currentColor"/></svg>Escribir por WhatsApp</a>`;
     if (c.correo) h += `<a class="${c.whatsapp ? 'pdc-sec' : ''}" href="mailto:${c.correo}">Escribir por correo</a>`;
     d.innerHTML = h; msgs.appendChild(d); abajo();
   };

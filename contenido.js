@@ -8,7 +8,7 @@ window.PD = {
   accion: { corto: 'Despegue Negocio Local', largo: 'Despegue Negocio Local', cierreISO: '2026-12-31T23:59:59+01:00' },
 
   /* La suscripción, junto a los niveles (nota 13 de Alex: el plan de soporte para que nunca te quedes atrás) */
-  suscripcion: { nombre: 'Crecemos contigo', precio: 19, unidad: '€/mes', para: 'Tu presencia digital siempre al día.',
+  suscripcion: { nombre: 'Crecemos contigo', precio: '19,90', unidad: '€/mes', para: 'Tu presencia digital siempre al día.',
     incluye: ['Tu web y tu ficha actualizadas: horario, precios y fotos', 'Cada mes, lo más útil de tu mercado en un informe fácil de entender', 'Las piezas nuevas del Plan, según salen'],
     nota: 'Sin permanencia.',
     relleno: '' },
@@ -55,7 +55,7 @@ window.PD = {
     /* La web de ejemplo de Peine de Olivo en portátil + móvil con vídeos orgánicos en bucle */
     web: '<div class="wc" data-wc><div class="wc-pc"><div class="wc-pc-marco"><i class="wc-cam" aria-hidden="true"></i><div class="wc-pant"><video muted loop playsinline preload="none" poster="img/olivo/web-pc-poster.webp" aria-label="La web de ejemplo de Peine de Olivo en ordenador"><source src="img/olivo/web-pc.mp4" type="video/mp4"></video><img class="wc-quieta" src="img/olivo/web-pc-poster.webp" alt="La web de ejemplo de Peine de Olivo en ordenador" width="768" height="480" loading="lazy" decoding="async"></div></div><div class="wc-pc-base" aria-hidden="true"><i></i></div></div><div class="wc-movil"><i class="wc-isla" aria-hidden="true"></i><div class="wc-pant"><video muted loop playsinline preload="none" poster="img/olivo/web-movil-poster.webp" aria-label="La misma web en móvil"><source src="img/olivo/web-movil.mp4" type="video/mp4"></video><img class="wc-quieta" src="img/olivo/web-movil-poster.webp" alt="La web de ejemplo de Peine de Olivo en móvil" width="336" height="690" loading="lazy" decoding="async"></div></div></div>',
     local: '',
-    mano: '<picture><source media="(max-width:639px)" srcset="img/marca/marca-flor-corta.webp" width="640" height="420"><img class="pz-img pz-marca" src="img/marca/marca-flor-ancha.webp" alt="Lámina de marca de Floristería Verde: logotipo, sello, versión en negativo, símbolo, colores con sus códigos y letras" width="1120" height="808" loading="lazy" decoding="async"></picture><p class="pie-pz">La marca de Floristería Verde, lista para cualquier pieza</p>',
+    mano: '<picture><source media="(max-width:639px)" srcset="img/marca/marca-flor-corta.webp" width="640" height="420"><img class="pz-img pz-marca" src="img/marca/marca-flor-ancha.webp" alt="Lámina de marca de Floristería Brisa: logotipo, sello, versión en negativo, símbolo, colores con sus códigos y letras" width="1120" height="808" loading="lazy" decoding="async"></picture><p class="pie-pz">La marca de Floristería Brisa, lista para cualquier pieza</p>',
     detras: '' },
 
   /* 3 · Piezas vivas de la rejilla del Plan (no son copy de la sección: son lo que se ve dentro de las piezas).
@@ -113,21 +113,19 @@ window.PD = {
     { n: 'Lo ves y decides', t: 'Te lo enseñamos terminado. Si te encaja, te lo quedas; si no, lo borramos.' },
   ],
 
-  /* 5 · Así queda en cada negocio. Demos sin permiso: se cambian por clientes con permiso (PENDIENTES 10).
-     pieza: la pieza impresa que se enseña (prueba de imprenta). */
-  /* Hostelería abre el bloque: Floristería Verde ya sale en «Qué incluye el Plan» */
+  /* 5 · Así queda en cada negocio (marcas ficticias de muestra). */
   sectores: [
     { id: 'hosteleria', t: 'Hostelería', negocios: ['cuba'] },
     { id: 'comercio', t: 'Comercio', negocios: ['argania', 'flor'] },
     { id: 'servicios', t: 'Servicios', negocios: ['agua', 'sabuesos', 'auto'] },
   ],
   negocios: {
-    flor: { n: 'Floristería Verde', s: 'Floristería', l: 'Tres Cantos', web: 'https://jovenjalejandro9.github.io/floristeriaverde-trescantos/', pieza: 'cartel' },
-    argania: { n: 'Horno Argania', s: 'Panadería', l: 'Tres Cantos', web: 'https://jovenjalejandro9.github.io/hornoargania/', pieza: 'tarjeta' },
-    cuba: { n: 'La Cuba 3C', s: 'Vinoteca', l: 'Tres Cantos', web: 'https://jovenjalejandro9.github.io/lacuba3c/', pieza: 'tarjeta' },
-    sabuesos: { n: 'Socias y Sabuesos', s: 'Peluquería canina', l: 'Tres Cantos', web: 'https://jovenjalejandro9.github.io/sociasysabuesos/', pieza: 'tarjeta' },
-    agua: { n: 'Agua y Gas', s: 'Fontanería, gas y calefacción', l: 'Tres Cantos', web: 'https://jovenjalejandro9.github.io/aguaygas-tres-cantos/', pieza: 'tarjeta' },
-    auto: { n: 'Autoescuela Tres Cantos', s: 'Autoescuela', l: 'Tres Cantos', web: 'https://jovenjalejandro9.github.io/autoescuela-trescantos/', pieza: 'tarjeta' },
+    flor: { n: 'Floristería Brisa', s: 'Floristería', l: 'Segovia', web: 'estudio-muestra/web-muestra/', pieza: 'cartel' },
+    argania: { n: 'Obrador Candela', s: 'Panadería', l: 'Aranda de Duero', web: 'estudio-muestra/web-muestra/', pieza: 'tarjeta' },
+    cuba: { n: 'Bodega Barrica', s: 'Vinoteca', l: 'Haro', web: 'estudio-muestra/web-muestra/', pieza: 'tarjeta' },
+    sabuesos: { n: 'Peluquería Bigotes', s: 'Peluquería canina', l: 'Gandía', web: 'estudio-muestra/web-muestra/', pieza: 'tarjeta' },
+    agua: { n: 'Clima & Agua', s: 'Fontanería, gas y calefacción', l: 'Salamanca', web: 'estudio-muestra/web-muestra/', pieza: 'tarjeta' },
+    auto: { n: 'Autoescuela Ruta Sur', s: 'Autoescuela', l: 'Alcoy', web: 'estudio-muestra/web-muestra/', pieza: 'tarjeta' },
   },
   negociosRelleno: '',
   ambito: 'Trabajamos con negocios de toda España, municipio a municipio.',
@@ -148,19 +146,19 @@ window.PD = {
   ],
   grupo: { t: 'Tarjetas, logo y atril con QR', de: 'Vistaprint, Printum y Rankzilla, entre otros' },
   niveles: [
-    { id: 'pista', nombre: 'Pista', precio: 149, para: 'Tu web y tu estudio, hechos.',
+    { id: 'pista', nombre: 'Pista', precio: '149,90', para: 'Tu web y tu estudio, hechos.',
       incluye: ['Estudio de mercado y competencia', 'Imagen y colores puestos a punto', 'Web a medida (móvil y ordenador)', 'WhatsApp y llamada a un toque'] },
-    { id: 'vuelo', nombre: 'Vuelo', precio: 249, destaca: 'Recomendado', para: 'Presencia completa, online y en tu local.', previo: 'Todo lo de Pista, más:',
-      incluye: ['Tu propio dominio .com', 'Ficha de Google Maps completa', 'Logo redibujado para imprenta', 'Atril con QR impreso', 'Tarjetas de visita impresas'] },
-    { id: 'altura', nombre: 'Altura', precio: 490, para: 'Todo lo de Vuelo, más redes y escaparate.', previo: 'Todo lo de Vuelo, más:',
-      incluye: ['Instagram listo para publicar', '3 carteles de escaparate impresos', 'Carta o tarifa rediseñada', 'Web adaptada a cada temporada'] },
+    { id: 'vuelo', nombre: 'Vuelo', precio: '249,90', destaca: 'Recomendado', para: 'Presencia completa, online y en tu local.', previo: 'Todo lo de Pista, más:',
+      incluye: ['Tu propio dominio .com', 'Ficha de Google Maps completa', 'Logo redibujado para imprenta', 'Atril con QR listo para imprenta', 'Tarjetas de visita listas para imprenta'] },
+    { id: 'altura', nombre: 'Altura', precio: '489,90', para: 'Todo lo de Vuelo, más redes y escaparate.', previo: 'Todo lo de Vuelo, más:',
+      incluye: ['Instagram listo para publicar', '3 carteles de escaparate listos para imprenta', 'Carta o tarifa rediseñada', 'Web adaptada a cada temporada'] },
   ],
   nivelesRelleno: '',
   pagoHueco: '',
   tablaFrentes: [
     { frente: "Para que te encuentren", filas: [["<b>Sabrás cómo ganar a tu competencia.</b> Estudiamos qué busca la gente de tu zona y qué te falta para que te elijan a ti", 1, 1, 1], ["<b>Tu imagen, puesta a punto.</b> Ajustamos tu logo y tus colores para que luzcan igual en el móvil que en la puerta", 1, 1, 1], ["<b>Una web que da ganas de entrar.</b> La hacemos nosotros, con tus fotos retocadas, tu horario y tus precios, y la publicamos en tu dirección de Plan Despegue. Impecable en el móvil y en el ordenador", 1, 1, 1], ["<b>Te escriben o te llaman con un toque.</b> Y llegan a tu puerta sin perderse", 1, 1, 1]] },
-    { frente: "Para que te elijan", filas: [["<b>Tu propio .com, si lo prefieres.</b> Tu web ya funciona en tu dirección de Plan Despegue, y a muchos negocios les basta. Si quieres la tuya propia, te la conectamos", 0, 1, 1], ["<b>Impecable en Google Maps.</b> Quien busca lo que haces ve tus fotos, tu horario y cómo llegar. Y tus datos, bien en todos los buscadores", 0, 1, 1], ["<b>Un logo de marca grande.</b> Lo redibujamos con tus colores y tus letras para que se reconozca de un vistazo", 0, 1, 1], ["<b>Tu marca, a cualquier tamaño.</b> Te damos tu logo, tus colores y tus letras listos para la imprenta: de una pegatina a un rótulo, siempre nítido", 0, 1, 1], ["<b>Tu mostrador también vende.</b> Un atril con QR, impreso: escanean y te escriben, ven tu carta o te encargan", 0, 1, 1], ["<b>Tarjetas que dan ganas de guardar.</b> Impresas, con tu nueva imagen", 0, 1, 1]] },
-    { frente: "Para que te vean desde la calle", filas: [["<b>Tu Instagram, listo para publicar.</b> Perfil hecho y plantillas para publicar en minutos", 0, 0, 1], ["<b>Un escaparate que para a la gente.</b> 3 carteles impresos que cuentan lo que haces antes de que entren", 0, 0, 1], ["<b>Tu carta, a la altura de tu marca.</b> Tu menú o tu lista de precios, rediseñados", 0, 0, 1], ["<b>A tiempo para cada fecha.</b> Tu web se viste sola para Navidad, las rebajas, San Valentín, el Día de la Madre o el Black Friday", 0, 0, 1]] },
+    { frente: "Para que te elijan", filas: [["<b>Tu propio .com, si lo prefieres.</b> Tu web ya funciona en tu dirección de Plan Despegue, y a muchos negocios les basta. Si quieres la tuya propia, te la conectamos", 0, 1, 1], ["<b>Impecable en Google Maps.</b> Quien busca lo que haces ve tus fotos, tu horario y cómo llegar. Y tus datos, bien en todos los buscadores", 0, 1, 1], ["<b>Un logo de marca grande.</b> Lo redibujamos con tus colores y tus letras para que se reconozca de un vistazo", 0, 1, 1], ["<b>Tu marca, a cualquier tamaño.</b> Te damos tu logo, tus colores y tus letras listos para la imprenta: de una pegatina a un rótulo, siempre nítido", 0, 1, 1], ["<b>Tu mostrador también vende.</b> Un atril con QR, listo para imprenta: escanean y te escriben, ven tu carta o te encargan", 0, 1, 1], ["<b>Tarjetas que dan ganas de guardar.</b> Diseñadas con tu nueva imagen, listas para imprenta", 0, 1, 1]] },
+    { frente: "Para que te vean desde la calle", filas: [["<b>Tu Instagram, listo para publicar.</b> Perfil hecho y plantillas para publicar en minutos", 0, 0, 1], ["<b>Un escaparate que para a la gente.</b> 3 carteles diseñados y listos para imprenta que cuentan lo que haces antes de que entren", 0, 0, 1], ["<b>Tu carta, a la altura de tu marca.</b> Tu menú o tu lista de precios, rediseñados", 0, 0, 1], ["<b>A tiempo para cada fecha.</b> Tu web se viste sola para Navidad, las rebajas, San Valentín, el Día de la Madre o el Black Friday", 0, 0, 1]] },
   ],
   fuentes: {
     1: 'Wexpertos, precio de una landing page en España, noviembre de 2026.',
@@ -222,7 +220,7 @@ window.PD = {
   /* 8 · Preguntas (concisas, sin repetir secciones de la página). soloV / soloI: visitante / invitado */
   preguntas: [
     { q: '¿Por qué me habéis hecho una web sin pedirla?', soloI: true, a: 'Porque es más fácil decidir viéndola hecha. Tu negocio está en Despegue Negocio Local: si no la quieres, la retiramos y ahí acaba todo.', abierta: true },
-    { q: '¿Cuánto cuesta y cómo se paga?', a: 'Un solo pago con tarjeta vía Stripe, IVA incluido: Pista 149 €, Vuelo 249 € o Altura 490 €. Si tu negocio entra en Despegue 50 %, a mitad de precio.' },
+    { q: '¿Cuánto cuesta y cómo se paga?', a: 'Un solo pago con tarjeta vía Stripe (precios sin IVA): Pista 149,90 €, Vuelo 249,90 € o Altura 489,90 €. Si tu negocio entra en Despegue 50 %, a mitad de precio.' },
     { q: '¿Qué pasa si no me lo quedo?', a: 'Nada. Sin cobros ni compromisos: nos lo dices y lo retiramos al momento (o desaparece solo a los 7 días).' },
     { q: '¿Por qué cuesta tanto menos que una agencia?', a: 'Porque combinamos dirección de agencia con agentes de inteligencia artificial que ejecutan en horas lo que normalmente lleva semanas. Ese ahorro es tu precio, y cada pieza se hace a medida para tu negocio.' },
     { q: '¿Y si todavía no tengo ficha de Google?', a: 'Te preparamos fotos, textos, horarios y categorías, y te guiamos paso a paso para darla de alta a tu nombre.' },

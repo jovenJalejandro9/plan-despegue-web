@@ -258,8 +258,8 @@ tabs.addEventListener('keydown', e => {
 });
 panel.addEventListener('click', e => { const b = e.target.closest('[data-mueve]'); if (b) ponNeg(secAct, negAct + +b.dataset.mueve, true); });
 
-/* 6 · Precios: todo sale de la tabla de piezas, con IVA */
-const I = D.IVA, pz = D.piezas, nivelIdx = { pista: 0, vuelo: 1, altura: 2 };
+/* 6 · Precios: todo sale de la tabla de piezas, importes sin IVA */
+const I = 1, pz = D.piezas, nivelIdx = { pista: 0, vuelo: 1, altura: 2 };
 const suma = hasta => pz.filter(p => nivelIdx[p.nivel] <= hasta).reduce((a, p) => a + p.mercado, 0) * I;
 const vueloSep = suma(1);
 const web = pz.find(p => p.id === 'web'), webDesde = abajo(web.mercado * I, 50), webHasta = abajo(web.hasta * I, 100);
@@ -271,22 +271,23 @@ const precioPz = p => p.hasta ? `desde ${eur(webDesde)} €` : `${eur(Math.floor
 const peq = pz.filter(p => p.grupo === 'mano'), peqT = Math.floor(peq.reduce((a, p) => a + p.mercado, 0) * I);
 const filasC = [...pz.filter(p => nivelIdx[p.nivel] <= 1 && !p.grupo).map(p => ({ t: p.t, de: p.de, pr: precioPz(p), h: p.id === 'web' ? D.pistaHueco : '' })), { t: D.grupo.t, de: D.grupo.de, pr: `${eur(peqT)} €` }];
 $('#compara').innerHTML = `<table class="t-compara">
-  <caption>Cada pieza de Vuelo encargada por separado, con IVA</caption>
+  <caption>Cada pieza de Vuelo encargada por separado (sin IVA)</caption>
   <thead><tr><th scope="col">Pieza</th><th scope="col" class="tc-f">Tarifa de</th><th scope="col">Por separado</th></tr></thead>
   <tbody>${filasC.map(f => `<tr${H(f.h)}><th scope="row">${f.t}</th><td class="tc-f">${f.de}</td><td>${f.pr}</td></tr>`).join('')}</tbody>
-  <tfoot><tr><th scope="row" colspan="2">Todo por separado</th><td>más de ${eur(abajo(vueloSep, 100))} €</td></tr>
+  <tfoot><tr><th scope="row" colspan="2">Todo por separado</th><td>más de ${eur(abajo(vueloSep, 50))} €</td></tr>
   <tr class="tc-vuelo"${R(D.nivelesRelleno)}><th scope="row" colspan="2">En Vuelo, todo junto</th><td>${NV.precio} €</td></tr></tfoot>
 </table>
-<p class="t-fuentes">Todos los precios llevan el IVA: a las tarifas, publicadas sin IVA, les hemos sumado el 21 %. ${D.fuentesFecha} ${fuentesA}</p>`;
+<p class="t-fuentes">Importes sin IVA. ${D.fuentesFecha} ${fuentesA}</p>`;
 /* En escritorio se ve abierta; en móvil va plegada para no alargar la página */
 $('#porque').outerHTML = `<p class="porque">Combinamos dirección de agencia con agentes de inteligencia artificial que ejecutan en horas lo que normalmente lleva semanas, sin reuniones ni visitas.</p>`;
 
-$('#niv-sub').innerHTML = `IVA incluido. <span${H(D.pagoHueco)}>Un solo pago.</span>`;
+$('#niv-sub').innerHTML = `<span${H(D.pagoHueco)}>Un solo pago.</span>`;
 $('#aviso-sel').innerHTML = `<a class="solo-i" href="${esc(volver)}" data-volver>Volver a mi web <span aria-hidden="true">→</span></a>`;
 const waTxt = (n, esSusc) => esSusc ? `Hola, quiero información sobre ${n}.` : `Hola, estoy interesado en el plan ${n}.`;
 const boton = (n, cls, txt, esSusc = false) => D.contacto.whatsapp
   ? `<a class="${cls}" href="https://wa.me/${D.contacto.whatsapp}?text=${encodeURIComponent(waTxt(n, esSusc))}" target="_blank" rel="noopener">${txt}</a>`
   : `<a class="${cls}" href="mailto:${D.contacto.correo}?subject=${encodeURIComponent((esSusc ? 'Información · ' : 'Plan ') + n)}&body=${encodeURIComponent(waTxt(n, esSusc))}">${txt}</a>`;
+const fmtPrecio = (v, u) => { const [e, d] = String(v).split(','); return d ? `${e}<span>,${d} ${u}</span>` : `${e}<span> ${u}</span>`; };
 $('#lista-niveles').innerHTML = D.niveles.map(n => {
   const dest = !!n.destaca;
   const pedir = boton(n.nombre, dest ? 'btn niv-cta' : 'btn btn-borde niv-cta', `Elegir ${n.nombre}`);
@@ -296,7 +297,7 @@ $('#lista-niveles').innerHTML = D.niveles.map(n => {
     <div class="niv-top">
       <div class="niv-tit"><h3>${n.nombre}</h3>${dest ? `<span class="niv-badge">${n.destaca}</span>` : ''}</div>
       <p class="niv-para">${n.para}</p>
-      <div class="niv-pr"><p class="niv-precio">${n.precio}<span> €</span></p><p class="niv-iva">pago único · IVA incl.</p></div>
+      <div class="niv-pr"><p class="niv-precio">${fmtPrecio(n.precio, '€')}</p><p class="niv-iva">pago único</p></div>
       ${pedir}
     </div>
     <button class="niv-ver" type="button" aria-expanded="false" aria-controls="cuerpo-${n.id}">Ver qué incluye</button>
@@ -308,7 +309,7 @@ const SU = D.suscripcion;
 $('#susc').innerHTML = `<div class="susc-in"${R(SU.relleno)}>
   <div class="susc-cab"><p class="susc-et"><span class="crece-mas" aria-hidden="true">+</span>Suscripción</p><h3>${SU.nombre}</h3><p class="susc-para">${SU.para}</p></div>
   <ul class="susc-l">${SU.incluye.map(x => `<li>${x}</li>`).join('')}</ul>
-  <div class="susc-pr"><p class="niv-precio">${SU.precio}<span> ${SU.unidad}</span></p><p class="susc-nota">${SU.nota}</p>${boton(SU.nombre, 'btn btn-borde', `Quiero ${SU.nombre}`, true)}</div>
+  <div class="susc-pr"><p class="niv-precio">${fmtPrecio(SU.precio, SU.unidad)}</p><p class="susc-nota">${SU.nota}</p>${boton(SU.nombre, 'btn btn-borde', `Quiero ${SU.nombre}`, true)}</div>
 </div>`;
 $('#lista-niveles').addEventListener('click', e => {
   const b = e.target.closest('.niv-ver'); if (!b) return;
@@ -318,7 +319,7 @@ $('#lista-niveles').addEventListener('click', e => {
 const ok = '<svg viewBox="0 0 20 20" aria-label="Incluido" role="img"><path d="M5 10.5l3.2 3L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 $('#tabla-env').innerHTML = `<table><caption class="sr">Qué incluye cada nivel</caption><thead><tr><th scope="col">Qué incluye cada nivel</th>${D.niveles.map(n => `<th scope="col">${n.nombre}</th>`).join('')}</tr></thead>
 ${D.tablaFrentes.map(g => `<tbody><tr class="t-grupo"><th scope="rowgroup" colspan="4">${g.frente}</th></tr>${g.filas.map(f => `<tr><th scope="row">${f[0]}</th>${f.slice(1).map(v => `<td>${v ? ok : '<span class="sr">No incluido</span><span aria-hidden="true">—</span>'}</td>`).join('')}</tr>`).join('')}</tbody>`).join('')}
-<tfoot><tr><th scope="row">Precio, IVA incluido</th>${D.niveles.map(n => `<td><b>${n.precio} €</b></td>`).join('')}</tr></tfoot></table>`;
+<tfoot><tr><th scope="row">Precio (sin IVA)</th>${D.niveles.map(n => `<td><b>${n.precio} €</b></td>`).join('')}</tr></tfoot></table>`;
 const K = D.contacto;
 const tel = () => K.telefono ? `<a href="tel:${K.telefono}">${esc(K.telefono)}</a>` : `<span${H(K.telHueco)}>${K.telVisible}</span>`;
 
@@ -350,7 +351,7 @@ if (resto) {
 }
 
 /* 9 · Contacto (WhatsApp o correo; nunca llamadas) y pie */
-const bWa = K.whatsapp ? `<a class="btn" href="https://wa.me/${K.whatsapp}?text=${encodeURIComponent('Hola, tengo una duda sobre Plan Despegue.')}" target="_blank" rel="noopener">Escribir por WhatsApp</a>` : `<a class="btn" href="mailto:${K.correo}">Escribirnos</a>`;
+const bWa = K.whatsapp ? `<a class="btn" href="https://wa.me/${K.whatsapp}?text=${encodeURIComponent('Hola, tengo una duda sobre Plan Despegue.')}" target="_blank" rel="noopener">${wa}Escribir por WhatsApp</a>` : `<a class="btn" href="mailto:${K.correo}">Escribirnos</a>`;
 const bMail = `<a class="btn btn-borde" href="mailto:${K.correo}">Escribir por correo</a>`;
 $('#contacto-in').innerHTML = `<h2 id="h-cont">¿Alguna duda?</h2><p class="quien"${H(K.quienHueco)}>${K.quien}</p>
   <div class="acciones">${bWa}${bMail}</div><ul class="promesas">${K.promesas.map(p => `<li>${p}</li>`).join('')}</ul>`;
@@ -379,7 +380,7 @@ const numera = () => {
 };
 const hayHuecos = $$('[data-hueco],[data-relleno]').length > 0;
 if (!PUBLICADA && (!q.has('limpio') || hayHuecos)) { document.body.classList.add('maqueta'); numera(); }
-ponNeg(0, 0, false);
+if (!$('#negocios')?.hidden) ponNeg(0, 0, false);
 
 /* Cabecera: línea al bajar y menú en móvil */
 const cab = $('#cab');
@@ -388,6 +389,17 @@ const mb = $('#menu-btn'), nav = $('#nav');
 const cierra = () => { mb.setAttribute('aria-expanded', 'false'); document.body.classList.remove('menu-abierto'); };
 mb.addEventListener('click', () => { const ab = mb.getAttribute('aria-expanded') !== 'true'; mb.setAttribute('aria-expanded', ab); document.body.classList.toggle('menu-abierto', ab); });
 nav.addEventListener('click', e => { if (e.target.closest('a')) cierra(); });
+/* sección activa en la barra al hacer scroll */
+const navSecs = ['plan', 'precios', 'preguntas'].map(id => [id, $('#' + id), nav.querySelector(`a[href="#${id}"]`)]).filter(x => x[1] && x[2]);
+if (navSecs.length) {
+  const act = () => {
+    const y = scrollY + 140;
+    let cur = null;
+    for (const [id, sec] of navSecs) if (sec.offsetTop <= y && y < sec.offsetTop + sec.offsetHeight) cur = id;
+    navSecs.forEach(([id, , a]) => a.classList.toggle('es', id === cur));
+  };
+  addEventListener('scroll', act, { passive: true }); act();
+}
 addEventListener('keydown', e => { if (e.key === 'Escape') cierra(); });
 
 /* Movimiento: todo se para con reduced-motion o con el botón de pausa */
@@ -414,12 +426,12 @@ if (ya) { const ponYa = ab => { ya.setAttribute('aria-expanded', ab); yaTxt.hidd
 /* Botón fijo en móvil: aparece al pasar la portada; se esconde en Precios y en Contacto,
    y también cuando un título de sección o el final de un bloque pasa por su franja (abajo) */
 const fijos = [$('#fijo'), $('#fijo-i')].filter(Boolean);
-const zonas = { portada: true, despegue: false, precios: false, contacto: false, cierre: false };
+const zonas = { portada: true, despegue: false, precios: false, contacto: false };
 const enBanda = new Set();
-const ponFijo = () => fijos.forEach(f => f.classList.toggle('ver', !zonas.portada && !zonas.despegue && !zonas.precios && !zonas.contacto && !zonas.cierre && !enBanda.size));
+const ponFijo = () => fijos.forEach(f => f.classList.toggle('ver', !zonas.portada && !zonas.despegue && !zonas.precios && !zonas.contacto && !enBanda.size));
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => { es.forEach(e => zonas[e.target.id] = e.isIntersecting); ponFijo(); });
-  ['portada', 'despegue', 'precios', 'contacto', 'cierre'].forEach(id => io.observe(document.getElementById(id)));
+  ['portada', 'despegue', 'precios', 'contacto'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
   $$('main>section').forEach(sec => { const f = document.createElement('i'); f.className = 'fin'; f.setAttribute('aria-hidden', 'true'); sec.appendChild(f); });
   const vigila = $$('main h2, main .antetitulo, .cita figcaption, .fin, main .btn, main .btn-texto, main .ya-btn');
   let bio = null;

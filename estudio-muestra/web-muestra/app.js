@@ -165,12 +165,50 @@
     if (fr && fr.id === 'igual' && d) s = s.replace('. ¿Tenéis hueco?', ', a la hora que os venga mejor. ¿Tenéis hueco?');
     return s;
   };
-  const enlace = () => { enviar.href = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(msj.value.trim() || texto())}`; };
-  const escribe = () => { if (!st.editado) msj.value = texto(); enlace(); };
+  const waBarra = $('#wa-barra'), waBTxt = $('#wa-b-txt'), waBN = $('#wa-b-n'), waBEnv = $('#wa-b-env'), waBVer = $('#wa-b-ver');
+  let msjVisible = false, barraPulsoT = 0;
+  const hayAlgo = () => st.serv.length > 0 || !!st.quien || st.dia !== '' || !!st.franja || !!nombre.value.trim() || st.editado;
+  const actualizaBarra = (pulso = false) => {
+    if (!waBarra) return;
+    const msg = msj.value.trim() || texto();
+    const url = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(msg)}`;
+    enviar.href = url;
+    if (waBEnv) waBEnv.href = url;
+    if (waBTxt) waBTxt.textContent = msg;
+    if (waBN) waBN.textContent = st.serv.length ? `${st.serv.length} ${st.serv.length === 1 ? 'servicio' : 'servicios'}` : 'en curso';
+    const mostrar = hayAlgo() && !msjVisible;
+    waBarra.classList.toggle('ver', mostrar);
+    waBarra.setAttribute('aria-hidden', String(!mostrar));
+    if (pulso && mostrar) {
+      waBarra.classList.remove('pulso');
+      void waBarra.offsetWidth;
+      waBarra.classList.add('pulso');
+      clearTimeout(barraPulsoT);
+      barraPulsoT = setTimeout(() => waBarra.classList.remove('pulso'), 500);
+    }
+  };
+  const enlace = () => actualizaBarra(false);
+  const escribe = () => { if (!st.editado) msj.value = texto(); actualizaBarra(true); };
   msj.addEventListener('input', () => { st.editado = true; rehacer.hidden = false; enlace(); });
   rehacer.addEventListener('click', () => { st.editado = false; rehacer.hidden = true; escribe(); msj.focus(); });
+  if (waBVer) waBVer.addEventListener('click', () => {
+    const destino = document.getElementById('cita') || msj;
+    destino.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(() => { msj.classList.add('destaca'); setTimeout(() => msj.classList.remove('destaca'), 900); }, 450);
+  });
+  if (waBarra && 'IntersectionObserver' in window) {
+    const enVista = new Set();
+    const ioBarra = new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? enVista.add(e.target) : enVista.delete(e.target));
+      msjVisible = enVista.size > 0;
+      actualizaBarra(false);
+    }, { threshold: 0.15 });
+    ioBarra.observe(msj);
+    ioBarra.observe(enviar);
+  }
 
   pintaServ(); pintaFranjas(); escribe();
+  if (waBarra) waBarra.classList.remove('pulso');
 })();
 
 /* La tarjeta de cita va pegada mientras se recorre la carta. Si no cabe en la pantalla,

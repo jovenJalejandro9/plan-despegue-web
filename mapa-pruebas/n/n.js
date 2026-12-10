@@ -255,8 +255,8 @@ function pieza(sitio, spec, talla, retenida) {   // retenida: ocupa su sitio ya,
 }
 /* ===== Micro-efectos reales de las piezas: 1 transición real y suave grabada de cada web demo =====
    Clips H.264 ultraligeros (n/img/fx/<id>.mp4, 34–102 KB, 30 fps) capturados desde cada web real:
-   elevador de Motorpasión, sala de espera de Vet 2000, casita de Agua y Gas, mesa de Sabuesos,
-   pie de tarta de Dulce Carolina y bocadillo de OVC Bikes. Carga diferida solo cuando sale la pieza,
+   elevador de Rueda Viva, sala de espera de Vet Norte, casita de Clima & Agua, mesa de Bigotes,
+   pie de tarta de Atelier Almendra y bocadillo de Roda Bikes. Carga diferida solo cuando sale la pieza,
    pausa al salir de pantalla/ocultar pestaña, liberación inmediata del decodificador al retirarse
    y desactivado con reduced-motion o modo ahorro de datos. */
 const FX = {
@@ -285,7 +285,7 @@ function preparaVid(p) {
   const v = document.createElement('video');
   v.className = 'fx-vid'; v.muted = true; v.playsInline = true; v.preload = 'auto';
   v.disablePictureInPicture = true; v.setAttribute('aria-hidden', 'true');
-  v.src = `${RAIZ}n/img/fx/${d.id}.mp4`;
+  v.src = `${RAIZ}n/img/fx/${d.id}.mp4?v=f4`;
   caja.appendChild(v);
   p.vid = v; p.vidListo = false;
   v.addEventListener('playing', () => { if (!p.baja) v.classList.add('fx-on'); }, { once: true });
@@ -317,7 +317,7 @@ function fx(p) {
 }
 function nodoWeb(id = 'flor') {
   const el = document.createElement('figure'); el.className = 'pz pz-web'; el.style.setProperty('--fc', C.azul);
-  el.innerHTML = `<div class="pz-obj"><img src="${RAIZ}n/img/pantalla-${id}.webp" alt="" width="902" height="558" decoding="async"></div>`;   // la web sola: web-<id> sin la barra del navegador (recortada en pantalla-<id>)
+  el.innerHTML = `<div class="pz-obj"><img src="${RAIZ}n/img/pantalla-${id}.webp?v=f4" alt="" width="902" height="558" decoding="async"></div>`;   // la web sola: web-<id> sin la barra del navegador (recortada en pantalla-<id>)
   return el;
 }
 function sueltaPieza(p) { if (!p || p.baja) return; p.baja = 1; p.tb = vt; if (p.vid) try { p.vid.pause(); } catch (e) {} p.nodo.classList.add('sale'); p.nodo.classList.remove('ve'); luego(620, () => { liberaVid(p); p.w.remove(); const i = PZ.indexOf(p); if (i >= 0) PZ.splice(i, 1); }); }
@@ -693,9 +693,9 @@ let tauIni = 0, tauDur = 1300;
 /* cifras vivas del hero (negocio-local): salen de MP.ABIERTO; el contador arranca cuando entra el texto */
 const VIVO = $('.n-vivo', sec);
 if (VIVO && MP.ABIERTO) {
-  const A0 = MP.ABIERTO, tot = $('.n-tot', VIVO), num = $('.n-num', VIVO), bar = $('.n-barra', VIVO);
-  if (tot) tot.textContent = A0.n; if (num) num.textContent = A0.hechos;
-  if (bar) { bar.setAttribute('aria-label', `${A0.hechos} de ${A0.n} negocios seleccionados ya están dentro`); bar.firstElementChild.style.setProperty('--v', (A0.hechos / A0.n).toFixed(4)); }
+  const A0 = MP.ABIERTO, tot = $('.n-tot', VIVO), num = $('.n-num', VIVO), res = $('.n-restan', VIVO), bar = $('.n-barra', VIVO);
+  if (tot) tot.textContent = A0.n; if (num) num.textContent = A0.hechos; if (res) res.textContent = Math.max(0, A0.n - A0.hechos);
+  if (bar) { bar.setAttribute('aria-label', `${A0.hechos} de ${A0.n} negocios elegidos ya están dentro`); bar.firstElementChild.style.setProperty('--v', (A0.hechos / A0.n).toFixed(4)); }
 }
 if (quieto) body.classList.add('n-quieto');
 if (MP.ABIERTO) {   // el titular lleva el mes y el municipio del dato (el HTML ya trae los actuales: si no cambian, no se toca nada)

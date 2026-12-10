@@ -22,16 +22,17 @@ const IC = {
   calendario: '<rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>'
 };
 
-/* Negocios de muestra (demos sin permiso de sus dueños: todo marcado como relleno) */
+/* Negocios de muestra (marcas ficticias de ejemplo) */
+const V = '?v=f4';
 const NEG = {
-  flor: { n: 'Floristería Verde', a: 'Floristería', movil: R + 'trabajos/movil-flor-arriba.webp', foto: R + 'piezas/fotos-flor.webp', atril: RM + 'atril-flor.webp' },
-  cuba: { n: 'La Cuba 3C', a: 'Vinoteca', foto: R + 'piezas/fotos-cuba.webp', atril: RV + 'atril-cuba.webp' },
-  argania: { n: 'Argania', a: 'Panadería de masa madre', foto: R + 'piezas/fotos-argania.webp', atril: RV + 'atril-argania.webp' },
-  sabuesos: { n: 'Socias y Sabuesos', a: 'Peluquería canina', movil: R + 'trabajos/movil-sabuesos-arriba.webp', foto: R + 'piezas/fotos-sabuesos.webp' },
-  dulce: { n: 'Dulce Carolina', a: 'Pastelería', movil: RV + 'movil-dulce.webp', foto: RV + 'fotos-dulce.webp', atril: RV + 'atril-dulce.webp' },
-  optica: { n: 'Óptica Chacel', a: 'Óptica', movil: RV + 'movil-optica.webp', foto: RV + 'fotos-optica.webp' },
-  vet: { n: 'Veterinaria 2000', a: 'Clínica veterinaria', movil: RV + 'movil-vet.webp', foto: RV + 'fotos-vet.webp' },
-  auto: { n: 'Autoescuela Tres Cantos', a: 'Autoescuela', foto: R + 'piezas/fotos-auto.webp' }
+  flor: { n: 'Floristería Brisa', a: 'Floristería', c: 'Segovia', movil: R + 'trabajos/movil-flor-arriba.webp' + V, foto: R + 'piezas/fotos-flor.webp' + V, atril: RM + 'atril-flor.webp' + V },
+  cuba: { n: 'Bodega Barrica', a: 'Vinoteca', c: 'Haro', foto: R + 'piezas/fotos-cuba.webp' + V, atril: RV + 'atril-cuba.webp' + V },
+  argania: { n: 'Obrador Candela', a: 'Panadería de masa madre', c: 'Aranda de Duero', foto: R + 'piezas/fotos-argania.webp' + V, atril: RV + 'atril-argania.webp' + V },
+  sabuesos: { n: 'Peluquería Bigotes', a: 'Peluquería canina', c: 'Gandía', movil: R + 'trabajos/movil-sabuesos-arriba.webp' + V, foto: R + 'piezas/fotos-sabuesos.webp' + V },
+  dulce: { n: 'Atelier Almendra', a: 'Pastelería artesanal', c: 'Alcalá de Henares', movil: RV + 'movil-dulce.webp' + V, foto: RV + 'fotos-dulce.webp' + V, atril: RV + 'atril-dulce.webp' + V },
+  optica: { n: 'Óptica Mirada', a: 'Óptica', c: 'Ávila', movil: RV + 'movil-optica.webp' + V, foto: RV + 'fotos-optica.webp' + V },
+  vet: { n: 'Clínica Vet Norte', a: 'Clínica veterinaria', c: 'Palencia', movil: RV + 'movil-vet.webp' + V, foto: RV + 'fotos-vet.webp' + V },
+  auto: { n: 'Autoescuela Ruta Sur', a: 'Autoescuela', c: 'Alcoy', foto: R + 'piezas/fotos-auto.webp' + V }
 };
 
 /* Cada pieza: su frente, el aviso de cuando la entregamos y los avisos de su día a día */
@@ -60,12 +61,12 @@ const USOS = {
 const ig = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-5 4z"/></svg><svg viewBox="0 0 24 24"><path d="M20 4L3 11l7 2 2 7z"/></svg>';
 const HTML = {
   movil: n => `<div class="pz-obj"><div class="mv-p"><img src="${n.movil}" alt="" width="560" height="1212" decoding="async"></div><i class="mv-isla"></i></div>`,
-  ficha: n => `<div class="pz-obj fx"><img src="${n.foto}" alt="" width="720" height="400" decoding="async"><div class="fx-t"><b>${n.n}</b><span><span class="fx-e">★★★★★</span> · ${n.a}</span><span>Tres Cantos</span><ul><li>Llamar</li><li>Cómo llegar</li><li>Web</li></ul></div></div>`,
-  post: () => `<div class="pz-obj"><div class="ig-c"><img src="${RM}avatar-flor.webp" alt="" width="160" height="160"><b>verdefloristeria</b><i>···</i></div><div class="ig-f"><img src="${RM}post-flor.webp" alt="" width="900" height="900" decoding="async"></div><div class="ig-a">${ig}</div><p class="ig-p"><b>verdefloristeria</b> Desde 40 €. Los recoges aquí o te los llevamos.</p></div>`,
+  ficha: n => `<div class="pz-obj fx"><img src="${n.foto}" alt="" width="720" height="400" decoding="async"><div class="fx-t"><b>${n.n}</b><span><span class="fx-e">★★★★★</span> · ${n.a}</span><span>${n.c || 'Segovia'}</span><ul><li>Llamar</li><li>Cómo llegar</li><li>Web</li></ul></div></div>`,
+  post: () => `<div class="pz-obj"><div class="ig-c"><img src="${RM}avatar-flor.webp${V}" alt="" width="160" height="160"><b>brisafloristeria</b><i>···</i></div><div class="ig-f"><img src="${RM}post-flor.webp${V}" alt="" width="900" height="900" decoding="async"></div><div class="ig-a">${ig}</div><p class="ig-p"><b>brisafloristeria</b> Desde 40 €. Los recoges aquí o te los llevamos.</p></div>`,
   // regla de Alex: en el mapa solo la cara del logo, sin girar ni enseñar el reverso con datos
-  tarjeta: (n, id) => `<div class="pz-obj"><div class="tj"><div class="tj-g"><span class="tj-c"><img src="${R}piezas/tarjeta-${id}-a.webp" alt="" width="880" height="570" decoding="async"></span></div></div></div>`,
+  tarjeta: (n, id) => `<div class="pz-obj"><div class="tj"><div class="tj-g"><span class="tj-c"><img src="${R}piezas/tarjeta-${id}-a.webp${V}" alt="" width="880" height="570" decoding="async"></span></div></div></div>`,
   atril: n => `<div class="pz-obj"><div class="atr-c"><img src="${n.atril}" alt="" width="417" height="592" decoding="async"></div><div class="atr-p"></div></div>`,
-  marca: () => `<div class="pz-obj"><img src="${R}marca/marca-flor-ancha.webp" alt="" width="1120" height="808" decoding="async"></div>`
+  marca: () => `<div class="pz-obj"><img src="${R}marca/marca-flor-ancha.webp${V}" alt="" width="1120" height="808" decoding="async"></div>`
 };
 
 const avisoHTML = ([t, d, i], f) => `<div class="av-n f-${f}"><span class="av-i"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg></span><span class="av-t"><em>${FR[f][0]}</em><b>${t}</b><small>${d}</small></span></div>`;
@@ -79,7 +80,7 @@ function pieza(spec, i) {
   el.style.setProperty('--fc', FR[TIPOS[tipo].f][1]);
   el.style.setProperty('--fd', `${-(i * 2.7) % 8}s`);
   const neg = NEG[nid] || NEG.flor;
-  el.innerHTML = HTML[tipo](uso && tipo === 'atril' ? { ...neg, atril: RM + 'atriles/' + id + '.webp' } : neg, nid);
+  el.innerHTML = HTML[tipo](uso && tipo === 'atril' ? { ...neg, atril: RM + 'atriles/' + id + '.webp' + V } : neg, nid);
   el._tipo = tipo;
   el._t = uso && USOS[uso] ? { f: 'local', ...USOS[uso] } : TIPOS[tipo];
   return el;

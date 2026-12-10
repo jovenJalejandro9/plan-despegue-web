@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Despegue Negocio Local · Plan Despegue</title>
-<meta name="description" content="Cada mes abrimos un municipio: 85 negocios elegidos consiguen imagen y web de gran agencia a precio de coste.">
+<meta name="description" content="Cada mes impulsamos a los negocios con más potencial de un municipio con imagen y web de gran agencia a precio de coste.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -23,8 +23,13 @@
 <header class="cab" id="cab">
   <div class="cab-in">
     <a href="../" class="marca" aria-label="Plan Despegue, inicio"><span class="logo" data-logo="nombre">Plan Despegue</span></a>
-    <nav class="nav" id="nav" aria-label="Secciones">
-      <a href="./" aria-current="page">Despegue Negocio Local</a><a href="../#plan">Qué incluye</a><a href="../#precios">Precios</a><a href="../#preguntas">Preguntas</a><a href="../apuntes/">Apuntes</a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="../#plan">Qué incluye</a>
+      <a href="../#precios">Precios</a>
+      <a href="../#preguntas">Preguntas</a>
+      <a href="../apuntes/">Apuntes</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a class="nav-nl" href="./" aria-current="page"><span class="nav-nl-d" data-logo="d" aria-hidden="true"></span><span>Negocio Local</span></a>
       <a class="btn btn-borde btn-peq nav-btn" href="../#contacto">Hablar con nosotros</a>
     </nav>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="sr">Menú</span><i></i><i></i></button>
@@ -37,10 +42,13 @@
       <p class="antetitulo ante-plan"><a href="#zonas"><span class="ante-d ante-dl" data-logo="d" aria-hidden="true"></span><span><b>Despegue Negocio Local</b></span></a></p>
       <!-- TEXTO DEL HERO: el mes, el municipio y las cifras los rellena n.js desde MP.ABIERTO -->
       <h1 id="h-portada">En <span data-mes>diciembre</span>, <span class="n-br"></span>le toca a <span class="n-grad" data-municipio>Tres Cantos</span>.</h1>
-      <p class="entrada">Cada mes abrimos un municipio: <span data-total>85</span> negocios elegidos consiguen imagen y web de gran agencia a precio de coste.</p>
+      <p class="entrada">Cada mes impulsamos a los negocios con más potencial de un municipio con imagen y web de gran agencia a <strong>precio de coste</strong>.</p>
       <div class="n-vivo">
-        <p class="n-vivo-c"><b><span class="n-num">62</span> de <span class="n-tot">85</span></b> negocios seleccionados ya están dentro</p>
-        <div class="n-barra" role="img" aria-label="62 de 85 negocios seleccionados ya están dentro"><i></i></div>
+        <div class="n-vivo-cab">
+          <p class="n-vivo-c"><i class="n-vivo-dot" aria-hidden="true"></i><span><b><span class="n-num">32</span> de <span class="n-tot">85</span></b> negocios ya dentro</span></p>
+          <span class="n-vivo-quedan">Quedan <b class="n-restan">53</b></span>
+        </div>
+        <div class="n-barra" role="img" aria-label="32 de 85 negocios elegidos ya están dentro"><i></i></div>
       </div>
       <div class="acciones">
         <a class="btn" href="#proceso">Cómo funciona</a>
@@ -48,7 +56,7 @@
       </div>
     </div>
     <div class="mp-mapa" id="mapa">
-      <p class="sr">Mapa de España en puntos con relieve, tumbado en perspectiva. Sobre el punto de un negocio, marcado con un pin, aparecen sus piezas (su ficha, su web en el móvil, su atril con QR y la marca de Floristería Verde) y una estela recorre el camino de un cliente: le encuentran, visita su web, pide o reserva y deja una reseña.</p>
+      <p class="sr">Mapa de España en puntos con relieve, tumbado en perspectiva. Sobre el punto de un negocio, marcado con un pin, aparecen sus piezas (su ficha, su web en el móvil, su atril con QR y la marca de Floristería Brisa) y una estela recorre el camino de un cliente: le encuentran, visita su web, pide o reserva y deja una reseña.</p>
       <div class="mp-vis" aria-hidden="true">
 <div class="mg-escena n-escena">
           <canvas class="r4-lienzo n-puntos"></canvas>
@@ -99,11 +107,11 @@
 <script>window.MP_RAIZ = "../mapa-pruebas/";</script>
 <script src="../letras.js"></script>
 <script src="../mapa-pruebas/comun/base.js"></script>
-<script src="../mapa-pruebas/comun/piezas.js"></script>
+<script src="../mapa-pruebas/comun/piezas.js?v=f4"></script>
 <script src="../mapa-pruebas/comun/r4.js"></script>
 <script src="../mapa-pruebas/comun/olas.js" defer></script>
 <script src="../mapa-pruebas/comun/estelas.js" defer></script>
-<script src="../mapa-pruebas/n/n.js" defer></script>
+<script src="../mapa-pruebas/n/n.js?v=f4" defer></script>
 <script src="../mapa-pruebas/proceso/proceso.js" defer></script>
 </body>
 </html>

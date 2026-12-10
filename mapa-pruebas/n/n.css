@@ -131,15 +131,27 @@
 @keyframes n-late{from{transform:scale(1);opacity:.6}to{transform:scale(3);opacity:0}}
 @media (prefers-reduced-motion:reduce){.n-late:after{animation:none;opacity:0}}
 .n-quieto .n-late:after{animation:none;opacity:0}
-.n-vivo{width:min(100%,420px);margin:18px auto 0}
+.mp-txt .entrada strong{font-weight:600;color:var(--tinta)}
+.n-vivo{width:min(100%,460px);margin:26px auto 0;padding:14px 18px 16px;border-radius:16px;background:rgba(246,248,252,.94);border:1px solid rgba(15,23,42,.08);box-shadow:0 12px 28px -22px rgba(15,23,42,.26);text-align:left}
+.n-vivo-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 11px}
 .n-vivo-t{margin:0;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
-.n-vivo-c{margin:0 0 9px;font-size:16px;line-height:24px;color:var(--tinta)}
+.n-vivo-c{display:inline-flex;align-items:center;gap:9px;margin:0;font-size:14.5px;line-height:20px;color:var(--tinta)}
 .n-vivo-c b{font-weight:700;font-variant-numeric:tabular-nums}.n-vivo-c .n-num{display:inline-block;min-width:2ch;text-align:right}
-.n-barra{height:4px;border-radius:4px;background:#E7EBF2;overflow:hidden}
-.n-barra i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(var(--v,.7294));background:var(--marca);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
-.n-vivo.n-cero .n-barra i{transform:scaleX(0);transition:none}
-.mp-txt .n-vivo + .acciones{margin-top:22px}
-@media (max-width:899px){.n-vivo{margin-top:14px}.n-vivo-c{font-size:15px;line-height:22px}.n-marcha{font-size:13px}}
+.n-vivo-dot{position:relative;flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:#12A150}
+.n-vivo-dot:after{content:"";position:absolute;inset:0;border-radius:50%;background:#12A150;animation:n-late 2.1s cubic-bezier(.2,.6,.3,1) infinite}
+.n-vivo-quedan{flex:0 0 auto;padding:3px 10px;border-radius:999px;background:rgba(58,91,255,.09);color:var(--azul-o);font-size:12.5px;line-height:18px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.n-vivo-quedan b{font-weight:700}
+.n-barra{position:relative;height:8px;border-radius:999px;background:#E2E8F3;overflow:hidden;box-shadow:inset 0 1px 2px rgba(15,23,42,.06)}
+.n-barra i{position:relative;display:block;height:100%;width:calc(var(--v,.3765) * 100%);border-radius:999px;background:var(--marca);overflow:hidden;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.n-barra i:before{content:"";position:absolute;top:0;right:0;bottom:0;width:14px;border-radius:999px;background:radial-gradient(circle at 80% 50%,rgba(255,255,255,.85),rgba(255,255,255,0) 75%);animation:n-pulso-punta 2.2s ease-in-out infinite}
+.n-barra i:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,.52) 50%,transparent 75%);transform:translateX(-110%);animation:n-brillo 2.8s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes n-brillo{0%{transform:translateX(-110%)}55%,100%{transform:translateX(130%)}}
+@keyframes n-pulso-punta{0%,100%{opacity:.45}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.n-vivo-dot:after,.n-barra i:before,.n-barra i:after{animation:none;opacity:0}}
+.n-quieto .n-vivo-dot:after,.n-quieto .n-barra i:before,.n-quieto .n-barra i:after{animation:none;opacity:0}
+.n-vivo.n-cero .n-barra i{width:0;transition:none}
+.mp-txt .n-vivo + .acciones{margin-top:24px}
+@media (max-width:899px){.n-vivo{margin-top:20px;padding:12px 14px 14px}.n-vivo-c{font-size:13.5px;line-height:19px}.n-vivo-quedan{font-size:12px;padding:2px 9px}.n-marcha{font-size:13px}}
 
 /* d2 en móvil: el hero pasa del primer pantallazo para que el mapa vaya a todo lo ancho; indicador y pausa, en el primer pantallazo */
 @media (max-width:899px){
@@ -161,7 +173,7 @@
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   .n-grad{background:linear-gradient(95deg,#00A693 0%,#3A5BFF 48%,#FF2E88 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.1em;margin-bottom:-.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 }
-.n-vivo{width:min(100%,560px)}
+.n-vivo{width:min(100%,460px)}
 .n-vivo-c{text-wrap:balance}
 .r4:is(.n-d2 *,[data-n-disp="2"]) .r4-baja{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .ni:not(.lista) .ni-c{visibility:hidden}
@@ -170,7 +182,7 @@
 /* sin la tira de arriba (negocio-local), lo de arriba es solo la cabecera: el valor por defecto ya coincide (sin salto al medir) */
 :root:not(:has(#tira)){--arriba:65px}
 @media (max-width:899px){:root:not(:has(#tira)){--arriba:57px}}
-@media (min-width:900px){.n-vivo{width:fit-content;max-width:100%}.n-vivo-c{white-space:nowrap}}
+@media (min-width:900px){.n-vivo{width:min(100%,460px)}.n-vivo-c{white-space:nowrap}}
 .ante-dl{font-size:24px;display:inline-flex;align-items:center;justify-content:center}.ante-dl svg{width:auto!important;height:1em!important}
 
 /* Cuenta atrás: bloque protagonista en azul noche con dígitos en fichas de alto contraste */
