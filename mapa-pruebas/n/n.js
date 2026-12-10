@@ -690,8 +690,8 @@ function ondaIntro() {   // relieve, sin color: el mapa respira al leerse el nom
   P.onda(r.left + r.width / 2 - e.left, r.top + r.height / 2 - e.top, '#C6CFDD', { R: Math.max(e.width, e.height) * .8, A: .55, vel: .7, ancho: 60, deja: 0 });
 }
 let tauIni = 0, tauDur = 1300;
-/* cifras vivas del hero (negocio-local): salen de MP.ABIERTO; el contador arranca cuando entra el texto */
-const VIVO = $('.n-vivo', sec);
+/* cifras vivas (negocio-local): salen de MP.ABIERTO; el contador arranca cuando entra en pantalla */
+const VIVO = $('.n-vivo');
 if (VIVO && MP.ABIERTO) {
   const A0 = MP.ABIERTO, tot = $('.n-tot', VIVO), num = $('.n-num', VIVO), res = $('.n-restan', VIVO), bar = $('.n-barra', VIVO);
   if (tot) tot.textContent = A0.n; if (num) num.textContent = A0.hechos; if (res) res.textContent = Math.max(0, A0.n - A0.hechos);
@@ -719,13 +719,22 @@ if (MP.ABIERTO) {   // el titular lleva el mes y el municipio del dato (el HTML 
   }
   sec.querySelectorAll('[data-total]').forEach(e => { if (e.textContent !== String(MP.ABIERTO.n)) e.textContent = MP.ABIERTO.n; });
 }
+let vivoHecho = false;
 function cuentaVivo() {
-  if (!VIVO || !MP.cuenta || !MP.ABIERTO) return;
+  if (vivoHecho || !VIVO || !MP.cuenta || !MP.ABIERTO) return;
+  vivoHecho = true;
   VIVO.classList.add('n-cero'); VIVO.offsetWidth;
   MP.cuenta($('.n-num', VIVO), MP.ABIERTO.hechos);
   requestAnimationFrame(() => VIVO.classList.remove('n-cero'));
 }
-if (VIVO && conIntro) VIVO.classList.add('n-cero');
+if (VIVO && !quieto) {
+  if (sec && sec.contains(VIVO)) { if (conIntro) VIVO.classList.add('n-cero'); }
+  else {
+    VIVO.classList.add('n-cero');
+    const ioV = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { ioV.disconnect(); cuentaVivo(); } }, { threshold: .25 });
+    ioV.observe(VIVO);
+  }
+}
 function sale(rapido) {
   if (fase !== 'intro') return;
   fase = 'sale'; tauIni = performance.now(); tauDur = rapido ? 800 : 1300;
