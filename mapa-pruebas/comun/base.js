@@ -81,7 +81,26 @@ MP.aviso = (a, cls = '') => `<div class="aviso-n ${cls}" style="--c:${a.c}"><spa
 /* Zonas: RELLENO de prueba. El cierre del municipio abierto, de la misma fuente que la tira
    (contenido.js → accion.cierreISO) cuando esto entre en la web. */
 const CIERRE = (window.D && D.accion && D.accion.cierreISO) || '2026-12-31T23:59:59+01:00';
-const ABIERTO = { m: 'Tres Cantos', ca: 'Comunidad de Madrid', prov: 'Madrid', n: 85, hechos: 32, desde: '2026-12-01T00:00:00+01:00' };   // RELLENO: cifras de prueba
+/* Negocios dentro: previsión de Alex (13-dic): 32 el 14-dic y casi el 70 % (59 de 85) en Nochebuena.
+   Sube por horas, solo de 9 a 21 (hora de Madrid) y a ritmo irregular pero igual para todos: depende solo de la hora.
+   Para corregir con la cifra real, añadir o cambiar un punto de TRAMOS. */
+const TRAMOS = [['2026-12-14T09:00:00+01:00', 32], ['2026-12-24T21:00:00+01:00', 59]];
+MP.hechosA = (t = Date.now()) => {
+  const P = TRAMOS.map(([f, v]) => [Date.parse(f), v]);
+  if (t <= P[0][0]) return P[0][1];
+  for (let i = 1; i < P.length; i++) {
+    const [a, va] = P[i - 1], [b, vb] = P[i];
+    if (t > b) continue;
+    const H = 3600e3, peso = h => { const hm = (h + 1) % 24; if (hm < 9 || hm >= 21) return 0;   // h: horas UTC desde 1970; +1 = Madrid en invierno
+      const x = Math.sin(h * 12.9898) * 43758.5453, d = Math.sin(Math.floor((h + 1) / 24) * 78.233) * 9631.17;
+      return (0.3 + 1.7 * (x - Math.floor(x))) * (0.5 + (d - Math.floor(d))); };
+    let tot = 0, ya = 0; const ha = Math.floor(a / H), hb = Math.ceil(b / H), ht = t / H;
+    for (let h = ha; h < hb; h++) { const w = peso(h); tot += w; if (h + 1 <= ht) ya += w; else if (h < ht) ya += w * (ht - h); }
+    return va + Math.floor((vb - va) * (tot ? ya / tot : 1));
+  }
+  return P[P.length - 1][1];
+};
+const ABIERTO = { m: 'Tres Cantos', ca: 'Comunidad de Madrid', prov: 'Madrid', n: 85, hechos: MP.hechosA(), desde: '2026-12-01T00:00:00+01:00' };
 MP.ABIERTO = ABIERTO; MP.CIERRE = CIERRE;
 /* Bloque de Despegue Negocio Local en la web general (index, #despegue.nl): mes, municipio y cifras del dato.
    El HTML ya trae los actuales: si no cambian, no se toca nada (CLS 0) */
