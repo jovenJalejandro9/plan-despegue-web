@@ -685,8 +685,9 @@ function despliega() {
   tm(() => { if (listoMapa) sale(); }, finLogo + 1500);
 }
 function ondaIntro() {   // relieve, sin color: el mapa respira al leerse el nombre
-  if (!P || !NI) return;
-  const e = esc.getBoundingClientRect(), r = NI.querySelector('.ni-logo').getBoundingClientRect();
+  const lg = NI && NI.querySelector('.ni-logo');   // si la intro ya salió (scroll rápido), el logo voló a la cabecera
+  if (!P || !esc || !lg) return;
+  const e = esc.getBoundingClientRect(), r = lg.getBoundingClientRect();
   P.onda(r.left + r.width / 2 - e.left, r.top + r.height / 2 - e.top, '#C6CFDD', { R: Math.max(e.width, e.height) * .8, A: .55, vel: .7, ancho: 60, deja: 0 });
 }
 let tauIni = 0, tauDur = 1300;

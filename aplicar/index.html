@@ -8,9 +8,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../fuentes/sans.css?v=1797007963">
-<link rel="stylesheet" href="../estilos.css?v=1797007963">
-<link rel="stylesheet" href="../sub.css?v=1797007963">
+<link rel="stylesheet" href="../fuentes/sans.css?v=1797186545">
+<link rel="stylesheet" href="../estilos.css?v=1797186545">
+<link rel="stylesheet" href="../sub.css?v=1797186545">
 </head>
 <body class="sub">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -121,9 +121,10 @@
 
     <!-- 9 · Gracias -->
     <section class="apl-p" data-p="9" data-tipo="fin">
-      <h2 class="apl-q">Gracias, <span id="g-nombre"></span>. Solo falta enviarla.</h2>
-      <p class="apl-ayuda">Se abre tu correo con la solicitud ya escrita. Envíala y <b>en menos de 48 horas</b> te decimos si <b id="g-negocio"></b> puede tener su web al 50 %.</p>
+      <h2 class="apl-q" id="g-tit">Gracias, <span id="g-nombre"></span>. Solo falta enviarla.</h2>
+      <p class="apl-ayuda" id="g-txt" aria-live="polite">Envíala y <b>en menos de 48 horas</b> te decimos si <b id="g-negocio"></b> puede tener su web al 50 %.</p>
       <div class="apl-sig"><a class="btn" id="g-enviar" href="mailto:equipo@plandespegue.com">Enviar mi solicitud</a><a class="btn-texto" href="../apuntes/">Mientras, lee los Apuntes →</a></div>
+      <p class="apl-ayuda" id="g-plan-b" hidden>¿No se ha abierto tu correo? Mándanosla por <a id="g-wa" href="https://wa.me/34747004805" target="_blank" rel="noopener">WhatsApp</a> o escríbenos a <a href="mailto:equipo@plandespegue.com">equipo@plandespegue.com</a>.</p>
     </section>
 
     <button class="apl-atras" type="button" id="atras" hidden>← Atrás</button>
@@ -131,8 +132,8 @@
   </div></div>
 </main>
 
-<script src="../letras.js?v=1797007963"></script>
-<script src="../sub.js?v=1797007963"></script>
+<script src="../letras.js?v=1797186545"></script>
+<script src="../sub.js?v=1797186545"></script>
 <script>
 (() => {
   const ps = [...document.querySelectorAll('.apl-p')], N = ps.length - 1;
@@ -179,7 +180,7 @@
     if (i === 6) $('#q-nombre').textContent = resp.nombre;
     if (i === 7) {
       $('#g-nombre').textContent = resp.nombre; $('#g-negocio').textContent = resp.negocio;
-      /* La solicitud sale del correo de quien la pide: la web es estática y no guarda nada */
+      /* La solicitud va a nuestro buzón por el servidor de altas (correo/servidor); el mailto queda de plan B */
       const T = { tipo: { propio: 'Es mío, de aquí', franquicia: 'Es una franquicia', cadena: 'Es parte de una cadena' },
         web: { no: 'No tengo', mal: 'Tengo, pero en el móvil se ve mal o está anticuada', bien: 'Tengo, y estoy contento con ella' },
         clientes: { si: 'Sí, y tengo sitio para atenderlos', justo: 'Sí, aunque voy justo de tiempo', no: 'Ahora mismo no' } };
@@ -187,6 +188,8 @@
         `¿Cómo es mi negocio? ${T.tipo[resp.tipo] || '-'}`, `¿Mi web? ${T.web[resp.web] || '-'}`, `¿Más clientes este año? ${T.clientes[resp.clientes] || '-'}`, '',
         `${resp.nombre} · ${resp.movil}`].join('\r\n');
       $('#g-enviar').href = `mailto:equipo@plandespegue.com?subject=${encodeURIComponent('Despegue 50 % · ' + resp.negocio)}&body=${encodeURIComponent(cuerpo)}`;
+      $('#g-wa').href = `https://wa.me/34747004805?text=${encodeURIComponent(cuerpo.replace(/\r\n/g, '\n'))}`;
+      envio = { tipo: 'despegue50', asunto: 'Despegue 50 % · ' + resp.negocio, texto: cuerpo.replace(/\r\n/g, '\n'), web: '', origen: location.href.slice(0, 200) };
     }
     ve(Math.min(i + 1, N));
   };
@@ -211,6 +214,32 @@
       if (b) b.click();
     }
   });
+  /* Enviar: va directa a nuestro buzón. Si el servidor no contesta, se abre el correo de la persona con todo escrito (plan B) */
+  let envio = null, enviando = false, enviada = false;
+  $('#g-enviar').addEventListener('click', e => {
+    if (!envio || enviada) return;
+    e.preventDefault();
+    if (enviando) return;
+    enviando = true;
+    const b = $('#g-enviar'), mailto = b.href; b.textContent = 'Enviando…'; b.setAttribute('aria-disabled', 'true');
+    const ac = 'AbortController' in window ? new AbortController() : null, to = setTimeout(() => ac && ac.abort(), 8000);
+    fetch('https://m-d52a2f48a6.agentsites.dev/pd/solicitud', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(envio), signal: ac ? ac.signal : undefined })
+      .then(r => r.json().then(j => { if (!r.ok || !j.ok) throw new Error('servidor'); }))
+      .then(() => {
+        enviada = true;
+        $('#g-tit').textContent = `Recibida, ${resp.nombre}.`;
+        $('#g-txt').textContent = '';
+        $('#g-txt').append('En menos de 48 horas te escribimos al ', Object.assign(document.createElement('b'), { textContent: resp.movil }), ' para decirte si ', Object.assign(document.createElement('b'), { textContent: resp.negocio }), ' puede tener su web al 50 %.');
+        b.remove(); pasos.textContent = 'Enviada';
+      })
+      .catch(() => {
+        enviada = true; b.textContent = 'Enviar desde mi correo'; b.removeAttribute('aria-disabled');
+        $('#g-plan-b').hidden = false;
+        location.href = mailto;
+      })
+      .then(() => { clearTimeout(to); enviando = false; });
+  });
+
   document.getElementById('f').addEventListener('submit', e => e.preventDefault());
   ps.forEach(p => p.querySelectorAll('.apl-op').forEach(b => b.setAttribute('aria-pressed', 'false')));
 })();

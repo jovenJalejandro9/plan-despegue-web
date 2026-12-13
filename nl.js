@@ -1,6 +1,14 @@
 /* Alta en la newsletter: manda el correo al servidor de altas y explica qué pasa después */
 (function () {
   var URL_ALTA = 'https://m-d52a2f48a6.agentsites.dev/pd/alta';
+  /* Si el servidor no responde (caída, red que lo bloquea…), que se pueda apuntar igualmente por correo */
+  function planB(msg, email) {
+    msg.className = 'nl-msg mal'; msg.textContent = 'No hemos podido apuntarte desde aquí. ';
+    var a = document.createElement('a');
+    a.href = 'mailto:hola@plandespegue.com?subject=' + encodeURIComponent('Apuntarme a los Apuntes del Plan') + '&body=' + encodeURIComponent('Quiero recibir los Apuntes del Plan en ' + email + '.');
+    a.textContent = 'Apúntate por correo';
+    msg.appendChild(a); msg.appendChild(document.createTextNode(' y lo hacemos nosotros.'));
+  }
   document.querySelectorAll('[data-nl]').forEach(function (f) {
     var msg = f.parentNode.querySelector('.nl-msg'), btn = f.querySelector('button');
     f.addEventListener('submit', function (e) {
@@ -8,16 +16,18 @@
       var email = f.email.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { msg.className = 'nl-msg mal'; msg.textContent = 'Revisa el correo: parece que le falta algo.'; f.email.focus(); return; }
       btn.disabled = true; msg.className = 'nl-msg'; msg.textContent = 'Enviando…';
-      fetch(URL_ALTA, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, web: f.web.value, origen: f.dataset.nl }) })
+      var ac = 'AbortController' in window ? new AbortController() : null, to = setTimeout(function () { if (ac) ac.abort(); }, 8000);
+      fetch(URL_ALTA, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, web: f.web.value, origen: f.dataset.nl }), signal: ac ? ac.signal : undefined })
         .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
         .then(function (r) {
           if (r.j.ok && r.j.ya) { msg.className = 'nl-msg ok'; msg.textContent = 'Ya estabas apuntado. Te llega cada mes.'; f.reset(); }
           else if (r.j.ok) { msg.className = 'nl-msg ok'; msg.textContent = 'Te hemos enviado un correo. Pulsa «Confirmar mi correo» y listo.'; f.reset(); }
           else if (r.s === 429) { msg.className = 'nl-msg mal'; msg.textContent = 'Demasiados intentos. Prueba dentro de un rato.'; }
-          else { msg.className = 'nl-msg mal'; msg.textContent = 'Revisa el correo: parece que le falta algo.'; }
+          else if (r.s === 400) { msg.className = 'nl-msg mal'; msg.textContent = 'Revisa el correo: parece que le falta algo.'; }
+          else throw new Error('servidor');
         })
-        .catch(function () { msg.className = 'nl-msg mal'; msg.textContent = 'No hemos podido apuntarte. Prueba otra vez en un momento.'; })
-        .then(function () { btn.disabled = false; });
+        .catch(function () { planB(msg, email); })
+        .then(function () { clearTimeout(to); btn.disabled = false; });
     });
   });
 })();

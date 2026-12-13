@@ -222,3 +222,22 @@
   };
   new ResizeObserver(ajusta).observe(c); addEventListener('resize', ajusta); ajusta();
 })();
+
+/* Web de muestra: los botones de WhatsApp y teléfono no salen a ningún número; explican qué harían en la web real */
+(() => {
+  let aviso, t = 0;
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="https://wa.me"], a[href^="tel:"]');
+    if (!a) return;
+    e.preventDefault();
+    const wa = a.href.startsWith('https://wa.me');
+    if (!aviso) {
+      aviso = document.createElement('div'); aviso.setAttribute('role', 'status');
+      Object.assign(aviso.style, { position: 'fixed', left: '50%', bottom: '24px', transform: 'translateX(-50%)', zIndex: 9999, maxWidth: 'min(92vw,440px)', padding: '14px 18px', borderRadius: '14px', background: '#10223A', color: '#fff', font: '500 15px/1.45 system-ui,sans-serif', boxShadow: '0 10px 30px rgba(0,0,0,.25)', textAlign: 'center', transition: 'opacity .25s', opacity: 0 });
+      document.body.appendChild(aviso);
+    }
+    aviso.textContent = wa ? 'Esta es una web de muestra. En la web real, este botón abre el WhatsApp de la peluquería con el mensaje ya escrito.' : 'Esta es una web de muestra. En la web real, este botón llama a la peluquería.';
+    requestAnimationFrame(() => { aviso.style.opacity = 1; });
+    clearTimeout(t); t = setTimeout(() => { aviso.style.opacity = 0; }, 4200);
+  }, true);
+})();

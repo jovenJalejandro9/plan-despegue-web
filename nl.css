@@ -24,3 +24,4 @@
   .nl{grid-template-columns:1.1fr 1fr;gap:56px;padding:48px 56px;align-items:center}
   .nl h3{font-size:34px;line-height:40px;letter-spacing:-.8px}
 }
+.nl-msg a{color:inherit;text-decoration:underline;text-underline-offset:2px}
