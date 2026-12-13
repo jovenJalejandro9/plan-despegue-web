@@ -55,3 +55,12 @@ LETRAS.Dp=(font,w,o)=>{const g=LETRAS.geom('D',font,w),[c0,c1,c2,c3]=o.c,sw=g.xs
  const a0=o.top==='curva'?30:0;
  L.push(`conic-gradient(at ${g.cx}em ${g.cy}em,${c0} 0 ${a0}deg,${c1} ${a0}deg ${o.ang}deg,${c2} ${o.ang}deg 180deg,${o.chip==='palo'?c2:c3} 180deg 270deg,${c1} 270deg)`);
  return `<span style="color:transparent;background:${L.join(',')};-webkit-background-clip:text;background-clip:text">D</span>`};
+
+/* WhatsApp en toda la web pública: letras.js está en todas las páginas, así que carga desde aquí wa.css y wa.js (ver wa.js).
+   Fuera: la propuesta (tiene sus propios botones), la web de muestra y los laboratorios. */
+(function () {
+  var s = document.currentScript; if (!s || /\/(propuesta|web-muestra|mapa-pruebas|identidad|portada-viva)\//.test(location.pathname)) return;
+  var v = (s.src.split('?')[1] || ''), q = v ? '?' + v : '', base = s.src.split('?')[0].replace(/letras\.js$/, '');
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'wa.css' + q; document.head.appendChild(l);
+  var j = document.createElement('script'); j.src = base + 'wa.js' + q; j.defer = true; document.head.appendChild(j);
+})();
