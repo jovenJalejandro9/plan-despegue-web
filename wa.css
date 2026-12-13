@@ -82,3 +82,27 @@
 .wa-cab-btn{gap:7px}
 .wa-cab-btn svg{width:18px;height:18px;flex:none;color:#128C4A}
 @media (max-width:639px){.wa-cab-btn svg{display:none}}   /* en móvil ya está el botón flotante; que el de la cabecera no se parta */
+
+/* Gancho entre el mapa y el contador (portada y Negocio Local) */
+.wa-gancho{padding:8px 20px 56px}
+.wa-gancho-in{max-width:1080px;margin:0 auto;display:grid;gap:22px;padding:28px 24px;border-radius:24px;background:#fff;
+  box-shadow:inset 0 0 0 1px var(--wa-linea),0 1px 2px rgba(16,34,58,.06),0 24px 48px -28px rgba(16,34,58,.30)}
+.wa-gancho h2{margin:0;font:500 clamp(26px,3.4vw,36px)/1.12 var(--wa-f);letter-spacing:-.02em;color:var(--wa-tinta);text-wrap:balance}
+.wa-gancho p{margin:8px 0 0;font-size:17px;line-height:1.5;color:var(--wa-suave);text-wrap:pretty}
+.wa-gancho-f{display:grid;gap:10px;margin:0}
+.wa-gancho-f label{display:block}
+.wa-gancho-f .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wa-gancho-f input{width:100%;height:56px;padding:0 18px;border:1px solid var(--wa-linea);border-radius:999px;font:400 16px var(--wa-f);color:var(--wa-tinta);background:var(--wa-gris);caret-color:var(--wa-verde-o);transition:border-color .15s var(--wa-ease),background .15s var(--wa-ease)}
+.wa-gancho-f input::placeholder{color:#7A8799}
+.wa-gancho-f input:focus{outline:0;background:#fff;border-color:var(--wa-verde-o);box-shadow:0 0 0 3px rgba(37,211,102,.2)}
+.wa-gancho-f .wa-ir{margin:0;min-height:56px;padding:0 26px;white-space:nowrap}
+.wa-gancho small{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--wa-suave)}
+.wa-gancho small i{width:7px;height:7px;border-radius:50%;background:var(--wa-verde);box-shadow:0 0 0 3px rgba(37,211,102,.18)}
+@media (min-width:860px){
+  .wa-gancho{padding:16px 32px 72px}
+  .wa-gancho-in{grid-template-columns:minmax(0,1fr) minmax(0,560px);align-items:center;gap:40px;padding:36px 40px}
+  .wa-gancho-f{grid-template-columns:minmax(220px,1fr) auto}
+  .wa-gancho-f small{grid-column:1/-1;padding-left:18px}
+}
+/* quien viene de su propuesta ve abajo «Volver a mi web»: el botón sube para no taparlo */
+@media (max-width:639px){html.invitado .wa-lanza{bottom:84px}}

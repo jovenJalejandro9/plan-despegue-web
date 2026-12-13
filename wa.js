@@ -18,15 +18,13 @@
     msg: function (v) { return v ? 'Hola, soy de ' + v + ', un negocio de ' + MUNI + ', y me gustaría participar en Despegue Negocio Local.' : 'Hola, tengo un negocio en ' + MUNI + ' y me gustaría participar en Despegue Negocio Local.'; } };
   var AYTO = { id: 'ayuntamiento', et: 'Escribo desde un ayuntamiento', campo: { et: 'Municipio', ph: 'Colmenar Viejo' },
     msg: function (v) { return 'Hola, escribo desde el Ayuntamiento de ' + (v || '…') + ' y nos gustaría que el próximo Despegue Negocio Local fuera en nuestro municipio.'; } };
-  var PROPUESTA = { id: 'propuesta', et: 'Me ha llegado mi propuesta', campo: { et: 'Código de tu propuesta (si lo tienes)', ph: 'TC-017' },
-    msg: function (v) { return 'Hola, me ha llegado la propuesta para mi negocio y tengo una duda.' + (v ? ' Mi código es ' + v + '.' : ''); } };
   var COMO = { id: 'como', et: 'Quiero saber cómo funciona',
     msg: function () { return 'Hola, me gustaría saber cómo funciona Despegue Negocio Local.'; } };
   var PLAN = { id: 'plan', et: 'Quiero saber qué plan encaja con mi negocio', campo: { et: 'Tu negocio y dónde está', ph: 'Peluquería en Alcobendas' },
     msg: function (v) { return 'Hola, ' + (v ? 'tengo ' + v + ' y ' : '') + 'me gustaría saber qué plan encaja con mi negocio.'; } };
   var DUDA = { id: 'duda', et: 'Tengo otra duda',
     msg: function () { return 'Hola, tengo una duda sobre Plan Despegue.'; } };
-  var MOTIVOS = enNL ? [PARTICIPAR, AYTO, PROPUESTA, COMO] : [PLAN, PROPUESTA, PARTICIPAR, DUDA];
+  var MOTIVOS = enNL ? [PARTICIPAR, AYTO, COMO] : [PLAN, PARTICIPAR, DUDA];
 
   var n = 0;
   function formulario() {
@@ -116,6 +114,15 @@
     });
     /* el botón de la cabecera lleva el icono: se ve de un vistazo que es WhatsApp */
     [].forEach.call(document.querySelectorAll('header a.btn[href$="#contacto"]'), function (b) { b.classList.add('wa-cab-btn'); b.insertAdjacentHTML('afterbegin', ICONO); });
+    /* Gancho entre el mapa y el contador: un campo opcional y el botón; el enlace ya va escrito en el HTML (funciona sin JS) */
+    [].forEach.call(document.querySelectorAll('[data-wa-gancho]'), function (f) {
+      var i = f.querySelector('input'), a = f.querySelector('a');
+      var arma = function () { var v = i.value.trim(); a.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(v
+        ? 'Hola, soy de ' + v + ', un negocio de ' + MUNI + ', y me gustaría saber si Despegue Negocio Local es para mí.'
+        : 'Hola, tengo un negocio en ' + MUNI + ' y me gustaría saber si Despegue Negocio Local es para mí.'); };
+      i.addEventListener('input', arma); arma();
+      f.addEventListener('submit', function (e) { e.preventDefault(); a.click(); });
+    });
     [].forEach.call(document.querySelectorAll('[data-wa-en-pagina]'), function (c) { c.classList.add('wa-raiz'); c.appendChild(formulario()); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', monta); else monta();
