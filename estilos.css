@@ -1149,4 +1149,3 @@ html:not(.invitado) .aviso-sel{display:none}
 @media (max-width:640px){.cinta{top:18px;right:-44px;font-size:12px;line-height:24px}}
 .cinta{top:34px;right:-50px;width:210px}
 @media (max-width:640px){.cinta{top:30px;right:-56px;width:210px}}
-.n-vivo-nota,.nl-vivo-nota{margin:12px 0 0;font-size:13.5px;line-height:20px;color:var(--suave);text-wrap:pretty}.n-vivo-nota strong,.nl-vivo-nota strong{font-weight:600;color:var(--tinta)}

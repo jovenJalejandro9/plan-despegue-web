@@ -260,4 +260,3 @@
 .n-capa .fx-like.fx-on{animation:fx-like .85s cubic-bezier(.2,.8,.25,1) both}
 @keyframes fx-like{0%{opacity:0;transform:scale(.6)}22%{opacity:.95;transform:scale(1.06)}38%{transform:scale(.98)}62%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.n-capa .fx-capa,.n-capa .fx-vid,.n-capa .fx-like{display:none}}
-.n-vivo-nota,.nl-vivo-nota{margin:12px 0 0;font-size:13.5px;line-height:20px;color:var(--suave);text-wrap:pretty}.n-vivo-nota strong,.nl-vivo-nota strong{font-weight:600;color:var(--tinta)}
