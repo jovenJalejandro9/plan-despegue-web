@@ -62,7 +62,7 @@
 .meses span:nth-child(5) b{left:50%;transform:translateX(-50%)}
 .meses span:nth-child(11) b{right:0}
 .temp{display:flex;flex-direction:column}
-.temp .meses{flex:1;min-height:150px}
+.temp .meses{flex:1;min-height:150px;margin-bottom:30px}
 .temp .fuente{margin-top:40px}
 
 /* 01 · cerca */

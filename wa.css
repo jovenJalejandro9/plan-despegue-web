@@ -14,6 +14,7 @@
 .wa-lanza:focus-visible{outline:3px solid var(--wa-tinta);outline-offset:3px}
 .wa-lanza[aria-expanded=true]{opacity:0;pointer-events:none;transform:scale(.9)}
 .wa-lanza.entra{animation:wa-entra .5s var(--wa-ease) both}
+.wa-lanza.dormido{visibility:hidden;pointer-events:none}
 @keyframes wa-entra{from{opacity:0;transform:translateY(12px) scale(.96)}}
 @media (max-width:639px){.wa-lanza{width:58px;height:58px;padding:0;justify-content:center;right:16px;bottom:max(16px,env(safe-area-inset-bottom))}.wa-lanza span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.wa-lanza svg{width:30px;height:30px}}
 

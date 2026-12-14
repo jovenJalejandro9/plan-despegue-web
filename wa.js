@@ -17,7 +17,8 @@
   var PARTICIPAR = { id: 'participar', et: 'Tengo un negocio en ' + MUNI + ' y quiero participar', campo: { et: 'Nombre de tu negocio', ph: 'Floristería Lirio' },
     msg: function (v) { return v ? 'Hola, soy de ' + v + ', un negocio de ' + MUNI + ', y me gustaría participar en Despegue Negocio Local.' : 'Hola, tengo un negocio en ' + MUNI + ' y me gustaría participar en Despegue Negocio Local.'; } };
   var AYTO = { id: 'ayuntamiento', et: 'Escribo desde un ayuntamiento', campo: { et: 'Municipio', ph: 'Colmenar Viejo' },
-    msg: function (v) { return 'Hola, escribo desde el Ayuntamiento de ' + (v || '…') + ' y nos gustaría que el próximo Despegue Negocio Local fuera en nuestro municipio.'; } };
+    msg: function (v) { var pre = v.match(/^(?:excm[oa]\.?\s+)?(?:ayuntamiento|ayto\.?)\s+(?:(del?)\s+)?/i), m = (pre ? v.slice(pre[0].length) : '') || v;
+      return 'Hola, escribo desde el Ayuntamiento ' + (pre && /^del$/i.test(pre[1] || '') ? 'del ' : 'de ') + (m || '…') + ' y nos gustaría que el próximo Despegue Negocio Local fuera en nuestro municipio.'; } };
   var COMO = { id: 'como', et: 'Quiero saber cómo funciona',
     msg: function () { return 'Hola, me gustaría saber cómo funciona Despegue Negocio Local.'; } };
   var PLAN = { id: 'plan', et: 'Quiero saber qué plan encaja con mi negocio', campo: { et: 'Tu negocio y dónde está', ph: 'Peluquería en Alcobendas' },
@@ -42,7 +43,9 @@
     var ops = [].slice.call(el.querySelectorAll('.wa-op')), mas = el.querySelector('.wa-mas'), campo = el.querySelector('.wa-campo'),
       inp = campo.querySelector('input'), msg = el.querySelector('.wa-msg'), ir = el.querySelector('.wa-ir');
     function enlace() { var t = msg.value.trim() || (elegido ? elegido.msg(inp.value.trim()) : ''); ir.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(t); }   /* mensaje vaciado: va el del motivo, que el bot sepa a qué viene */
-    function escribe() { if (!tocado && elegido) msg.value = elegido.msg(inp.value.trim()); enlace(); }
+    /* el mensaje crece al escribir (field-sizing): que su última línea no quede bajo el botón verde fijo */
+    function verMsg() { if (el.closest('.wa-panel')) requestAnimationFrame(function () { el.querySelector('.wa-chat').scrollIntoView({ block: 'nearest' }); }); }
+    function escribe() { if (!tocado && elegido) msg.value = elegido.msg(inp.value.trim()); enlace(); verMsg(); }
     function elige(b, foco) {
       ops.forEach(function (o) { var si = o === b; o.setAttribute('aria-checked', si); o.tabIndex = si ? 0 : -1; });
       elegido = MOTIVOS.filter(function (m) { return m.id === b.dataset.m; })[0]; tocado = false;
@@ -62,7 +65,7 @@
     });
     inp.addEventListener('input', escribe);
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); ir.click(); } });
-    msg.addEventListener('input', function () { tocado = true; enlace(); });
+    msg.addEventListener('input', function () { tocado = true; enlace(); verMsg(); });
     ir.addEventListener('click', function (e) { if (!elegido) e.preventDefault(); });
     return el;
   }
@@ -109,6 +112,18 @@
     lanza.innerHTML = ICONO + '<span>WhatsApp</span>';
     lanza.addEventListener('click', abre);
     raiz.appendChild(lanza); document.body.appendChild(raiz);
+    /* En el móvil, si la cabecera ya enseña «Hablar con nosotros», el botón flotante espera a que se baje:
+       en la primera pantalla tapaba texto (requisitos de /aplicar/, «En pocas palabras» de los legales). */
+    var cabBtn = document.querySelector('header a.btn[href$="#contacto"]');
+    if (matchMedia('(max-width:639px)').matches && cabBtn && cabBtn.getBoundingClientRect().width > 0 && (window.scrollY || 0) < 60) {
+      lanza.classList.remove('entra'); lanza.classList.add('dormido');
+      var despierta = function () {
+        if ((window.scrollY || 0) < 60) return;
+        window.removeEventListener('scroll', despierta);
+        lanza.classList.remove('dormido'); lanza.classList.add('entra');
+      };
+      window.addEventListener('scroll', despierta, { passive: true });
+    }
     /* «Hablar con nosotros» y cualquier [data-wa] abren el panel */
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href$="#contacto"], [data-wa]');

@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script id="pd-barra-doble">if(/\/\//.test(location.pathname))location.replace(location.pathname.replace(/\/{2,}/g,"/")+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Plan Despegue</title>
@@ -14,10 +15,17 @@
   var l = location, ruta;
   try { ruta = decodeURIComponent(l.pathname); } catch (e) { ruta = l.pathname; }
   /* signos y espacios invisibles que WhatsApp o el teclado pegan al final */
-  var limpia = ruta.replace(/[\s\u200b-\u200d\u2060\ufeff:;,.!?¡¿)\]}"'»«“”‘’>…—–\-*_~]+$/, '');
+  var signos = /[\s\u200b-\u200d\u2060\ufeff\ufe0f:;,.!?¡¿)\]}"'»«“”‘’>…—–\-*_~]+$/, emoji;
+  try { emoji = new RegExp('[\\p{Extended_Pictographic}\\u{1F3FB}-\\u{1F3FF}\\u{1F1E6}-\\u{1F1FF}\\uFE0F\\u200D]+$', 'u'); }
+  catch (e) { emoji = /(?:[\ud83c-\ud83e][\udc00-\udfff]|[\u2600-\u27bf\ufe0f\u200d])+$/; }
+  var limpia = ruta.replace(/\/{2,}/g, '/'), antes;
+  /* emojis y signos pegados, en cualquier orden («/aplicar/👍.», «/aplicar/:)») */
+  do { antes = limpia; limpia = limpia.replace(signos, '').replace(emoji, ''); } while (limpia !== antes);
   limpia = limpia.toLowerCase().replace(/^\/(inicio|index|home)\/?$/, '/')
     .replace(/^\/negocio[_ ]?local(?=\/|$)/, '/negocio-local').replace(/^\/negocio-local\/ayuntamiento(?=\/|$)/, '/negocio-local/ayuntamientos')
-    .replace(/^\/aplica(?=\/|$)/, '/aplicar').replace(/^\/apunte(?=\/|$)/, '/apuntes').replace(/^\/legal\/?$/, '/legal/aviso-legal');
+    .replace(/^\/aplica(?=\/|$)/, '/aplicar').replace(/^\/apunte(?=\/|$)/, '/apuntes').replace(/^\/legal\/?$/, '/legal/aviso-legal')
+    /* /legal/privacidad/ y /apuntes/x.html/: la página existe sin la barra final */
+    .replace(/^\/(legal|apuntes)\/([a-z0-9-]+(?:\.html)?)\/$/, '/$1/$2');
   if (!limpia) limpia = '/';
   /* sin barra añadida: GitHub ya lleva /aplicar a /aplicar/ y abre /legal/privacidad como .html */
   if (limpia !== ruta) { l.replace(limpia + l.search + l.hash); return; }

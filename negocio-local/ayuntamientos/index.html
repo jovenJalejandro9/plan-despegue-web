@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script id="pd-barra-doble">if(/\/\//.test(location.pathname))location.replace(location.pathname.replace(/\/{2,}/g,"/")+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Para ayuntamientos · Despegue Negocio Local · Plan Despegue</title>
-<meta name="description" content="Proponga su municipio para Despegue Negocio Local."
+<meta name="description" content="Proponga su municipio para Despegue Negocio Local.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Plan Despegue">
 <meta property="og:locale" content="es_ES">
@@ -14,13 +15,13 @@
 <meta property="og:image" content="https://plandespegue.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">>
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../fuentes/sans.css?v=1797210291">
-<link rel="stylesheet" href="../../estilos.css?v=1797210291">
-<link rel="stylesheet" href="../../sub.css?v=1797210291">
+<link rel="stylesheet" href="../../fuentes/sans.css?v=1797213195">
+<link rel="stylesheet" href="../../estilos.css?v=1797213195">
+<link rel="stylesheet" href="../../sub.css?v=1797213195">
 <style>
 /* Formulario para ayuntamientos: mismo sistema que aplicar/ (sub.css), con varios campos por pantalla */
 .ay .ante-plan{margin:0}
@@ -124,7 +125,7 @@
       <h2 class="apl-q" id="q4"><label for="i-comentario">¿Hay algo que debamos saber de su municipio?</label></h2>
       <p class="apl-ayuda" id="a4">Opcional.</p>
       <div class="ay-campos">
-        <div class="apl-campo"><textarea id="i-comentario" name="comentario" rows="4" aria-describedby="a4"></textarea></div>
+        <div class="apl-campo"><textarea id="i-comentario" name="comentario" rows="4" maxlength="3000" aria-describedby="a4"></textarea></div>
       </div>
       <p class="apl-err" aria-live="polite"></p>
       <p class="apl-priv">Responsable: Alejandro Octavio Moreno Jiménez (Plan Despegue). Usamos estos datos solo para responder a la consulta de su municipio. Puede ejercer sus derechos en <a href="../../legal/privacidad.html" target="_blank">Privacidad</a>.</p>
@@ -158,8 +159,8 @@
   </div></div>
 </main>
 
-<script src="../../letras.js?v=1797210291"></script>
-<script src="../../sub.js?v=1797210291"></script>
+<script src="../../letras.js?v=1797213195"></script>
+<script src="../../sub.js?v=1797213195"></script>
 <script>
 (() => {
   const PARA = 'equipo@plandespegue.com';
@@ -205,7 +206,8 @@
   /* El correo: formal, en nombre del ayuntamiento, sin nada que no haya escrito la persona */
   const correo = () => {
     /* si escriben «Ayuntamiento de Colmenar Viejo» en Municipio, que no salga «Ayuntamiento de Ayuntamiento de…» */
-    const r = resp, muni = r.municipio.replace(/^(excm[oa]\.?\s+)?(ayuntamiento|ayto\.?)\s+de\s+/i, '') || r.municipio, ayto = `Ayuntamiento de ${muni}`;
+    const r = resp, pre = r.municipio.trim().match(/^(?:excm[oa]\.?\s+)?(?:ayuntamiento|ayto\.?)\s+(?:(del?)\s+)?/i),   /* «Ayuntamiento del Escorial», «Ayto. Tres Cantos»… */
+      muni = (pre ? r.municipio.trim().slice(pre[0].length) : '') || r.municipio.trim(), ayto = `Ayuntamiento ${pre && /^del$/i.test(pre[1] || '') ? 'del' : 'de'} ${muni}`;
     const asunto = `${ayto} · Despegue Negocio Local`;
     const l = ['Hola:', '', `Desde el ${ayto} (${r.provincia}) nos gustaría que estudiaran nuestro municipio para Despegue Negocio Local.`];
     if (r.comentario) l.push('', r.comentario);

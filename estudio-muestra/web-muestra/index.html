@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script id="pd-barra-doble">if(/\/\//.test(location.pathname))location.replace(location.pathname.replace(/\/{2,}/g,"/")+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Peine de Olivo · Peluquería en Linares (web de ejemplo)</title>
 <meta name="description" content="Corte, color y peinado en Linares, Jaén. Rocío, Nerea y Dani. Pide tu cita por WhatsApp.">
@@ -16,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fuentes/Zodiak-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilos.css?v=1797210291">
+<link rel="stylesheet" href="estilos.css?v=1797213195">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -286,7 +287,27 @@
   </div>
 </aside>
 
-<script src="datos.js?v=1797210291"></script>
-<script src="app.js?v=1797210291" defer></script>
+<script src="datos.js?v=1797213195"></script>
+<script src="app.js?v=1797213195" defer></script>
+<script>
+/* Es una web de ejemplo: su número (600 00 00 00) no es de nadie. Ni WhatsApp ni llamada; se explica qué haría en la web real. */
+(function () {
+  var av;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me/34600000000"], a[href^="tel:+34600000000"]');
+    if (!a) return;
+    e.preventDefault();
+    var wa = /wa\.me/.test(a.href);
+    if (!av) {
+      av = document.createElement('div'); av.setAttribute('role', 'status');
+      av.style.cssText = 'position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:9999;max-width:460px;margin:0 auto;padding:16px 18px;border-radius:16px;background:#10223A;color:#fff;font:400 15px/1.45 system-ui,-apple-system,sans-serif;box-shadow:0 12px 32px -8px rgba(0,0,0,.45)';
+      document.body.appendChild(av);
+    }
+    av.textContent = wa ? 'Es una web de ejemplo con un negocio inventado. En la tuya, este botón abre tu WhatsApp con el mensaje ya escrito.'
+                        : 'Es una web de ejemplo con un negocio inventado. En la tuya, este botón llama a tu teléfono.';
+    av.hidden = false; clearTimeout(av.t); av.t = setTimeout(function () { av.hidden = true; }, 5000);
+  }, true);
+})();
+</script>
 </body>
 </html>
