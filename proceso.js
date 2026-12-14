@@ -33,11 +33,12 @@ document.querySelectorAll('.tz_nube .tz_p').forEach(function (p) {
     var alto = innerHeight - cab - 130;   /* deja sitio abajo para el aviso de «Sigue bajando» */
     k = Math.max(.45, Math.min(1.25, alto / 680, innerWidth / 580));
     ven.style.height = (680 * k) + 'px';
-    /* el título queda a la misma distancia de la nube que en el resto de secciones (52 px; 28 en móvil) */
-    var mt = (innerWidth < 900 ? 28 : 52) - (340 - 465 / 2) * k;
+    /* la tira va siempre centrada en el hueco bajo la cabecera (sin saltos al pasar de paso);
+       el título se acerca subiendo el bloque, para quedar a la misma distancia de la nube que en el resto de la web (52 px; 28 en móvil) */
+    var mt = Math.max(16 - 4 * k, (innerHeight - cab - 110 - 680 * k) / 2);
     ven.style.marginTop = mt.toFixed(1) + 'px';
-    bajo = Math.max(0, 16 - (mt + 4 * k));   /* la tarjeta empieza 4 px por debajo del borde del lienzo */
-    ven.style.height = (680 * k + bajo) + 'px';   /* que al bajar no se corte el pie del paso 5 */
+    sec.style.marginTop = ((innerWidth < 900 ? 28 : 52) - mt - (340 - 465 / 2) * k).toFixed(1) + 'px';
+    bajo = 0;
     var pad = innerWidth / k / 2;   /* margen para que la primera y la última pieza puedan quedar centradas */
     ri.style.paddingLeft = (pad - its[0].offsetWidth / 2) + 'px';
     ri.style.paddingRight = (pad - its[its.length - 1].offsetWidth / 2) + 'px';
@@ -63,7 +64,8 @@ document.querySelectorAll('.tz_nube .tz_p').forEach(function (p) {
   }
   function coloca(x, dy) {
     xVa = x; if (dy !== undefined) yVa2 = dy;
-    ri.style.transform = 'translate3d(' + (-x).toFixed(2) + 'px,' + yVa2.toFixed(2) + 'px,0) scale(' + k + ')';
+    ri.style.transform = 'translate3d(' + (-x).toFixed(2) + 'px,0,0) scale(' + k + ')';
+    ven.style.transform = 'translate3d(0,' + yVa2.toFixed(2) + 'px,0)';
     var centro = (x + innerWidth / 2) / k;
     lin.style.setProperty('--p', cl((centro - parseFloat(lin.style.left)) / lin.offsetWidth).toFixed(4));
   }
