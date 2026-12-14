@@ -14,7 +14,7 @@
 @media (min-width:900px){.tz-tit{font-size:48px;line-height:56px;letter-spacing:-1px}}
 .tz-car{position:relative}
 /* la ventana: se difumina por los dos lados, no corta de golpe */
-.tz-ven{position:relative;
+.tz-ven{position:relative;flex-shrink:0;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
 .tz-ri{position:relative;height:680px;width:max-content;display:flex;transform-origin:0 0;will-change:transform}
 .tz-l{position:absolute;top:339px;height:3px;border-radius:3px;background:#E3E8EF}
@@ -301,3 +301,5 @@
 /* móvil: la misma tira, un paso por pantalla, difuminado más corto */
 @media (max-width:640px){.tz-ven{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}}
 @media (prefers-reduced-motion:reduce){.tz_nube .tz_p,.tz_nube .tz_et,.tz-n,.tz-txt{transition:none}}
+
+.tz_osm{position:absolute;right:8px;bottom:6px;z-index:3;font:500 9px/1 var(--f);color:#8A8B7C;background:rgba(251,248,242,.8);padding:2px 5px;border-radius:4px}

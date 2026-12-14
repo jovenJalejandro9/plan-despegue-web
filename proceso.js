@@ -35,7 +35,8 @@ document.querySelectorAll('.tz_nube .tz_p').forEach(function (p) {
     ven.style.height = (680 * k) + 'px';
     /* la tira va siempre centrada en el hueco bajo la cabecera (sin saltos al pasar de paso);
        el título se acerca subiendo el bloque, para quedar a la misma distancia de la nube que en el resto de la web (52 px; 28 en móvil) */
-    var mt = Math.max(16 - 4 * k, (innerHeight - cab - 110 - 680 * k) / 2);
+    /* lo que se ve de cada paso ocupa del 27 al ~510 del lienzo (el pie del regalo baja algo más) (no el lienzo entero): eso es lo que se centra, dejando abajo sitio para «Sigue bajando» */
+    var mt = Math.max(16 - 27 * k, (innerHeight - cab - 80) / 2 - 268 * k);
     ven.style.marginTop = mt.toFixed(1) + 'px';
     sec.style.marginTop = ((innerWidth < 900 ? 28 : 52) - mt - (340 - 465 / 2) * k).toFixed(1) + 'px';
     bajo = 0;
@@ -74,7 +75,7 @@ document.querySelectorAll('.tz_nube .tz_p').forEach(function (p) {
   }
   function ve(i) {
     var antes = act; act = i;
-    document.getElementById('tz-baja').classList.toggle('tz_fuera', i >= its.length - 1);
+    document.getElementById('tz-baja').classList.toggle('tz_fuera', i >= its.length - 2);
     its.forEach(function (el, j) { if (j !== i) { el.classList.remove('tz_act'); el.classList.toggle('tz_on', j < i); para(el); } });   /* los pasos ya hechos se quedan encendidos */
     var de = xVa === null ? paradas[i] : xVa, a = paradas[i], t0 = performance.now(), dyDe = yVa2, dyA = i === 0 ? 0 : bajo,
         dur = quieto ? 0 : Math.min(1500, 850 + 220 * (Math.abs(i - (antes < 0 ? i : antes)) - 1));
