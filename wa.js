@@ -23,12 +23,14 @@
     msg: function () { return 'Hola, me gustaría saber cómo funciona Despegue Negocio Local.'; } };
   var PLAN = { id: 'plan', et: 'Quiero saber qué plan encaja con mi negocio', campo: { et: 'Tu negocio y dónde está', ph: 'Peluquería en Alcobendas' },
     msg: function (v) { return 'Hola, ' + (v ? 'tengo ' + v + ' y ' : '') + 'me gustaría saber qué plan encaja con mi negocio.'; } };
+  var MITAD = { id: 'mitad', et: 'Quiero pedir Despegue 50 %', campo: { et: 'Tu negocio y dónde está', ph: 'Peluquería en Alcobendas' },
+    msg: function (v) { return 'Hola, ' + (v ? 'tengo ' + v + ' y ' : '') + 'me gustaría pedir Despegue 50 %.'; } };
   var DUDA = { id: 'duda', et: 'Tengo otra duda',
     msg: function () { return 'Hola, tengo una duda sobre Plan Despegue.'; } };
-  var MOTIVOS = enNL ? [PARTICIPAR, AYTO, COMO] : [PLAN, PARTICIPAR, DUDA];
+  var MOTIVOS = enNL ? [PARTICIPAR, AYTO, COMO] : [PLAN, MITAD, DUDA];   /* en Plan Despegue nada de Negocio Local ni de un municipio (Alex, 14-dic) */
 
   var n = 0;
-  function formulario() {
+  function formulario(pre) {
     var id = 'wa' + (++n), el = document.createElement('div'), elegido = null, tocado = false;
     el.className = 'wa-cuerpo';
     el.innerHTML = '<p class="wa-preg" id="' + id + '-p">¿Sobre qué nos escribes?</p>' +
@@ -67,6 +69,7 @@
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); ir.click(); } });
     msg.addEventListener('input', function () { tocado = true; enlace(); verMsg(); });
     ir.addEventListener('click', function (e) { if (!elegido) e.preventDefault(); });
+    if (pre) elige(ops[0]);   /* el primer motivo ya elegido: el mensaje y el botón se ven listos, sin botón gris apagado */
     return el;
   }
 
@@ -79,7 +82,7 @@
     panel = document.createElement('div'); panel.className = 'wa-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-label', 'Escribir a Plan Despegue por WhatsApp');
     panel.innerHTML = '<div class="wa-cab"><span class="wa-ava">' + ICONO + '</span><span class="wa-quien"><b>Plan Despegue</b><small><i aria-hidden="true"></i>Contesta al momento</small></span>' +
       '<button class="wa-cerrar" type="button" aria-label="Cerrar">' + CRUZ + '</button></div>';
-    panel.appendChild(formulario());
+    panel.appendChild(formulario(!enNL));
     panel.querySelector('.wa-cerrar').addEventListener('click', cierra);
     raiz.append(velo, panel);
     lanza.setAttribute('aria-expanded', 'true');

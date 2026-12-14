@@ -19,9 +19,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../fuentes/sans.css?v=1797245612">
-<link rel="stylesheet" href="../estilos.css?v=1797245612">
-<link rel="stylesheet" href="../sub.css?v=1797245612">
+<link rel="stylesheet" href="../fuentes/sans.css?v=1797273916">
+<link rel="stylesheet" href="../estilos.css?v=1797273916">
+<link rel="stylesheet" href="../sub.css?v=1797273916">
 </head>
 <body class="sub">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -46,7 +46,7 @@
       <ul class="req" aria-label="Los tres requisitos">
         <li><span class="req-i" aria-hidden="true">1</span><b>Negocio local.</b><span>No una cadena ni una franquicia.</span></li>
         <li><span class="req-i" aria-hidden="true">2</span><b>Web mejorable.</b><span>O todavía no tienes.</span></li>
-        <li><span class="req-i" aria-hidden="true">3</span><b>Ganas de crecer.</b><span>Con capacidad para atender a más clientes.</span></li>
+        <li><span class="req-i" aria-hidden="true">3</span><b>Menos de 10 trabajadores.</b><span>Contándote a ti.</span></li>
       </ul>
       <div class="apl-sig"><button class="btn" type="button" data-sig>Comprobar si cumplo</button><span class="apl-tecla">7 preguntas · 1 minuto</span></div>
       <h2 class="antetitulo" style="margin-top:44px">Cómo sigue</h2>
@@ -80,13 +80,14 @@
     </section>
 
     <!-- 3 -->
-    <section class="apl-p" data-p="3" data-tipo="op" data-k="clientes">
+    <section class="apl-p" data-p="3" data-tipo="op" data-k="plantilla">
       <p class="apl-n">3</p>
-      <h2 class="apl-q">¿Quieres atender a más clientes?</h2>
+      <h2 class="apl-q">¿Cuántas personas trabajáis en el negocio?</h2>
+      <p class="apl-ayuda">Contándote a ti.</p>
       <ul class="apl-ops">
-        <li><button class="apl-op" type="button" data-v="si"><kbd>A</kbd>Sí, y tengo sitio para atenderlos</button></li>
-        <li><button class="apl-op" type="button" data-v="justo"><kbd>B</kbd>Sí, aunque voy justo de tiempo</button></li>
-        <li><button class="apl-op" type="button" data-v="no"><kbd>C</kbd>Ahora mismo no</button></li>
+        <li><button class="apl-op" type="button" data-v="uno"><kbd>A</kbd>Solo yo</button></li>
+        <li><button class="apl-op" type="button" data-v="pocos"><kbd>B</kbd>De 2 a 9</button></li>
+        <li><button class="apl-op" type="button" data-v="muchos"><kbd>C</kbd>10 o más</button></li>
       </ul>
     </section>
 
@@ -143,8 +144,8 @@
   </div></div>
 </main>
 
-<script src="../letras.js?v=1797245612"></script>
-<script src="../sub.js?v=1797245612"></script>
+<script src="../letras.js?v=1797273916"></script>
+<script src="../sub.js?v=1797273916"></script>
 <script>
 (() => {
   const ps = [...document.querySelectorAll('.apl-p')], N = ps.length - 1;
@@ -194,9 +195,9 @@
       /* La solicitud va a nuestro buzón por el servidor de altas (correo/servidor); el mailto queda de plan B */
       const T = { tipo: { propio: 'Es mío, de aquí', franquicia: 'Es una franquicia', cadena: 'Es parte de una cadena' },
         web: { no: 'No tengo', mal: 'Tengo, pero en el móvil se ve mal o está anticuada', bien: 'Tengo, y estoy contento con ella' },
-        clientes: { si: 'Sí, y tengo sitio para atenderlos', justo: 'Sí, aunque voy justo de tiempo', no: 'Ahora mismo no' } };
+        plantilla: { uno: 'Solo yo', pocos: 'De 2 a 9', muchos: '10 o más' } };
       const cuerpo = ['Hola:', '', `Quiero pedir Despegue 50 % para ${resp.negocio} (${resp.donde}).`, '',
-        `¿Cómo es mi negocio? ${T.tipo[resp.tipo] || '-'}`, `¿Mi web? ${T.web[resp.web] || '-'}`, `¿Atender a más clientes? ${T.clientes[resp.clientes] || '-'}`, '',
+        `¿Cómo es mi negocio? ${T.tipo[resp.tipo] || '-'}`, `¿Mi web? ${T.web[resp.web] || '-'}`, `¿Cuántos trabajamos? ${T.plantilla[resp.plantilla] || '-'}`, '',
         `${resp.nombre} · ${resp.movil}`].join('\r\n');
       $('#g-enviar').href = `mailto:equipo@plandespegue.com?subject=${encodeURIComponent('Despegue 50 % · ' + resp.negocio)}&body=${encodeURIComponent(cuerpo)}`;
       $('#g-wa').href = `https://wa.me/34747004805?text=${encodeURIComponent(cuerpo.replace(/\r\n/g, '\n'))}`;

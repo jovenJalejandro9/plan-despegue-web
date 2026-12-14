@@ -852,7 +852,8 @@ body.maqueta .t-compara [data-n]:after,body.maqueta .tabla-env [data-n]:after{ri
 .opor-reloj{font-size:15px;color:#C9D1DE}.opor-reloj b{font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
 .opor-a{color:#fff;margin-top:auto}
 .opor-btn{margin-top:auto}
-.opor-c .p50-crit{margin:4px 0 0}
+.opor-c .p50-crit{margin:0}
+.p50-tit{margin:6px 0 -6px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:#8A96A8}
 /* La chapa: la misma de Despegue Negocio Local, con su degradado, para los dos programas */
 .chapa{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
 .chapa-d{width:22px;height:22px;display:block}.chapa-d svg{width:100%;height:100%}

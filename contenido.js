@@ -15,7 +15,7 @@ window.PD = {
 
   marca: {
     frase: 'Cualquier negocio merece una presencia digital de gran agencia.',
-    mecanica: 'Nunca antes había costado tan poco dinero, tiempo ni esfuerzo. Lo preparamos todo por ti.',
+    mecanica: 'Nunca antes había costado tan poco dinero, tiempo ni esfuerzo.',
   },
 
   /* Los cuatro frentes: cada uno es un trazo de la D y lleva su color en toda la página */
@@ -33,7 +33,7 @@ window.PD = {
     n: '150', barrios: '12',
     relleno: 'Número real de negocios seleccionados (PENDIENTES 9)',
     rellenoBarrios: 'Número real de barrios y municipios; tiene que cuadrar con los ejemplos del bloque 5',
-    criterios: ['Es un negocio de aquí, no una cadena ni una franquicia.', 'Su web no está a su altura, o aún no tiene.', 'Puede atender a más clientes este año.'],
+    criterios: ['Es un negocio de aquí, no una cadena ni una franquicia.', 'Su web no está a su altura, o aún no tiene.', 'Trabajan menos de 10 personas.'],
     criteriosRelleno: 'Criterios reales de la Selección, con la nota y el número mínimo de reseñas (Alex; estudio de Aplicar al 50 %)',
     cierre: '31 de diciembre de 2026',
     cierreHueco: 'Fecha de cierre de la Selección (31-dic-2026; ninguna propuesta vence después) (PENDIENTES 18)',
@@ -43,7 +43,7 @@ window.PD = {
     /* Qué es «tu propuesta» y cómo se eligió: dos líneas cada uno, en una lista (ronda 3) */
     propuesta: 'Lo del plan Pista, ya hecho: tu estudio, tu imagen puesta a punto y tu web. Con su precio y su fecha por escrito.',
     propuestaHueco: '',
-    elegidos: 'Los hemos elegido nosotros, según unos requisitos: son negocios de aquí, su web no está a su altura y pueden atender a más clientes.',
+    elegidos: 'Los hemos elegido nosotros, según unos requisitos: son negocios de aquí, su web no está a su altura y trabajan menos de 10 personas.',
     /* Bajo «Si te ha llegado tu propuesta…»: que la página no parezca un anzuelo para venderle un nivel */
     distinta: 'El precio de tu propuesta es el que tienes por escrito y no cambia por lo que veas en esta página.',
     yaTengoHueco: 'Cómo vuelve a su propuesta quien no llega desde ella: página con el código de la propuesta, o el enlace/QR de la carta (PENDIENTES 24)',
