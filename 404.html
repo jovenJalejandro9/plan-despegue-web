@@ -11,9 +11,16 @@
    2) /b/<código>: la brújula digital de cada negocio, servida por la Torre de control, a pantalla completa.
    3) Lo demás: «no encontrado». */
 (function () {
-  var l = location, ruta = decodeURIComponent(l.pathname);
-  var limpia = ruta.replace(/[\s:;,.!?¡¿)\]}"'»«“”’>]+$/, '');
-  if (limpia !== ruta && limpia.length > 1) { l.replace(limpia + (limpia.slice(-1) === '/' || /\.[a-z0-9]+$/i.test(limpia) ? '' : '/') + l.search + l.hash); return; }
+  var l = location, ruta;
+  try { ruta = decodeURIComponent(l.pathname); } catch (e) { ruta = l.pathname; }
+  /* signos y espacios invisibles que WhatsApp o el teclado pegan al final */
+  var limpia = ruta.replace(/[\s\u200b-\u200d\u2060\ufeff:;,.!?¡¿)\]}"'»«“”‘’>…—–\-*_~]+$/, '');
+  limpia = limpia.toLowerCase().replace(/^\/(inicio|index|home)\/?$/, '/')
+    .replace(/^\/negocio[_ ]?local(?=\/|$)/, '/negocio-local').replace(/^\/negocio-local\/ayuntamiento(?=\/|$)/, '/negocio-local/ayuntamientos')
+    .replace(/^\/aplica(?=\/|$)/, '/aplicar').replace(/^\/apunte(?=\/|$)/, '/apuntes').replace(/^\/legal\/?$/, '/legal/aviso-legal');
+  if (!limpia) limpia = '/';
+  /* sin barra añadida: GitHub ya lleva /aplicar a /aplicar/ y abre /legal/privacidad como .html */
+  if (limpia !== ruta) { l.replace(limpia + l.search + l.hash); return; }
   var m = ruta.match(/^\/b\/([a-z0-9-]{3,40})\/?$/i);
   if (m) { window.__brujula = m[1].toLowerCase(); }
 })();
@@ -28,7 +35,8 @@ main{min-height:100%;display:grid;place-items:center;padding:24px;box-sizing:bor
 h1{font-weight:500;font-size:28px;line-height:1.25;margin:0 0 12px}
 p{color:#556579;font-size:17px;line-height:1.6;margin:0 0 24px}
 a.btn{display:inline-block;background:#3A5BFF;color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:999px}
-a.sec{color:#2440C9;margin-left:16px;font-weight:500}
+a.sec{color:#2440C9;font-weight:500}
+.acc{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px}
 </style>
 </head>
 <body>
@@ -40,7 +48,7 @@ if (window.__brujula) {
   f.src = 'https://m-d52a2f48a6.agentsites.dev/b/' + window.__brujula + '/';
   document.body.appendChild(f);
 } else {
-  document.write('<main><div class="c"><div class="r"><i style="background:#31D2BE"></i><i style="background:#3A5BFF"></i><i style="background:#FF2E88"></i><i style="background:#FFC21A"></i></div><h1>Esta página no existe</h1><p>Puede que el enlace esté incompleto o haya cambiado. Desde el inicio llegas a todo.</p><a class="btn" href="/">Ir a Plan Despegue</a><a class="sec" href="https://wa.me/34747004805">Escríbenos</a></div></main>');
+  document.write('<main><div class="c"><div class="r"><i style="background:#31D2BE"></i><i style="background:#3A5BFF"></i><i style="background:#FF2E88"></i><i style="background:#FFC21A"></i></div><h1>Esta página no existe</h1><p>Puede que el enlace esté incompleto o haya cambiado. Desde el inicio llegas a todo.</p><div class="acc"><a class="btn" href="/">Ir a Plan Despegue</a><a class="sec" href="https://wa.me/34747004805">Escríbenos por WhatsApp</a></div></div></main>');
 }
 </script>
 </body>

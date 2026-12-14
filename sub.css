@@ -11,6 +11,10 @@
 .sub-nav .btn{margin-left:10px}
 @media (max-width:920px){.sub-nav a:not(.btn):not(.nav-nl):not([aria-current=page]),.sub-nav .nav-sep{display:none}}
 @media (max-width:640px){.sub-nav a:not(.btn):not([aria-current=page]){display:none}.sub-nav .btn{min-height:36px;padding:6px 14px;font-size:14px;margin-left:4px}.sub .marca .logo{font-size:23px}}
+/* móvil: el botón no se parte ni empuja la página de lado; la píldora de «estás aquí» sobra al lado del logo */
+.sub-nav .btn{white-space:nowrap;flex:none}
+@media (max-width:480px){.sub-nav a:not(.btn){display:none}}
+@media (max-width:359px){.sub-nav .btn{padding:6px 10px;font-size:13px}.sub .marca .logo{font-size:20px}}
 .sub-pie{padding-bottom:48px}
 @media (min-width:900px){.sub-pie .pie-in{grid-template-columns:2fr 1fr}}
 
@@ -80,7 +84,7 @@
 .vis-sub{font-size:14px;line-height:21px;color:var(--suave);margin-top:6px}
 .vis-pie,.vis-nota,.vis-aviso{font-size:14px;line-height:21px;color:var(--suave);margin-top:12px}
 .vis-nota{color:var(--tinta);font-weight:500}
-.vis-fuente{font-size:12.5px;line-height:19px;color:var(--suave);margin-top:14px;padding-top:12px;border-top:1px solid var(--linea)}
+.vis-fuente{font-size:12.5px;line-height:19px;color:var(--suave);margin-top:14px;padding-top:12px;border-top:1px solid var(--linea);overflow-wrap:anywhere}
 /* tabla */
 .tabla-desliza{overflow-x:auto;margin-top:16px}
 .vis-tabla{width:100%;border-collapse:collapse;font-size:15px;line-height:22px}
@@ -176,7 +180,7 @@
 .apl-ayuda{font-size:16px;line-height:24px;color:var(--suave);margin-top:10px}
 .apl-ops{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px;max-width:520px}
 .apl-op{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;min-height:56px;border-radius:14px;border:1.5px solid #C9D3F7;background:#fff;font:400 17px/23px var(--f);color:var(--tinta);cursor:pointer;transition:background .2s,border-color .2s}
-.apl-op:hover{background:var(--azul-t);border-color:var(--azul)}
+@media (hover:hover){.apl-op:hover{background:var(--azul-t);border-color:var(--azul)}}
 .apl-op[aria-pressed=true]{background:var(--azul-t);border-color:var(--azul);box-shadow:inset 0 0 0 1px var(--azul)}
 .apl-op kbd{flex:none;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font:600 13px/1 var(--f);border:1.5px solid #C9D3F7;color:var(--azul-o);background:#fff}
 .apl-campo{margin-top:26px;max-width:520px}
@@ -185,6 +189,7 @@
 .apl-campo input::placeholder{color:#AEB8C6}
 .apl-sig{margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .apl-tecla{font-size:13px;color:var(--suave)}
+@media (hover:none){.apl-tecla-intro{display:none}}   /* en el móvil no hay tecla Intro */
 .apl-atras{margin-top:28px;background:none;border:0;color:var(--suave);font:500 15px/20px var(--f);cursor:pointer;padding:8px 0;min-height:44px}
 .apl-atras:hover{color:var(--tinta)}
 .apl-err{color:var(--rosa-o);font-size:14px;margin-top:10px;min-height:20px}
@@ -220,7 +225,12 @@
   .vis-tabla.t05 tbody tr{grid-template-columns:1fr}
   .vis-tabla.t05 tbody tr:first-child{padding-inline:10px;border-radius:12px}
   .vis-tabla tr.tachada{border-top:0;margin-top:8px}
+  .vis-tabla.t-md tbody th{color:var(--suave);font-weight:400}
+  .vis-tabla.t-md td:nth-child(2){color:var(--tinta);font-weight:500}
+  .vis-tabla.t-md td::before{content:"→ ";color:var(--azul-o)}
 }
+/* tablas escritas en el texto de un apunte (| a | b |) */
+.art-cuerpo .tabla-desliza{margin:20px 0 24px}
 .sub .sub-nav{margin-left:0}
 .ap-todos .btn-texto{gap:6px}
 .apl-priv{margin-top:18px;max-width:560px;font-size:14px;line-height:21px;color:var(--suave)}

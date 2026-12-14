@@ -41,7 +41,7 @@
       '<p class="wa-alt">o escríbenos a <a href="mailto:' + CORREO + '">' + CORREO + '</a></p></div>';
     var ops = [].slice.call(el.querySelectorAll('.wa-op')), mas = el.querySelector('.wa-mas'), campo = el.querySelector('.wa-campo'),
       inp = campo.querySelector('input'), msg = el.querySelector('.wa-msg'), ir = el.querySelector('.wa-ir');
-    function enlace() { ir.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(msg.value.trim()); }
+    function enlace() { var t = msg.value.trim() || (elegido ? elegido.msg(inp.value.trim()) : ''); ir.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(t); }   /* mensaje vaciado: va el del motivo, que el bot sepa a qué viene */
     function escribe() { if (!tocado && elegido) msg.value = elegido.msg(inp.value.trim()); enlace(); }
     function elige(b, foco) {
       ops.forEach(function (o) { var si = o === b; o.setAttribute('aria-checked', si); o.tabIndex = si ? 0 : -1; });
@@ -50,6 +50,8 @@
       if (elegido.campo) { campo.querySelector('span').textContent = elegido.campo.et; inp.placeholder = elegido.campo.ph; inp.value = ''; }
       mas.classList.add('ver'); ir.removeAttribute('aria-disabled'); escribe();
       if (foco) b.focus();
+      /* en el panel del móvil, que se vea el mensaje que se va a mandar (si no, queda bajo el botón verde) */
+      if (el.closest('.wa-panel')) setTimeout(function () { el.querySelector('.wa-chat').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 280);
     }
     ops.forEach(function (b, i) {
       b.addEventListener('click', function () { elige(b); if (elegido.campo && matchMedia('(pointer:fine)').matches) setTimeout(function () { inp.focus(); }, 60); });

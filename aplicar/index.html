@@ -4,13 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Despegue 50 % · Plan Despegue</title>
-<meta name="description" content="Si tu negocio cumple tres requisitos, te preparamos tu presencia digital y la consigues a mitad de precio.">
+<meta name="description" content="Si tu negocio cumple tres requisitos, te preparamos tu presencia digital y la consigues a mitad de precio."
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plan Despegue">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Despegue 50 % · Plan Despegue">
+<meta property="og:description" content="Si tu negocio cumple tres requisitos, te preparamos tu presencia digital y la consigues a mitad de precio.">
+<meta property="og:url" content="https://plandespegue.com/aplicar/">
+<meta property="og:image" content="https://plandespegue.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../fuentes/sans.css?v=1797207416">
-<link rel="stylesheet" href="../estilos.css?v=1797207416">
-<link rel="stylesheet" href="../sub.css?v=1797207416">
+<link rel="stylesheet" href="../fuentes/sans.css?v=1797210291">
+<link rel="stylesheet" href="../estilos.css?v=1797210291">
+<link rel="stylesheet" href="../sub.css?v=1797210291">
 </head>
 <body class="sub">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -41,7 +51,7 @@
       <h2 class="antetitulo" style="margin-top:44px">Cómo sigue</h2>
       <ol class="proceso">
         <li><span><b>Respondes en un minuto</b> y lo estudiamos en menos de 48 horas.</span></li>
-        <li><span><b>Preparamos tu web terminada</b> en 5 días, sin reuniones ni deberes.</span></li>
+        <li><span><b>Preparamos tu web terminada</b> en 5 días laborables, sin reuniones ni deberes.</span></li>
         <li class="pago"><span><b>Tienes 7 días para decidir.</b> Si te encaja, es tuya al 50 %; si no, la retiramos.</span></li>
       </ol>
     </section>
@@ -71,7 +81,7 @@
     <!-- 3 -->
     <section class="apl-p" data-p="3" data-tipo="op" data-k="clientes">
       <p class="apl-n">3</p>
-      <h2 class="apl-q">¿Quieres más clientes este año?</h2>
+      <h2 class="apl-q">¿Quieres atender a más clientes?</h2>
       <ul class="apl-ops">
         <li><button class="apl-op" type="button" data-v="si"><kbd>A</kbd>Sí, y tengo sitio para atenderlos</button></li>
         <li><button class="apl-op" type="button" data-v="justo"><kbd>B</kbd>Sí, aunque voy justo de tiempo</button></li>
@@ -86,7 +96,7 @@
       <p class="apl-ayuda">Como en el rótulo.</p>
       <div class="apl-campo"><input id="i-negocio" name="negocio" autocomplete="organization" placeholder="Floristería Lirio" required></div>
       <p class="apl-err" aria-live="polite"></p>
-      <div class="apl-sig"><button class="btn" type="button" data-sig>Seguir</button> <span class="apl-tecla">o pulsa Intro ↵</span></div>
+      <div class="apl-sig"><button class="btn" type="button" data-sig>Seguir</button> <span class="apl-tecla apl-tecla-intro">o pulsa Intro ↵</span></div>
     </section>
 
     <!-- 6 -->
@@ -96,7 +106,7 @@
       <p class="apl-ayuda">La calle y el pueblo o el barrio. Con eso encontramos tu ficha de Google.</p>
       <div class="apl-campo"><input id="i-donde" name="donde" autocomplete="street-address" placeholder="Calle Mayor 12, Tres Cantos" required></div>
       <p class="apl-err" aria-live="polite"></p>
-      <div class="apl-sig"><button class="btn" type="button" data-sig>Seguir</button> <span class="apl-tecla">o pulsa Intro ↵</span></div>
+      <div class="apl-sig"><button class="btn" type="button" data-sig>Seguir</button> <span class="apl-tecla apl-tecla-intro">o pulsa Intro ↵</span></div>
     </section>
 
     <!-- 7 -->
@@ -105,7 +115,7 @@
       <h2 class="apl-q"><label for="i-nombre">¿Y tú cómo te llamas?</label></h2>
       <div class="apl-campo"><input id="i-nombre" name="nombre" autocomplete="given-name" placeholder="Tu nombre" required></div>
       <p class="apl-err" aria-live="polite"></p>
-      <div class="apl-sig"><button class="btn" type="button" data-sig>Seguir</button> <span class="apl-tecla">o pulsa Intro ↵</span></div>
+      <div class="apl-sig"><button class="btn" type="button" data-sig>Seguir</button> <span class="apl-tecla apl-tecla-intro">o pulsa Intro ↵</span></div>
     </section>
 
     <!-- 8 -->
@@ -132,8 +142,8 @@
   </div></div>
 </main>
 
-<script src="../letras.js?v=1797207416"></script>
-<script src="../sub.js?v=1797207416"></script>
+<script src="../letras.js?v=1797210291"></script>
+<script src="../sub.js?v=1797210291"></script>
 <script>
 (() => {
   const ps = [...document.querySelectorAll('.apl-p')], N = ps.length - 1;
@@ -152,8 +162,8 @@
     const hechas = i === FIN ? PREG : Math.max(0, nPreg(i) - 1);
     const pct = Math.round(hechas / PREG * 100);
     pista.style.setProperty('--p', pct + '%'); pista.setAttribute('aria-valuenow', pct);
-    pasos.textContent = i === FIN ? 'Hecho' : `${hechas} de ${PREG}`;
-    atras.hidden = i === 0 || i === FIN;
+    pasos.textContent = i === FIN ? 'Falta enviarla' : `${hechas} de ${PREG}`;
+    atras.hidden = i === 0 || (i === FIN && enviada);   /* antes de enviar se puede volver a corregir el móvil */
     const inp = ps[i].querySelector('input:not([type=checkbox])');
     const foco = inp || ps[i].querySelector('.apl-op,[data-sig],h2');
     if (foco) { if (foco.tagName === 'H2') foco.tabIndex = -1; foco.focus({ preventScroll: true }); }
@@ -167,7 +177,7 @@
     let m = '';
     const v = inp.value.trim();
     if (!v) m = 'Esto nos hace falta.';
-    else if (inp.name === 'movil' && v.replace(/\D/g, '').length < 9) m = 'Revisa el número: tiene que tener 9 cifras.';
+    else if (inp.name === 'movil' && (v.replace(/\D/g, '').length < 9 || v.replace(/\D/g, '').length > 15)) m = 'Revisa el número: tiene que tener 9 cifras.';
     err.textContent = m;
     if (m) { inp.focus(); return false; }
     resp[p.dataset.k] = v;
@@ -185,7 +195,7 @@
         web: { no: 'No tengo', mal: 'Tengo, pero en el móvil se ve mal o está anticuada', bien: 'Tengo, y estoy contento con ella' },
         clientes: { si: 'Sí, y tengo sitio para atenderlos', justo: 'Sí, aunque voy justo de tiempo', no: 'Ahora mismo no' } };
       const cuerpo = ['Hola:', '', `Quiero pedir Despegue 50 % para ${resp.negocio} (${resp.donde}).`, '',
-        `¿Cómo es mi negocio? ${T.tipo[resp.tipo] || '-'}`, `¿Mi web? ${T.web[resp.web] || '-'}`, `¿Más clientes este año? ${T.clientes[resp.clientes] || '-'}`, '',
+        `¿Cómo es mi negocio? ${T.tipo[resp.tipo] || '-'}`, `¿Mi web? ${T.web[resp.web] || '-'}`, `¿Atender a más clientes? ${T.clientes[resp.clientes] || '-'}`, '',
         `${resp.nombre} · ${resp.movil}`].join('\r\n');
       $('#g-enviar').href = `mailto:equipo@plandespegue.com?subject=${encodeURIComponent('Despegue 50 % · ' + resp.negocio)}&body=${encodeURIComponent(cuerpo)}`;
       $('#g-wa').href = `https://wa.me/34747004805?text=${encodeURIComponent(cuerpo.replace(/\r\n/g, '\n'))}`;
@@ -200,7 +210,8 @@
       const p = op.closest('.apl-p');
       p.querySelectorAll('.apl-op').forEach(b => b.setAttribute('aria-pressed', b === op));
       resp[p.dataset.k] = op.dataset.v;
-      setTimeout(sigue, 260);
+      /* doble toque: solo avanza una vez (si ya se ha pasado de pregunta, el segundo no hace nada) */
+      setTimeout(() => { if (ps[i] === p) sigue(); }, 260);
       return;
     }
     if (e.target.closest('[data-sig]')) sigue();
@@ -220,13 +231,14 @@
     if (!envio || enviada) return;
     e.preventDefault();
     if (enviando) return;
-    enviando = true;
+    enviando = true; atras.hidden = true;
     const b = $('#g-enviar'), mailto = b.href; b.textContent = 'Enviando…'; b.setAttribute('aria-disabled', 'true');
+    const lento = setTimeout(() => { if (!enviada) b.textContent = 'Sigue enviando, un momento…'; }, 5000);
     /* text/plain: petición «simple», sin comprobación previa (preflight) que algunos navegadores dentro de apps cortan.
-       Dos intentos de 10 s. Si los dos fallan, nada de abrir el correo (dentro de WhatsApp da error):
+       Dos intentos de 15 s («Sigue enviando…» a los 5 s). Si los dos fallan, nada de abrir el correo (dentro de WhatsApp da error):
        se ofrece mandarla por WhatsApp con todo escrito, que es donde suele estar la persona. */
     const intento = () => {
-      const ac = 'AbortController' in window ? new AbortController() : null, to = setTimeout(() => ac && ac.abort(), 10000);
+      const ac = 'AbortController' in window ? new AbortController() : null, to = setTimeout(() => ac && ac.abort(), 15000);
       return fetch('https://m-d52a2f48a6.agentsites.dev/pd/solicitud', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(envio), signal: ac ? ac.signal : undefined })
         .then(r => r.json().then(j => { if (!r.ok || !j.ok) throw new Error('servidor'); }))
         .finally(() => clearTimeout(to));
@@ -240,7 +252,7 @@
         b.remove(); pasos.textContent = 'Enviada';
       })
       .catch(() => {
-        enviada = true;
+        enviada = true; pasos.textContent = 'Falta enviarla';
         $('#g-tit').textContent = `Casi está, ${resp.nombre}.`;
         $('#g-txt').textContent = 'No hemos podido enviarla desde aquí. Mándanosla por WhatsApp con un toque: ya va escrita.';
         const wa = $('#g-wa'); b.href = wa.href; b.target = '_blank'; b.rel = 'noopener'; b.textContent = 'Enviarla por WhatsApp'; b.removeAttribute('aria-disabled');
@@ -248,7 +260,7 @@
         pb.textContent = '';
         pb.append('O escríbenos a ', Object.assign(document.createElement('a'), { href: mailto, textContent: 'equipo@plandespegue.com' }), '.');
       })
-      .then(() => { enviando = false; });
+      .then(() => { enviando = false; clearTimeout(lento); });
   });
 
   document.getElementById('f').addEventListener('submit', e => e.preventDefault());

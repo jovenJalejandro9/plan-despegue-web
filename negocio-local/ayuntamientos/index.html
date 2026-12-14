@@ -4,13 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Para ayuntamientos · Despegue Negocio Local · Plan Despegue</title>
-<meta name="description" content="Proponga su municipio para Despegue Negocio Local.">
+<meta name="description" content="Proponga su municipio para Despegue Negocio Local."
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plan Despegue">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Para ayuntamientos · Despegue Negocio Local · Plan Despegue">
+<meta property="og:description" content="Proponga su municipio para Despegue Negocio Local.">
+<meta property="og:url" content="https://plandespegue.com/negocio-local/ayuntamientos/">
+<meta property="og:image" content="https://plandespegue.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../fuentes/sans.css?v=1797207416">
-<link rel="stylesheet" href="../../estilos.css?v=1797207416">
-<link rel="stylesheet" href="../../sub.css?v=1797207416">
+<link rel="stylesheet" href="../../fuentes/sans.css?v=1797210291">
+<link rel="stylesheet" href="../../estilos.css?v=1797210291">
+<link rel="stylesheet" href="../../sub.css?v=1797210291">
 <style>
 /* Formulario para ayuntamientos: mismo sistema que aplicar/ (sub.css), con varios campos por pantalla */
 .ay .ante-plan{margin:0}
@@ -79,7 +89,7 @@
         <div class="apl-campo"><label class="ay-et" for="i-provincia">Provincia</label><input id="i-provincia" name="provincia" autocomplete="address-level1" placeholder="Provincia" required data-falta="Escriba la provincia." aria-describedby="e1"></div>
       </div>
       <p class="apl-err" id="e1" aria-live="polite"></p>
-      <div class="apl-sig"><button class="btn" type="button" data-sig>Seguir</button> <span class="apl-tecla">o pulse Intro ↵</span></div>
+      <div class="apl-sig"><button class="btn" type="button" data-sig>Seguir</button> <span class="apl-tecla apl-tecla-intro">o pulse Intro ↵</span></div>
     </section>
 
     <!-- 2 · Quién escribe -->
@@ -92,7 +102,7 @@
         <div class="apl-campo"><label class="ay-et" for="i-area">Área</label><input id="i-area" name="area" autocomplete="organization-title" placeholder="Su área en el ayuntamiento" required data-falta="Escriba su área." aria-describedby="e2"></div>
       </div>
       <p class="apl-err" id="e2" aria-live="polite"></p>
-      <div class="apl-sig"><button class="btn" type="button" data-sig>Seguir</button> <span class="apl-tecla">o pulse Intro ↵</span></div>
+      <div class="apl-sig"><button class="btn" type="button" data-sig>Seguir</button> <span class="apl-tecla apl-tecla-intro">o pulse Intro ↵</span></div>
     </section>
 
     <!-- 3 · Contacto -->
@@ -105,7 +115,7 @@
         <div class="apl-campo"><label class="ay-et" for="i-tel">Teléfono <small>(opcional)</small></label><input id="i-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="900 00 00 00" aria-describedby="e3"></div>
       </div>
       <p class="apl-err" id="e3" aria-live="polite"></p>
-      <div class="apl-sig"><button class="btn" type="button" data-sig>Seguir</button> <span class="apl-tecla">o pulse Intro ↵</span></div>
+      <div class="apl-sig"><button class="btn" type="button" data-sig>Seguir</button> <span class="apl-tecla apl-tecla-intro">o pulse Intro ↵</span></div>
     </section>
 
     <!-- 4 · Comentario -->
@@ -123,14 +133,16 @@
 
     <!-- 5 · El correo -->
     <section class="apl-p ay-fin" data-p="5" data-tipo="fin" aria-labelledby="q5">
-            <h2 class="apl-q" id="q5">Su propuesta, lista.</h2>
-      <p class="apl-ayuda">La estudiaremos con calma y le escribiremos.</p>
+      <h2 class="apl-q" id="q5">Su propuesta, lista para enviar.</h2>
+      <p class="apl-ayuda" id="ay-txt" aria-live="polite">Revísela abajo y pulse «Enviarla». La estudiaremos con calma y le escribiremos.</p>
       
       <div class="ay-acc">
-        <a class="btn" id="abrir" href="mailto:equipo@plandespegue.com">Enviar desde mi correo</a>
+        <button class="btn" type="button" id="enviar">Enviarla</button>
+        <a class="btn btn-borde" id="abrir" href="mailto:equipo@plandespegue.com">Enviar desde mi correo</a>
         <button class="btn btn-borde" type="button" id="copiar">Copiar el texto</button>
         <span class="ay-copiado" id="copiado" role="status" aria-live="polite"></span>
       </div>
+      <p class="ay-ayuda-c" id="ay-plan-b" hidden></p>
       <section class="ay-correo" aria-label="El correo que se va a enviar">
         <div class="ay-correo-c">
           <p><span>Para</span><b id="c-para">equipo@plandespegue.com</b><button class="ay-mini" type="button" data-copia="c-para" aria-label="Copiar la dirección">Copiar</button></p>
@@ -146,14 +158,14 @@
   </div></div>
 </main>
 
-<script src="../../letras.js?v=1797207416"></script>
-<script src="../../sub.js?v=1797207416"></script>
+<script src="../../letras.js?v=1797210291"></script>
+<script src="../../sub.js?v=1797210291"></script>
 <script>
 (() => {
   const PARA = 'equipo@plandespegue.com';
   const ps = [...document.querySelectorAll('.apl-p')], N = ps.length - 1, PREG = 4;
   const resp = {};
-  let i = 0, hist = [];
+  let i = 0, hist = [], enviada = false, enviando = false;
   const $ = s => document.querySelector(s);
   const barra = $('#barra'), pista = $('#pista'), pasos = $('#pasos'), atras = $('#atras');
 
@@ -164,8 +176,8 @@
     const hechas = i === N ? PREG : i - 1;
     const pct = Math.round(hechas / PREG * 100);
     pista.style.setProperty('--p', pct + '%'); pista.setAttribute('aria-valuenow', pct);
-    pasos.textContent = i === N ? 'Hecho' : `${i} de ${PREG}`;
-    atras.hidden = i === 0;
+    pasos.textContent = i === N ? (enviada ? 'Enviada' : 'Falta enviarla') : `${i} de ${PREG}`;
+    atras.hidden = i === 0 || enviada;
     atras.textContent = i === N ? '← Corregir los datos' : '← Atrás';
     const foco = i === N ? ps[i].querySelector('h2') : (ps[i].querySelector('input,textarea') || ps[i].querySelector('[data-sig],h2'));
     if (foco) { if (foco.tagName === 'H2') foco.tabIndex = -1; foco.focus({ preventScroll: true }); }
@@ -192,7 +204,8 @@
 
   /* El correo: formal, en nombre del ayuntamiento, sin nada que no haya escrito la persona */
   const correo = () => {
-    const r = resp, ayto = `Ayuntamiento de ${r.municipio}`;
+    /* si escriben «Ayuntamiento de Colmenar Viejo» en Municipio, que no salga «Ayuntamiento de Ayuntamiento de…» */
+    const r = resp, muni = r.municipio.replace(/^(excm[oa]\.?\s+)?(ayuntamiento|ayto\.?)\s+de\s+/i, '') || r.municipio, ayto = `Ayuntamiento de ${muni}`;
     const asunto = `${ayto} · Despegue Negocio Local`;
     const l = ['Hola:', '', `Desde el ${ayto} (${r.provincia}) nos gustaría que estudiaran nuestro municipio para Despegue Negocio Local.`];
     if (r.comentario) l.push('', r.comentario);
@@ -230,8 +243,43 @@
     $('#copiado').textContent = aviso;
   };
 
+  /* Enviarla: va directa a equipo@ por el servidor de formularios (como /aplicar/). El correo propio y «Copiar» quedan de plan B:
+     dentro de WhatsApp o sin app de correo, el mailto no abre nada. */
+  const envia = () => {
+    if (enviando || enviada) return;
+    enviando = true; atras.hidden = true;
+    const b = $('#enviar'); b.textContent = 'Enviando…'; b.setAttribute('aria-disabled', 'true');
+    const lento = setTimeout(() => { b.textContent = 'Sigue enviando, un momento…'; }, 5000);
+    const { asunto, cuerpo } = correo();
+    const datos = { tipo: 'ayuntamiento', asunto, texto: cuerpo, correo: resp.correo, web: '', origen: location.href.slice(0, 200) };
+    const intento = () => {
+      const ac = 'AbortController' in window ? new AbortController() : null, to = setTimeout(() => ac && ac.abort(), 15000);
+      return fetch('https://m-d52a2f48a6.agentsites.dev/pd/solicitud', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(datos), signal: ac ? ac.signal : undefined })
+        .then(r => r.json().then(j => { if (!r.ok || !j.ok) throw new Error('servidor'); }))
+        .finally(() => clearTimeout(to));
+    };
+    intento().catch(() => new Promise(r => setTimeout(r, 1500)).then(intento))
+      .then(() => {
+        enviada = true; pasos.textContent = 'Enviada';
+        $('#q5').textContent = 'Recibida. Gracias.';
+        $('#ay-txt').textContent = '';
+        $('#ay-txt').append('La estudiaremos con calma y le escribiremos a ', Object.assign(document.createElement('b'), { textContent: resp.correo }), '.');
+        $('.ay-acc').style.display = 'none';
+      })
+      .catch(() => {
+        enviando = false; atras.hidden = false;
+        $('#q5').textContent = 'No ha salido todavía.';
+        $('#ay-txt').textContent = 'No hemos podido enviarla desde aquí. Envíela desde su correo, o cópiela y péguela en un correo a ' + PARA + '.';
+        b.textContent = 'Volver a intentarlo'; b.removeAttribute('aria-disabled');
+        const pb = $('#ay-plan-b'); pb.hidden = false; pb.textContent = '';
+        pb.append('También puede mandárnosla por ', Object.assign(document.createElement('a'), { href: 'https://wa.me/34747004805?text=' + encodeURIComponent(cuerpo), target: '_blank', rel: 'noopener', textContent: 'WhatsApp' }), '.');
+      })
+      .then(() => clearTimeout(lento));
+  };
+
   document.addEventListener('click', e => {
     if (e.target.closest('[data-sig]')) return sigue();
+    if (e.target.closest('#enviar')) return envia();
     if (e.target.closest('#copiar')) return copia($('#c-cuerpo').textContent, 'Copiado. Péguelo en un correo a ' + PARA + '.');
     const m = e.target.closest('[data-copia]');
     if (m) copia($('#' + m.dataset.copia).textContent, m.dataset.copia === 'c-para' ? 'Dirección copiada.' : 'Asunto copiado.');

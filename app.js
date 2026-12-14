@@ -319,7 +319,7 @@ $('#lista-niveles').addEventListener('click', e => {
 const ok = '<svg viewBox="0 0 20 20" aria-label="Incluido" role="img"><path d="M5 10.5l3.2 3L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 $('#tabla-env').innerHTML = `<table><caption class="sr">Qué incluye cada nivel</caption><thead><tr><th scope="col">Qué incluye cada nivel</th>${D.niveles.map(n => `<th scope="col">${n.nombre}</th>`).join('')}</tr></thead>
 ${D.tablaFrentes.map(g => `<tbody><tr class="t-grupo"><th scope="rowgroup" colspan="4">${g.frente}</th></tr>${g.filas.map(f => `<tr><th scope="row">${f[0]}</th>${f.slice(1).map(v => `<td>${v ? ok : '<span class="sr">No incluido</span><span aria-hidden="true">—</span>'}</td>`).join('')}</tr>`).join('')}</tbody>`).join('')}
-<tfoot><tr><th scope="row">Precio (sin IVA)</th>${D.niveles.map(n => `<td><b>${n.precio} €</b></td>`).join('')}</tr></tfoot></table>`;
+<tfoot><tr><th scope="row">Precio (sin IVA)</th>${D.niveles.map(n => `<td><b>${n.precio}&nbsp;€</b></td>`).join('')}</tr></tfoot></table>`;
 const K = D.contacto;
 const tel = () => K.telefono ? `<a href="tel:${K.telefono}">${esc(K.telefono)}</a>` : `<span${H(K.telHueco)}>${K.telVisible}</span>`;
 

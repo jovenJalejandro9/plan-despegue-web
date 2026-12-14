@@ -74,7 +74,7 @@ window.PD = {
     terminos: [['peluquería linares', 880], ['peluquería cerca de mí', 720], ['barbería linares', 390], ['corte de pelo hombre', 170], ['mechas balayage', 90]],
     meses: [78, 70, 88, 96, 128, 120, 104, 66, 102, 92, 94, 150], picos: { 4: 'Comuniones', 11: 'Navidad' },
     competencia: {
-      total: '7 rivales a < 2 km',
+      total: '7 rivales a < 2\u00a0km',
       brecha: 'Sin web en tu ficha · solo llamada para pedir cita',
       lista: [
         ['Peine de Olivo', '4,8', 127, true],
@@ -109,7 +109,7 @@ window.PD = {
   /* 4 · Cómo funciona (al grano y explicativo) */
   pasos: [
     { n: 'Analizamos tu negocio', t: 'Estudiamos tu zona, tus búsquedas y tu competencia para saber qué destacar.' },
-    { n: 'Lo preparamos todo', t: 'Diseñamos tu web, tu ficha y tu marca en 5 días, sin reuniones ni deberes.' },
+    { n: 'Lo preparamos todo', t: 'Diseñamos tu web, tu ficha y tu marca en 5 días laborables, sin reuniones ni deberes.' },
     { n: 'Lo ves y decides', t: 'Te lo enseñamos terminado. Si te encaja, te lo quedas; si no, lo borramos.' },
   ],
 
@@ -230,7 +230,7 @@ window.PD = {
   /* 9 · Contacto (WhatsApp o correo; nunca llamadas telefónicas) */
   contacto: {
     whatsapp: '34747004805', telefono: '', telVisible: '',
-    quien: 'Te contesta una persona del equipo, sin bots ni llamadas comerciales.',
+    quien: 'Te contesta al momento nuestro asistente automático y, cuando hace falta, una persona del equipo.',
     quienHueco: '',
     waHueco: '', correo: 'equipo@plandespegue.com',
     telHueco: '',

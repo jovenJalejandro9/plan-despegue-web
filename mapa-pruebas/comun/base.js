@@ -111,11 +111,13 @@ MP.ABIERTO = ABIERTO; MP.CIERRE = CIERRE;
   const b = $('.nl-barra', nl); if (b) { b.setAttribute('aria-label', `${ABIERTO.hechos} de ${ABIERTO.n} negocios elegidos ya están dentro`); b.firstElementChild.style.setProperty('--v', (ABIERTO.hechos / ABIERTO.n).toFixed(4)); }
 } }
 /* contador que sube hasta su cifra cuando se ve (una sola vez) */
-MP.cuenta = (el, hasta, ms = 1600) => {
+/* quedan + total: «Quedan» baja a la vez, para que la cuenta cuadre en cada fotograma (16 de 85 · Quedan 69) */
+MP.cuenta = (el, hasta, ms = 1600, quedan = null, total = 0) => {
   if (!el) return;
-  if (MP.quieto) { el.textContent = hasta; return; }
-  el.textContent = 0;
-  const go = () => { const t0 = performance.now(); const f = t => { const k = Math.max(0, Math.min(1, (t - t0) / ms)), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(hasta * e); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+  const pinta = v => { el.textContent = v; if (quedan) quedan.textContent = Math.max(0, total - v); };
+  if (MP.quieto) { pinta(hasta); return; }
+  pinta(0);
+  const go = () => { const t0 = performance.now(); const f = t => { const k = Math.max(0, Math.min(1, (t - t0) / ms)), e = 1 - Math.pow(1 - k, 3); pinta(Math.round(hasta * e)); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }); io.observe(el);
 };
 /* el orden: dos municipios por mes (municipio, provincia) */

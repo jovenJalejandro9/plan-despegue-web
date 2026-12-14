@@ -440,7 +440,7 @@ const DATOS = {
   document.getElementById('estudio').innerHTML = portada + mercado + decisiones + ficha;
   document.title = `Estudio de tu web · ${D.negocio} · Plan Despegue`;
   document.getElementById('pie-nota').textContent = `Estudio preparado para ${D.negocio} (${D.zonaLarga}) el ${D.fecha}.`;
-  document.getElementById('imprimir').addEventListener('click', () => window.print());
+  const imp = document.getElementById('imprimir'); if (imp) imp.addEventListener('click', () => window.print());
 
   /* comparadores: arrastrar (ratón o dedo), tocar o flechas; un amago al verlos por primera vez */
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;

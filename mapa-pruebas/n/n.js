@@ -727,7 +727,7 @@ function animaVivo(v) {
   if (!v || v._animado || !MP.cuenta || !MP.ABIERTO) return;
   v._animado = true;
   v.classList.add('n-cero'); v.offsetWidth;
-  MP.cuenta($('.n-num', v), MP.ABIERTO.hechos);
+  MP.cuenta($('.n-num', v), MP.ABIERTO.hechos, 1600, $('.n-restan', v), MP.ABIERTO.n);
   requestAnimationFrame(() => v.classList.remove('n-cero'));
 }
 function cuentaVivo() {
