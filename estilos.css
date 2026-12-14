@@ -1173,3 +1173,14 @@ html:not(.invitado) .aviso-sel{display:none}
 @media (max-width:640px){.cinta{top:18px;right:-44px;font-size:12px;line-height:24px}}
 .cinta{top:34px;right:-50px;width:210px}
 @media (max-width:640px){.cinta{top:30px;right:-56px;width:210px}}
+
+/* la fila de Plan Vuelo: lo nuestro, con la tinta y el degradado de la marca */
+.t-compara .tc-vuelo th,.t-compara .tc-vuelo td{background:var(--tinta);color:#fff;font-weight:600;padding-top:16px;padding-bottom:16px}
+.t-compara .tc-vuelo th{border-radius:14px 0 0 14px;position:relative}
+.t-compara .tc-vuelo td{border-radius:0 14px 14px 0;font-size:1.15em}
+.t-compara .tc-vuelo th::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 3px 3px 0;background:var(--marca)}
+.t-compara .tc-marca{background:var(--marca);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700;filter:brightness(1.25)}
+@media (max-width:639px){
+  .t-compara .tc-vuelo{background:var(--tinta);border-radius:14px;overflow:hidden}
+  .t-compara .tc-vuelo th,.t-compara .tc-vuelo td{border-radius:0}
+}

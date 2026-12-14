@@ -303,3 +303,16 @@
 @media (prefers-reduced-motion:reduce){.tz_nube .tz_p,.tz_nube .tz_et,.tz-n,.tz-txt{transition:none}}
 
 .tz_osm{position:absolute;right:8px;bottom:6px;z-index:3;font:500 9px/1 var(--f);color:#8A8B7C;background:rgba(251,248,242,.8);padding:2px 5px;border-radius:4px}
+
+/* el paquete de lo entregado (marca, fachada y web en el móvil), en pequeño: se entiende de un vistazo */
+.tz_sal figure.tz_pack{background:none;box-shadow:none}
+.tz_sal .tz_pack img{position:absolute;width:auto;height:auto;object-fit:cover;object-position:top;border-radius:8px;box-shadow:0 0 0 1px rgba(16,34,58,.08),0 8px 16px -8px rgba(16,34,58,.45)}
+.tz_sal .tz_pack .tz_k1{left:-2px;top:14px;width:62px;height:88px;rotate:-9deg}
+.tz_sal .tz_pack .tz_k2{right:-4px;top:30px;width:66px;height:50px;rotate:8deg}
+.tz_sal .tz_pack .tz_k3{left:50%;top:22px;width:56px;height:112px;margin-left:-28px;border-radius:11px;box-shadow:0 0 0 3px #10223A,0 14px 22px -10px rgba(16,34,58,.6)}
+.tz_sal.tz_no .tz_pack{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(16,34,58,.035) 6px 12px);box-shadow:inset 0 0 0 1.5px #D5DCE6}
+@media (max-width:640px){
+  .tz_sal .tz_pack .tz_k1{width:48px;height:68px;top:10px}
+  .tz_sal .tz_pack .tz_k2{width:50px;height:38px;top:24px}
+  .tz_sal .tz_pack .tz_k3{width:42px;height:84px;margin-left:-21px;top:16px;border-radius:9px;box-shadow:0 0 0 2.5px #10223A,0 10px 18px -8px rgba(16,34,58,.6)}
+}

@@ -270,11 +270,11 @@ const precioPz = p => p.hasta ? `desde ${eur(webDesde)} €` : `${eur(Math.floor
 const peq = pz.filter(p => p.grupo === 'mano'), peqT = Math.floor(peq.reduce((a, p) => a + p.mercado, 0) * I);
 const filasC = [...pz.filter(p => nivelIdx[p.nivel] <= 1 && !p.grupo).map(p => ({ t: p.t, de: p.de, pr: precioPz(p), h: p.id === 'web' ? D.pistaHueco : '' })), { t: D.grupo.t, de: D.grupo.de, pr: `${eur(peqT)} €` }];
 $('#compara').innerHTML = `<table class="t-compara">
-  <caption>Cada pieza de Vuelo encargada por separado (sin IVA)</caption>
+  <caption>Cada pieza de Plan Vuelo encargada por separado (sin IVA)</caption>
   <thead><tr><th scope="col">Pieza</th><th scope="col" class="tc-f">Tarifa de</th><th scope="col">Por separado</th></tr></thead>
   <tbody>${filasC.map(f => `<tr${H(f.h)}><th scope="row">${f.t}</th><td class="tc-f">${f.de}</td><td>${f.pr}</td></tr>`).join('')}</tbody>
   <tfoot><tr><th scope="row" colspan="2">Todo por separado</th><td>más de ${eur(abajo(vueloSep, 50))} €</td></tr>
-  <tr class="tc-vuelo"${R(D.nivelesRelleno)}><th scope="row" colspan="2">En Vuelo, todo junto</th><td>${NV.precio} €</td></tr></tfoot>
+  <tr class="tc-vuelo"${R(D.nivelesRelleno)}><th scope="row" colspan="2"><span class="tc-marca">Plan Vuelo</span>, todo junto</th><td>${NV.precio} €</td></tr></tfoot>
 </table>
 <p class="t-fuentes">Importes sin IVA. ${D.fuentesFecha} ${fuentesA}</p>`;
 /* En escritorio se ve abierta; en móvil va plegada para no alargar la página */
