@@ -19,7 +19,7 @@ document.querySelectorAll('.tz_nube .tz_p').forEach(function (p) {
   var sec = document.getElementById('tz'), ri = document.getElementById('tz-ri'), lin = document.getElementById('tz-l'),
       ven = ri.parentNode,
       its = [].slice.call(ri.querySelectorAll('.tz-it')), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var k = 1, paradas = [], rec = 1, cab = 0, bajo = 0, yVa2 = 0;   /* bajo: lo que baja la tira en los pasos con tarjeta, para que no la tape la cabecera */
+  var k = 1, paradas = [], rec = 1, cab = 0, lead = 0, bajo = 0, yVa2 = 0;   /* bajo: lo que baja la tira en los pasos con tarjeta, para que no la tape la cabecera */
   var cl = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; }, suave = function (v) { return v * v * v * (v * (v * 6 - 15) + 10); };
   var act = -1, xVa = null, tween = null, anis = {};
   function ease(v) { return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; }
@@ -52,13 +52,16 @@ document.querySelectorAll('.tz_nube .tz_p').forEach(function (p) {
     lin.style.left = ini + 'px';
     lin.style.width = (z.offsetLeft + 122 - ini) + 'px';   /* la línea acaba en el nudo de «Tú decides»; de ahí salen las ramas */
     rec = innerHeight * .6 * (paradas.length - 1);   /* cada paso, algo más de media pantalla de scroll */
-    sec.style.height = (innerHeight + rec + innerHeight * .15) + 'px';
+    /* el primer paso no cambia hasta que el título se ha ido por arriba: así el título sube solo y la nube se queda */
+    var tit = document.getElementById('tz-tit');
+    lead = Math.max(0, tit.getBoundingClientRect().bottom - sec.getBoundingClientRect().top) + 40;
+    sec.style.height = (innerHeight + lead + rec + innerHeight * .15) + 'px';
     if (act >= 0) coloca(paradas[act], act === 0 ? 0 : bajo); pide();
   }
 
   /* el scroll solo elige en qué paso estás; la tira viaja hasta él con su propio tiempo (suave, sin tirones) */
   function pide() {
-    var y = cl((cab - sec.getBoundingClientRect().top) / rec) * (paradas.length - 1);
+    var y = cl((cab - sec.getBoundingClientRect().top - lead) / rec) * (paradas.length - 1);
     var i = Math.round(y);
     if (i !== act) ve(i);
   }
