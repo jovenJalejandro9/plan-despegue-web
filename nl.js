@@ -17,7 +17,7 @@
       if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { msg.className = 'nl-msg mal'; msg.textContent = 'Revisa el correo: parece que le falta algo.'; f.email.focus(); return; }
       btn.disabled = true; msg.className = 'nl-msg'; msg.textContent = 'Enviando…';
       var ac = 'AbortController' in window ? new AbortController() : null, to = setTimeout(function () { if (ac) ac.abort(); }, 8000);
-      fetch(URL_ALTA, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, web: f.web.value, origen: f.dataset.nl }), signal: ac ? ac.signal : undefined })
+      fetch(URL_ALTA, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ email: email, web: f.web.value, origen: f.dataset.nl }), signal: ac ? ac.signal : undefined })
         .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
         .then(function (r) {
           if (r.j.ok && r.j.ya) { msg.className = 'nl-msg ok'; msg.textContent = 'Ya estabas apuntado. Te llega cada mes.'; f.reset(); }

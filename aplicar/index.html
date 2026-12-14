@@ -8,9 +8,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../fuentes/sans.css?v=1797188765">
-<link rel="stylesheet" href="../estilos.css?v=1797188765">
-<link rel="stylesheet" href="../sub.css?v=1797188765">
+<link rel="stylesheet" href="../fuentes/sans.css?v=1797207412">
+<link rel="stylesheet" href="../estilos.css?v=1797207412">
+<link rel="stylesheet" href="../sub.css?v=1797207412">
 </head>
 <body class="sub">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -132,8 +132,8 @@
   </div></div>
 </main>
 
-<script src="../letras.js?v=1797188765"></script>
-<script src="../sub.js?v=1797188765"></script>
+<script src="../letras.js?v=1797207412"></script>
+<script src="../sub.js?v=1797207412"></script>
 <script>
 (() => {
   const ps = [...document.querySelectorAll('.apl-p')], N = ps.length - 1;
@@ -222,9 +222,16 @@
     if (enviando) return;
     enviando = true;
     const b = $('#g-enviar'), mailto = b.href; b.textContent = 'Enviando…'; b.setAttribute('aria-disabled', 'true');
-    const ac = 'AbortController' in window ? new AbortController() : null, to = setTimeout(() => ac && ac.abort(), 8000);
-    fetch('https://m-d52a2f48a6.agentsites.dev/pd/solicitud', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(envio), signal: ac ? ac.signal : undefined })
-      .then(r => r.json().then(j => { if (!r.ok || !j.ok) throw new Error('servidor'); }))
+    /* text/plain: petición «simple», sin comprobación previa (preflight) que algunos navegadores dentro de apps cortan.
+       Dos intentos de 10 s. Si los dos fallan, nada de abrir el correo (dentro de WhatsApp da error):
+       se ofrece mandarla por WhatsApp con todo escrito, que es donde suele estar la persona. */
+    const intento = () => {
+      const ac = 'AbortController' in window ? new AbortController() : null, to = setTimeout(() => ac && ac.abort(), 10000);
+      return fetch('https://m-d52a2f48a6.agentsites.dev/pd/solicitud', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(envio), signal: ac ? ac.signal : undefined })
+        .then(r => r.json().then(j => { if (!r.ok || !j.ok) throw new Error('servidor'); }))
+        .finally(() => clearTimeout(to));
+    };
+    intento().catch(() => new Promise(r => setTimeout(r, 1500)).then(intento))
       .then(() => {
         enviada = true;
         $('#g-tit').textContent = `Recibida, ${resp.nombre}.`;
@@ -233,11 +240,15 @@
         b.remove(); pasos.textContent = 'Enviada';
       })
       .catch(() => {
-        enviada = true; b.textContent = 'Enviar desde mi correo'; b.removeAttribute('aria-disabled');
-        $('#g-plan-b').hidden = false;
-        location.href = mailto;
+        enviada = true;
+        $('#g-tit').textContent = `Casi está, ${resp.nombre}.`;
+        $('#g-txt').textContent = 'No hemos podido enviarla desde aquí. Mándanosla por WhatsApp con un toque: ya va escrita.';
+        const wa = $('#g-wa'); b.href = wa.href; b.target = '_blank'; b.rel = 'noopener'; b.textContent = 'Enviarla por WhatsApp'; b.removeAttribute('aria-disabled');
+        const pb = $('#g-plan-b'); pb.hidden = false;
+        pb.textContent = '';
+        pb.append('O escríbenos a ', Object.assign(document.createElement('a'), { href: mailto, textContent: 'equipo@plandespegue.com' }), '.');
       })
-      .then(() => { clearTimeout(to); enviando = false; });
+      .then(() => { enviando = false; });
   });
 
   document.getElementById('f').addEventListener('submit', e => e.preventDefault());
