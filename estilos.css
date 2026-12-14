@@ -1096,6 +1096,28 @@ html:not(.invitado) .aviso-sel{display:none}
 .em-rk li.tu s{background:var(--azul)}
 .em-gap{margin-top:14px;padding:9px 12px;border-radius:10px;background:var(--rosa-t);font-size:12.5px;line-height:17px;color:var(--tinta);display:flex;align-items:center;gap:8px}
 .em-gap span{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--rosa-o);flex:none}
+/* Diseño: cada color con la foto de donde sale; cada letra escrita con su porqué */
+@font-face{font-family:'Zodiak';src:url(estudio-muestra/web-muestra/fuentes/Zodiak-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'General Sans';src:url(estudio-muestra/web-muestra/fuentes/GeneralSans-Variable.woff2) format('woff2');font-weight:200 700;font-display:swap}
+.em-dis{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.em-col{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.em-col li{display:flex;flex-direction:column;min-width:0}
+.em-col-f{position:relative;display:block;aspect-ratio:1;margin-bottom:12px}
+.em-col-f img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px}
+.em-col-f i{position:absolute;right:-5px;bottom:-7px;width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 2.5px #fff,0 2px 6px rgba(16,34,58,.25)}
+.em-col b{font-size:13px;line-height:17px;font-weight:500}
+.em-col small{font-size:11.5px;line-height:15px;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.em-web{position:relative;margin:14px 0 0;flex:1;min-height:150px;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--linea)}
+@media (min-width:640px){.em-dis .em-web{min-height:0}}
+.em-web img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0}
+.em-web figcaption{position:absolute;right:8px;bottom:8px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.92);font-size:11.5px;line-height:16px;font-weight:500;color:var(--tinta)}
+.em-let{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;justify-content:space-evenly;gap:14px;flex:1}
+.em-let li+li{padding-top:14px;border-top:1px solid var(--linea)}
+.em-let p{margin:0;color:var(--tinta)}
+.em-zod{font:500 clamp(25px,2.4vw,32px)/1.12 'Zodiak',Georgia,serif;letter-spacing:-.3px}
+.em-gen{font:500 15px/1.35 'General Sans',system-ui,sans-serif}
+.em-let small{display:block;margin-top:6px;font-size:12px;line-height:16px;color:var(--suave)}
+.em-let small b{font-weight:500;color:var(--tinta)}
 .em-fonts{display:flex;gap:8px;margin-top:auto;padding-top:16px}
 .em-fonts span{padding:6px 11px;border-radius:8px;background:var(--gris);font-size:13px;font-weight:500;color:var(--tinta)}
 .em-split{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--gris);margin-top:16px;gap:2px}

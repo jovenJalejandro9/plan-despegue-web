@@ -143,13 +143,12 @@ $('#frentes').innerHTML = `
           </div>
         </div>
         <div class="em-pane" data-em-p="2">
-          <div class="em-g">
-            <div class="em-t"><p class="em-et">Primera pantalla</p><p class="em-n">${EM.diseno.mirada}</p><p class="em-sub">${EM.diseno.miradaTxt}</p>
-              <div class="em-split" aria-hidden="true"><i style="width:57%;background:var(--azul)"></i><i style="width:43%;background:#D5DCE8"></i></div>
-              <div class="em-fonts">${EM.diseno.letras.map(f => `<span>${f}</span>`).join('')}</div></div>
-            <div class="em-t"><p class="em-et">Paleta de tu local</p>
-              <ul class="em-pal">${EM.diseno.paleta.map(([nom, hex, pct]) => `<li><i style="background:${hex}"></i><span>${nom}</span><b>${pct}%</b></li>`).join('')}</ul>
-              <div class="em-pal-bar" aria-hidden="true">${EM.diseno.paleta.map(([, hex, pct]) => `<span style="width:${pct}%;background:${hex}"></span>`).join('')}</div></div>
+          <div class="em-g em-dis">
+            <div class="em-t"><p class="em-et">Colores sacados de tu local</p>
+              <ul class="em-col">${EM.diseno.paleta.map(([nom, hex, de, img]) => `<li><span class="em-col-f"><img src="img/olivo/color-${img}.webp" alt="" width="88" height="88" loading="lazy" decoding="async"><i style="background:${hex}"></i></span><b>${nom}</b><small>${de}</small></li>`).join('')}</ul>
+              <figure class="em-web"><img src="img/olivo/web-pc-poster.webp" alt="La portada de la web de ${esc(n.n)} con esos colores y esas letras" width="768" height="480" loading="lazy" decoding="async"><figcaption>Así quedan en tu web</figcaption></figure></div>
+            <div class="em-t"><p class="em-et">Letras con un porqué</p>
+              <ul class="em-let">${EM.diseno.letras.map(([fam, cls, muestra, por]) => `<li><p class="${cls}">${muestra}</p><small><b>${fam}</b> · ${por}</small></li>`).join('')}</ul></div>
           </div>
         </div>
       </div>

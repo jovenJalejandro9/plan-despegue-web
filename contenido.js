@@ -83,16 +83,18 @@ window.PD = {
         ['Estudio Burell', '4,5', 212, false]
       ]
     },
+    /* Lo mismo que dice el estudio de muestra (estudio-muestra/estudio.js, «decisiones»): cada color sale de algo de su local y cada letra tiene su porqué */
     diseno: {
-      mirada: '57 %',
-      miradaTxt: 'de la atención se va en la primera pantalla',
       paleta: [
-        ['Crema', '#F5F0E6', 58],
-        ['Papel', '#FBF8F2', 12],
-        ['Oliva', '#2E3820', 18],
-        ['Tabaco', '#8B5A36', 12]
+        ['Crema', '#F5F0E6', 'Paredes', 'pared'],
+        ['Papel', '#FBF8F2', 'Baldosas', 'baldosa'],
+        ['Oliva', '#2E3820', 'Toallas', 'toalla'],
+        ['Tabaco', '#8B5A36', 'Sillones', 'sillon']
       ],
-      letras: ['Zodiak', 'General Sans']
+      letras: [
+        ['Zodiak', 'em-zod', 'Corte, color y peinado', 'Títulos, como tu rótulo'],
+        ['General Sans', 'em-gen', 'Lavar, cortar y peinar · 29,50 €', 'Precios y horarios, nítidos en el móvil']
+      ]
     }
   },
 
