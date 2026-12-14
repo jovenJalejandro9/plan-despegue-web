@@ -894,8 +894,8 @@ body.maqueta .t-compara [data-n]:after,body.maqueta .tabla-env [data-n]:after{ri
 /* ===== 8-dic · Portada con el mapa (mapa-pruebas/n) y bloque de Despegue Negocio Local ===== */
 /* con el nombre largo, en móvil la tira dice solo el nombre y el reloj (como en negocio-local) */
 @media (max-width:639px){.tira .estrecho-m{display:none}}
-/* portada: el mismo hero que negocio-local en disposición 1; medidas alineadas con estudio/GOOGLE.md (H1 64/72 en escritorio, 36/42 en móvil; alto acotado para evitar vacío en pantallas altas) */
-.r4.portada-mapa .mp-txt h1{font-size:clamp(36px,calc(23.73px + 3.146vw),64px);line-height:1.12;letter-spacing:-.03em;font-weight:500;margin-top:0;max-width:14em;text-wrap:balance}
+/* portada: el mismo hero que negocio-local en disposición 1; medidas alineadas con estudio/GOOGLE.md (H1 68/72 en escritorio, 36/42 en móvil, frase 20/30; alto acotado para evitar vacío en pantallas altas) */
+.r4.portada-mapa .mp-txt h1{font-size:clamp(36px,calc(24.11px + 3.048vw),68px);line-height:1.12;letter-spacing:-.03em;font-weight:500;margin-top:0;max-width:14em;text-wrap:balance}
 .r4.portada-mapa .entrada{font-size:18px;line-height:27px;margin-top:18px;color:#3C4043;max-width:600px}
 .r4.portada-mapa .acciones{margin-top:24px;gap:10px 14px}
 .r4.portada-mapa .acciones .btn{min-height:48px;padding:12px 22px;font-size:16px}
@@ -905,7 +905,8 @@ body.maqueta .t-compara [data-n]:after,body.maqueta .tabla-env [data-n]:after{ri
 @media (min-width:900px){
   .r4.portada-mapa{height:calc(100svh - var(--arriba));min-height:620px}
   .r4.portada-mapa .mp-txt{width:min(49%,610px)}
-  .r4.portada-mapa .entrada{font-size:23px;line-height:33px;letter-spacing:-.01em;margin-top:24px}
+  .r4.portada-mapa .mp-txt h1{line-height:1.06}
+  .r4.portada-mapa .entrada{font-size:20px;line-height:30px;margin-top:22px}
   .r4.portada-mapa .acciones{margin-top:34px}
   .r4.portada-mapa .acciones .btn{min-height:50px;padding:12px 26px}
   .op-n .r4.portada-mapa .r4-baja{bottom:24px;gap:7px}
