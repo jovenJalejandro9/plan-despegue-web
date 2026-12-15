@@ -258,26 +258,46 @@ tabs.addEventListener('keydown', e => {
 panel.addEventListener('click', e => { const b = e.target.closest('[data-mueve]'); if (b) ponNeg(secAct, negAct + +b.dataset.mueve, true); });
 
 /* 6 · Precios: todo sale de la tabla de piezas, importes sin IVA */
-const I = 1, pz = D.piezas, nivelIdx = { pista: 0, vuelo: 1, altura: 2 };
-const suma = hasta => pz.filter(p => nivelIdx[p.nivel] <= hasta).reduce((a, p) => a + p.mercado, 0) * I;
-const vueloSep = suma(1);
-const web = pz.find(p => p.id === 'web'), webDesde = abajo(web.mercado * I, 50), webHasta = abajo(web.hasta * I, 100);
-const [NP, NV, NA] = D.niveles;
+const pz = D.piezas.filter(p => p.nivel === 'pista' || p.nivel === 'vuelo');
+const NV = D.niveles.find(n => n.id === 'vuelo');
+const precioVuelo = Number(NV.precio.replace(',', '.'));
+const vueloSep = pz.reduce((total, p) => total + p.mercado, 0);
+const umbral = abajo(vueloSep, 50);
+const porSeparado = (umbral < vueloSep ? 'más de ' : '') + eur(umbral) + ' €';
+const conVuelo = NV.precio + ' €';
+const ahorro = eur(Math.round((vueloSep - precioVuelo) / 50) * 50) + '&nbsp;€';
+
+/* El mismo ejemplo acompaña a las tarifas y el desglose. */
+const importes = `
+  <span class="precio-referencia">Por separado<strong>${porSeparado}</strong></span>
+  <span class="precio-plan">Plan ${NV.nombre}<strong>${conVuelo}</strong></span>`;
+const resumen = $('#ahorro-vuelo');
+resumen.style.setProperty('--proporcion', precioVuelo / vueloSep);
+resumen.innerHTML = `
+  <h3>Con ${NV.nombre} ahorras <span>unos ${ahorro}</span></h3>
+  <div class="precio-barras">${importes}</div>
+  <div class="precio-pie"><span>Tarifas de referencia sin IVA</span><a href="#contraste-det">Ver desglose</a></div>`;
+const desglose = $('#contraste-det');
+resumen.querySelector('a').addEventListener('click', () => { desglose.open = true; });
+if (location.hash === '#contraste-det') desglose.open = true;
+$('.cd-comp').innerHTML = `<span class="cd-mkt">Precio de mercado:</span> <s>${porSeparado}</s>
+  <span class="cd-fl" aria-hidden="true">→</span><b>En ${NV.nombre}: ${conVuelo}</b>`;
+$('#comparacion-vuelo').textContent = `Por separado, ${porSeparado}. En ${NV.nombre}, ${conVuelo}.`;
 const fuentesA = `<a href="legal/fuentes.html">Ver las fuentes, con su fecha</a>`;
 
 /* Comparación sobria, después de los niveles: la web, la ficha y lo pequeño agrupado (tarjetas, logo y atril) */
-const precioPz = p => p.hasta ? `desde ${eur(webDesde)} €` : `${eur(Math.floor(p.mercado * I))} €`;
-const peq = pz.filter(p => p.grupo === 'mano'), peqT = Math.floor(peq.reduce((a, p) => a + p.mercado, 0) * I);
-const filasC = [...pz.filter(p => nivelIdx[p.nivel] <= 1 && !p.grupo).map(p => ({ t: p.t, de: p.de, pr: precioPz(p), h: p.id === 'web' ? D.pistaHueco : '' })), { t: D.grupo.t, de: D.grupo.de, pr: `${eur(peqT)} €` }];
+const precioPz = p => p.hasta ? `desde ${eur(p.mercado)} €` : `${eur(p.mercado)} €`;
+const peqT = pz.filter(p => p.grupo === 'mano').reduce((total, p) => total + p.mercado, 0);
+const filasC = [...pz.filter(p => !p.grupo).map(p => ({ t: p.t, de: p.de, pr: precioPz(p), h: p.id === 'web' ? D.pistaHueco : '' })), { t: D.grupo.t, de: D.grupo.de, pr: `${eur(peqT)} €` }];
 $('#compara').innerHTML = `<table class="t-compara">
   <caption>Cada pieza de Plan Vuelo encargada por separado (sin IVA)</caption>
   <thead><tr><th scope="col">Pieza</th><th scope="col" class="tc-f">Tarifa de</th><th scope="col">Por separado</th></tr></thead>
   <tbody>${filasC.map(f => `<tr${H(f.h)}><th scope="row">${f.t}</th><td class="tc-f">${f.de}</td><td>${f.pr}</td></tr>`).join('')}</tbody>
-  <tfoot><tr><th scope="row" colspan="2">Todo por separado</th><td>más de ${eur(abajo(vueloSep, 50))} €</td></tr>
+  <tfoot><tr><th scope="row" colspan="2">Todo por separado</th><td>${porSeparado}</td></tr>
   <tr class="tc-vuelo"${R(D.nivelesRelleno)}><th scope="row" colspan="2"><span class="tc-marca">Plan Vuelo</span>, todo junto</th><td>${NV.precio} €</td></tr></tfoot>
 </table>
 <p class="t-fuentes">Importes sin IVA. ${D.fuentesFecha} ${fuentesA}</p>`;
-/* En escritorio se ve abierta; en móvil va plegada para no alargar la página */
+/* Explicación que acompaña a las tarifas al abrir el desglose. */
 $('#porque').outerHTML = `<p class="porque">Combinamos dirección de agencia con agentes de inteligencia artificial que ejecutan en horas lo que normalmente lleva semanas, sin reuniones ni visitas.</p>`;
 
 $('#niv-sub').innerHTML = `<span${H(D.pagoHueco)}>Un solo pago.</span>`;

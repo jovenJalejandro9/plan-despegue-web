@@ -1,0 +1,66 @@
+/* Los ocho trazos ocupan el margen libre a la izquierda. */
+.pd-guia{position:fixed;left:12px;top:50%;translate:0 -50%;z-index:44;display:grid}
+.pd-guia a{display:flex;align-items:center;width:48px;height:29px;padding-left:10px;text-decoration:none;position:relative;border-radius:8px}
+.pd-guia a::before{content:"";width:11px;height:2px;background:#a9b5c5;border-radius:6px;transition:width .28s var(--ease),background .2s}
+.pd-guia a[aria-current]::before{width:26px;height:3px;background:var(--azul)}
+.pd-guia a:not([aria-current]):is(:hover,:focus-visible)::before{width:20px;background:var(--tinta)}
+.pd-guia a span{
+  line-height:18px;font-size:13px;font-weight:500;white-space:nowrap;position:absolute;left:46px;color:var(--tinta);
+  background:white;border-radius:20px;padding:7px 13px;pointer-events:none;box-shadow:0 0 0 1px #10223a0a,0 4px 18px #10223a1c;
+  opacity:0;translate:-5px 0;transition:opacity .16s,translate .26s var(--ease)
+}
+.pd-guia a:is(:hover,:focus-visible) span{opacity:1;translate:0}
+.pd-guia a[aria-current] span{color:var(--azul-o)}
+.pd-guia a:focus-visible{outline:2px solid var(--azul)}
+.pd-progreso{display:none}
+body:has(.wa-panel.ver) .pd-guia,.menu-abierto .pd-guia{visibility:hidden}
+@media (max-width:1319px){
+  .pd-guia{left:0}
+  .pd-guia a{width:24px;padding-left:4px}
+  .pd-guia a::before{width:7px}
+  .pd-guia a[aria-current]::before{width:16px}
+  .pd-guia a span{left:28px}
+}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){
+  .tz-ven{mask-image:linear-gradient(90deg,transparent 4%,#000 16%,#000 84%,transparent)}
+}
+@media (max-width:1023px),(max-height:540px),(hover:none),(pointer:coarse){
+  .pd-guia{display:none}
+  .pd-progreso{display:block;position:absolute;inset:auto 0 -1px;height:2px;background:var(--azul);
+    pointer-events:none;transform:scaleX(var(--avance,0));transform-origin:left}
+}
+
+/* La foto se retira hasta dejar una pequeña muestra de material en el color correspondiente. */
+.tz_i4 .tz_pal span{position:relative;overflow:hidden}
+.tz_pal span::before{content:"";position:absolute;inset:0;background:var(--muestra) center/cover;clip-path:inset(0 0 61%)}
+.tz_pal span:nth-child(1){--muestra:url(/img/olivo/color-toalla.webp)}
+.tz_pal span:nth-child(2){--muestra:url(/img/olivo/color-pared.webp)}
+.tz_pal span:nth-child(3){--muestra:url(/img/olivo/color-sillon.webp)}
+.tz_pal span:nth-child(4){--muestra:url(/img/olivo/color-baldosa.webp)}
+.tz_act .tz_pal .tz_ve::before{animation:pd-muestra .95s var(--ease) both}
+@keyframes pd-muestra{0%,32%{clip-path:inset(0)}}
+
+/* El deslizador utiliza la misma separación entre la fachada y la foto retocada. */
+.tz_i3{--pos:var(--manual,var(--w,0))}
+.tz_i3 .tz_antes{clip-path:inset(0 0 0 calc(var(--pos) * 100%))}
+.tz_i3 .tz_barre{left:clamp(20px,calc(var(--pos) * 100%),100% - 20px)}
+.tz_i3 .tz_barre::after{width:36px;height:36px;margin:-18px 0 0 -18px}
+.tz_i3 .tz_barre{background:transparent;box-shadow:none}
+.tz_i3 .tz_barre::before{content:"";position:absolute;inset:0;background:#fff;opacity:clamp(0,calc((1 - var(--pos)) * 30),1)}
+.tz_i3 .tz_ch{transition:opacity .25s}
+.tz_i3 .tz_a{opacity:clamp(0,calc((.88 - var(--pos)) * 12),1)}
+.tz_i3 .tz_d{opacity:clamp(0,calc((var(--pos) - .16) * 12),1)}
+.pd-comparar{position:absolute;inset:0;z-index:4;width:100%;height:100%;cursor:ew-resize;margin:0;opacity:0;touch-action:pan-y}
+.tz_i3:has(:focus-visible){outline:3px solid var(--azul);outline-offset:3px}
+.tz_i3:is(:hover,:focus-within) .tz_barre::after{box-shadow:0 0 0 3px #3a5bff44,0 4px 14px #10223a44}
+.bc-marca .bc-vis{overflow:hidden}
+.bc-marca .bc-lamina{translate:0 var(--recorrido,0px)}
+
+/* Lectura cruzada de las filas y columnas. */
+#tabla-env .pd-columna{background:var(--azul-t)}
+#tabla-env .pd-fila>*{background:#f6f8ff}
+#tabla-env .pd-fila .pd-columna{background:#dce4ff}
+#tabla-env thead .pd-columna{color:var(--azul-o)}
+#tabla-env thead button{color:inherit;font:inherit;border:0;background:none;cursor:pointer;padding:4px 0}
+#tabla-env thead button:focus-visible{outline:2px solid var(--azul)}
+

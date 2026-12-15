@@ -140,6 +140,7 @@ const SEL = {
   }
 };
 const A = SEL.avisos;
+const portada = sec.classList.contains('portada-mapa');
 const MATERIAL = [   // cada negocio con sus piezas elegidas y los avisos que le cuadran
   { id: 'flor', piezas: ['ficha:flor', 'tarjeta:flor', 'post:flor', 'marca:flor'], av: { ficha: [A.encontrado], tarjeta: [A.tarjetas, A.tarjetaQR], post: [A.instagram], marca: [A.marca] } },
   { id: 'argania', piezas: ['ficha:argania', 'atril:argania-whatsapp', 'tarjeta:argania'], av: { ficha: [A.resena], atril: [A.hogazas], tarjeta: [A.tarjetas, A.tarjetaQR] } },
@@ -153,6 +154,8 @@ const MATERIAL = [   // cada negocio con sus piezas elegidas y los avisos que le
   { id: 'ovc', piezas: ['web:ovc'], av: { web: [A.visitada, A.publicada] } },
   { id: 'arco', piezas: ['tarjeta:arco'], av: { tarjeta: [A.tarjetas, A.tarjetaQR] } }
 ];
+// Solo en la portada general. En la campaña se conserva la selección original.
+if (portada) MATERIAL.push({ id: 'optica', piezas: ['web:optica'], av: { web: [A.cita, A.publicada] } });
 const ANON = [A.publicada, A.visitada, A.pedidoWeb, A.cita, A.whatsapp, A.tarjetaQR, A.qr, A.navidad, A.tarjetas, A.marca, A.instagram];   // los puntos que solo se encienden
 const avisoDe = (n, spec) => { if (!spec) return n.av0; const v = n.av && (n.av[spec] || n.av[spec.split(':')[0]]); return v ? v[(Math.random() * v.length) | 0] : n.av0; };
 const AV = { tarjeta: A.tarjetas };
@@ -181,7 +184,7 @@ function puntosDeTierra(G) {
 }
 function reparte(sel) {
   // la floristería en el centro, los demás negocios con material repartidos; el resto, negocios sin material
-  const orden = [3, 0, 4, 1, 5, 6, 2, 7, 8, 9, 10];
+  const orden = [3, 0, 4, 1, 5, 6, 2, 7, 8, 9, 10, 15];
   NEGOCIOS = sel.map((g, i) => ({ id: 'n' + i, g, anon: true }));
   MATERIAL.forEach((m, j) => Object.assign(NEGOCIOS[orden[j]], m, { anon: false }));
   NEGOCIOS.forEach((n, i) => { n.av0 = n.anon ? ANON[i % ANON.length] : avisoDe(n, n.piezas[0]); });
@@ -218,10 +221,12 @@ const libre = (b, yo, m = 10) => {
 /* tamaños: grande (protagonista y legible), normal y mini */
 const ANCHO = { d: { marca: 360, web: 400, ficha: 270, movil: 140, atril: 170, tarjeta: 290, post: 230 }, m: { marca: 190, web: 220, ficha: 170, movil: 92, atril: 108, tarjeta: 180, post: 140 } };
 const TAM = { grande: 1, normal: .74, mini: .5 };
+let florista = true;
 function pieza(sitio, spec, talla, retenida) {   // retenida: ocupa su sitio ya, pero no se ve hasta p.ya()
   const neg = sitio.neg, tipo = spec.split(':')[0], m = movil();
   const w = document.createElement('div'); w.className = 'n-ancla';
   const nodo = tipo === 'web' ? nodoWeb(spec.split(':')[1]) : ESC.pieza(spec, PZ.length);
+  if (portada && spec === 'post:flor' && florista) nodo.querySelector('.ig-f img').src = RAIZ + 'img/post-florista.webp';
   nodo.dataset.entra = { atril: 'rebote', web: 'mascara' }[tipo] || 'despliega';
   nodo.style.setProperty('--ox', '50%'); nodo.style.setProperty('--oy', '100%');
   if (talla === 'mini') nodo.classList.add('n-mini');
@@ -240,6 +245,7 @@ function pieza(sitio, spec, talla, retenida) {   // retenida: ocupa su sitio ya,
     if (libre(b, sitio)) {
       const p = { w, nodo, tipo, spec, sitio, bw, bh, sc, off: [cx - ax, bot - ay], caja: b, t: 1e12, up: 0, baja: 0, tb: 0, salto: 0, vs: 0, vid: null };
       PZ.push(p); sitio.pz = p;
+      if (spec === 'post:flor') florista = !florista;
       if (quieto) { p.t = -1e9; p.up = 1; nodo.classList.add('ve'); p.ya = cb => cb && cb(); return p; }
       preparaVid(p);   // empieza a precargar el clip (~35–100 KB) mientras vuela la estela, sin frenar la entrada
       p.ya = cb => {   // se muestra cuando su imagen ya está; entonces (y no antes) se enciende su pin
@@ -477,13 +483,22 @@ const RITMOS = {
     let k = 0;
     const rnd = (a, b) => a + Math.random() * (b - a);
     /* reparto: una baraja de tipos de pieza que se va sacando, para que en ~20 s salgan casi todos (webs de varios negocios) */
-    let baraja = [], ultTipo = '';
+    let baraja = [], primeraWeb = portada;
     const TIPOS = ['web', 'tarjeta', 'movil', 'post', 'atril', 'web', 'ficha', 'marca', 'tarjeta', 'web', 'atril', 'movil', null, null];
     const saca = () => { if (!baraja.length) { baraja = TIPOS.slice().sort(() => Math.random() - .5); } return baraja.shift(); };
     let usados = [];
     const destino = (desde, evita) => {
       for (let i = 0; i < 4; i++) {
         const t = saca();
+        // La primera web muestra una persona. Después vuelve a entrar toda la selección.
+        if (primeraWeb && t === 'web') {
+          primeraWeb = false;
+          const optica = NEGOCIOS.find(n => n.id === 'optica');
+          if (optica !== evita && optica !== desde && !vivos().some(s => s.neg === optica)) {
+            usados.push(optica);
+            return [optica, 'web:optica'];
+          }
+        }
         if (t === null) { const n = elige(n => n.anon && n !== evita, .2); if (n) return [n, null]; continue; }
         const conT = n => n !== evita && !n.anon && n.piezas.some(s => s.startsWith(t + ':'));
         const n = elige(n => conT(n) && !usados.includes(n), .22) || elige(conT, .12); if (!n) continue;

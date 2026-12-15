@@ -8,7 +8,8 @@
 .tz_tz{position:relative;--e:cubic-bezier(.22,1,.36,1)}
 .tz-pin{position:sticky;top:var(--tz-cab,0px);height:calc(100vh - var(--tz-cab,0px));height:calc(100svh - var(--tz-cab,0px));overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .tz_tz.sec{padding-bottom:0}
-/* el título se queda arriba, donde empieza; lo que se queda fijo es solo la tira */
+#contenido{scroll-margin-top:var(--arriba)}
+html.invitado .tz-baja{bottom:82px}
 .tz-car .tz-pin{justify-content:flex-start}
 .tz-tit{text-align:center;margin:0 24px;text-wrap:balance;font-size:30px;line-height:36px;letter-spacing:-.4px}
 @media (min-width:900px){.tz-tit{font-size:48px;line-height:56px;letter-spacing:-1px}}
@@ -16,7 +17,7 @@
 /* la ventana: se difumina por los dos lados, no corta de golpe */
 .tz-ven{position:relative;flex-shrink:0;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
-.tz-ri{position:relative;height:680px;width:max-content;display:flex;transform-origin:0 0;will-change:transform}
+.tz-ri{position:relative;height:680px;width:max-content;display:flex;transform-origin:0 0}
 .tz-l{position:absolute;top:339px;height:3px;border-radius:3px;background:#E3E8EF}
 .tz-l i{position:absolute;inset:0;border-radius:3px;background:var(--marca);clip-path:inset(0 calc((1 - var(--p,0)) * 100%) 0 0)}
 
@@ -68,7 +69,7 @@
 .tz_nube.tz_hecho .tz_main{border-radius:22px;padding:4px;background:#0E1220}
 .tz_nube.tz_hecho .tz_main img{border-radius:18px}
 /* al pasar: la nube se abre un poco; la pieza que tocas crece y se pone delante, sin enderezarse; su etiqueta va con ella */
-.tz-isla figure:hover .tz_nube .tz_p,.tz-isla figure:hover .tz_nube .tz_et{translate:var(--dx,0) var(--dy,0)}
+.tz-isla figure:hover .tz_nube:is(.tz_hoy,.tz_etiq) :is(.tz_p,.tz_et){translate:var(--dx,0) var(--dy,0)}
 .tz-isla figure:hover .tz_nube.tz_hoy .tz_p{filter:none}
 .tz_nube .tz_p:hover{scale:1.22;z-index:9!important;box-shadow:0 0 0 1px rgba(16,34,58,.06),0 4px 8px rgba(16,34,58,.1),0 30px 50px -20px rgba(16,34,58,.5)}
 .tz_nube .tz_p:hover + .tz_et{scale:1.22;z-index:21}
@@ -125,7 +126,7 @@
 .tz_pin.tz_tu s{width:30px;height:30px;background:#2E3820;display:grid;place-items:center;box-shadow:0 0 0 3px #fff,0 8px 16px -4px rgba(16,34,58,.55)}
 .tz_pin.tz_tu s img{width:17px;height:17px;rotate:45deg}
 .tz_pin.tz_tu em{background:#2E3820;color:#F5F0E6}
-.tz_pin.tz_tu::before{content:"";position:absolute;left:50%;bottom:-6px;width:260px;height:260px;margin:0 0 -130px -130px;border-radius:50%;background:rgba(58,91,255,.07);box-shadow:inset 0 0 0 2px rgba(58,91,255,.55);scale:calc(.15 + var(--t,0) * .85);opacity:calc(var(--t,0) * 2);pointer-events:none}
+.tz_i2::before{content:"";position:absolute;left:50%;top:58%;width:260px;height:260px;margin:-124px 0 0 -130px;border-radius:50%;background:rgba(58,91,255,.07);box-shadow:inset 0 0 0 2px rgba(58,91,255,.55);scale:calc(.15 + var(--t,0) * .85);opacity:calc(var(--t,0) * 2);pointer-events:none}
 .tz_i2-chip{position:absolute;left:14px;bottom:14px;z-index:4;display:flex;align-items:center;gap:8px;padding:7px 13px 7px 7px;border-radius:999px;background:#fff;font-size:13px;font-weight:600;color:var(--tinta);
   box-shadow:0 6px 18px -6px rgba(16,34,58,.4);opacity:0;translate:0 8px;transition:opacity .4s,translate .5s var(--e)}
 .tz_i2-chip.tz_ve{opacity:1;translate:0 0}
@@ -160,89 +161,73 @@
 .tz_i4 .tz_let b{display:block;font-size:24px;line-height:28px;font-weight:400}
 .tz_zod{font-family:'Zodiak',Georgia,serif}.tz_gen{font-family:'General Sans',var(--f)}
 
-/* ---------- 5 · el regalo: tiembla, salta la tapa, sale la luz y de dentro vuelan todas las piezas ---------- */
+/* ---------- 5 · la boca del paquete queda entre las piezas y la cara delantera ---------- */
 .tz-regalo figcaption .tz_n5{display:inline-grid;place-items:center;width:28px;height:28px;margin:0 10px 0 0;border-radius:50%;background:var(--noche);color:#fff;font-size:14px;vertical-align:2px}
-/* la caja: un objeto de verdad en 3D, blanco mate, con una cinta fina de la marca y el sello D */
-.tz_caja{position:absolute;left:50%;top:50%;width:0;height:0;z-index:30;pointer-events:none;perspective:1100px;--W:190px;--H:118px;--D:190px;--LH:30px}
-.tz_c3{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:translateY(34px) rotateX(-24deg) rotateY(-34deg)}
-.tz_cu3,.tz_ta3{position:absolute;left:0;top:0;transform-style:preserve-3d}
-.tz_cu3 i,.tz_ta3 i{position:absolute;display:block;backface-visibility:hidden}
-/* cuerpo */
-.tz_f.tz_fr,.tz_f.tz_ba{width:var(--W);height:var(--H);left:calc(var(--W) / -2);top:calc(var(--H) / -2)}
-.tz_f.tz_de,.tz_f.tz_iz{width:var(--D);height:var(--H);left:calc(var(--D) / -2);top:calc(var(--H) / -2)}
-.tz_f.tz_fo,.tz_f.tz_dentro{width:var(--W);height:var(--D);left:calc(var(--W) / -2);top:calc(var(--D) / -2)}
-.tz_f.tz_fr{transform:translateZ(calc(var(--D) / 2))}
-.tz_f.tz_ba{transform:rotateY(180deg) translateZ(calc(var(--D) / 2))}
-.tz_f.tz_de{transform:rotateY(90deg) translateZ(calc(var(--W) / 2))}
-.tz_f.tz_iz{transform:rotateY(-90deg) translateZ(calc(var(--W) / 2))}
-.tz_f.tz_fo{transform:rotateX(-90deg) translateZ(calc(var(--H) / 2));background:#D5DBE4}
-/* el interior: se ve al abrir, con la luz saliendo */
-.tz_f.tz_dentro{transform:rotateX(90deg) translateZ(calc(var(--H) / 2 - 2px));backface-visibility:visible!important;
-  background:radial-gradient(70% 70% at 50% 50%,#FFF6DA 0,#FFE3EE 45%,#E9EDFF 100%);opacity:0;transition:opacity .4s ease}
-.tz_f.tz_fr,.tz_f.tz_de,.tz_f.tz_ba,.tz_f.tz_iz{box-shadow:inset 0 0 0 1px rgba(16,34,58,.05)}
-/* el papel: monograma D de Plan Despegue repetido, en gris muy claro */
-.tz_f.tz_fr,.tz_f.tz_de,.tz_f.tz_iz,.tz_f.tz_ba,.tz_t.tz_fr,.tz_t.tz_de,.tz_t.tz_iz,.tz_t.tz_ba,.tz_t.tz_ar{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 112 112'%3E%3Cg fill='%23E4E8EF' fill-rule='evenodd'%3E%3Cpath transform='translate%284 4%29 scale%28.62%29' d='M12 8H34A24 24 0 0 1 34 56H12ZM22 18V46H34A14 14 0 0 0 34 18Z'/%3E%3Cpath transform='translate%2860 60%29 scale%28.62%29' d='M12 8H34A24 24 0 0 1 34 56H12ZM22 18V46H34A14 14 0 0 0 34 18Z'/%3E%3C/g%3E%3C/svg%3E"),var(--fondo);background-size:28px 28px,100% 100%}
-.tz_f.tz_fr{--fondo:linear-gradient(180deg,#FFFFFF,#F2F4F8)}.tz_f.tz_ba{--fondo:linear-gradient(#EEF1F5,#EEF1F5)}
-.tz_f.tz_de{--fondo:linear-gradient(180deg,#E7EBF1,#DCE1E9)}.tz_f.tz_iz{--fondo:linear-gradient(#E9EDF2,#E9EDF2)}
-.tz_t.tz_fr{--fondo:linear-gradient(180deg,#FFFFFF,#F4F6F9)}.tz_t.tz_ba{--fondo:linear-gradient(#F0F2F6,#F0F2F6)}
-.tz_t.tz_de{--fondo:linear-gradient(180deg,#EBEEF3,#E0E5EC)}.tz_t.tz_iz{--fondo:linear-gradient(#ECEFF3,#ECEFF3)}
-.tz_t.tz_ar{--fondo:radial-gradient(120% 90% at 30% 20%,#FFFFFF 0,#F6F8FB 60%,#EEF1F6 100%)}
-.tz_f.tz_de,.tz_t.tz_de{background-blend-mode:multiply}
-/* la firma, pequeña, en la cara de delante */
-.tz_f.tz_fr::after{content:"plandespegue.com";position:absolute;right:12px;bottom:9px;font:600 9px/1 var(--f);letter-spacing:.08em;color:#9AA6B6}
-/* cinta vertical en las caras */
-.tz_f.tz_fr::before,.tz_f.tz_de::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:16px;margin-left:-8px;background:linear-gradient(180deg,var(--azul),var(--rosa) 60%,var(--amar))}
-.tz_f.tz_de::before{filter:brightness(.88)}
-/* tapa */
-.tz_ta3{transform:translateY(calc(var(--H) / -2 - var(--LH) / 2 + 4px));transition:transform 1s cubic-bezier(.2,.75,.2,1)}
-.tz_t.tz_fr,.tz_t.tz_ba{width:calc(var(--W) + 10px);height:var(--LH);left:calc((var(--W) + 10px) / -2);top:calc(var(--LH) / -2)}
-.tz_t.tz_de,.tz_t.tz_iz{width:calc(var(--D) + 10px);height:var(--LH);left:calc((var(--D) + 10px) / -2);top:calc(var(--LH) / -2)}
-.tz_t.tz_ar{width:calc(var(--W) + 10px);height:calc(var(--D) + 10px);left:calc((var(--W) + 10px) / -2);top:calc((var(--D) + 10px) / -2)}
-.tz_t.tz_fr{transform:translateZ(calc(var(--D) / 2 + 5px))}
-.tz_t.tz_ba{transform:rotateY(180deg) translateZ(calc(var(--D) / 2 + 5px))}
-.tz_t.tz_de{transform:rotateY(90deg) translateZ(calc(var(--W) / 2 + 5px))}
-.tz_t.tz_iz{transform:rotateY(-90deg) translateZ(calc(var(--W) / 2 + 5px))}
-.tz_t.tz_ar{transform:rotateX(90deg) translateZ(calc(var(--LH) / 2));box-shadow:inset 0 0 0 1px rgba(16,34,58,.05)}
-.tz_t.tz_fr::before,.tz_t.tz_de::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:16px;margin-left:-8px;background:var(--azul)}
-.tz_t.tz_de::before{filter:brightness(.88)}
-/* cinta en cruz sobre la tapa y el sello D en el centro */
-.tz_t.tz_ar::before,.tz_t.tz_ar::after{content:"";position:absolute;background:var(--marca)}
-.tz_t.tz_ar::before{left:0;right:0;top:50%;height:16px;margin-top:-8px}
-.tz_t.tz_ar::after{top:0;bottom:0;left:50%;width:16px;margin-left:-8px;background:linear-gradient(180deg,var(--azul),var(--rosa) 60%,var(--amar))}
-.tz_sello-d{position:absolute;left:50%;top:50%;z-index:2;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#fff;display:grid;place-items:center;
-  box-shadow:0 0 0 1px rgba(16,34,58,.06),0 6px 14px -6px rgba(16,34,58,.35)}
-.tz_sello-d img{width:30px;height:30px}
-/* suelo y luz */
-.tz_caja .tz_suelo{position:absolute;left:-150px;top:70px;width:300px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(16,34,58,.28),rgba(16,34,58,0));filter:blur(4px);transition:opacity .6s ease}
-.tz_caja .tz_luz{position:absolute;left:-170px;top:-300px;width:340px;height:360px;opacity:0;
-  background:radial-gradient(50% 60% at 50% 78%,rgba(255,255,255,.95) 0,rgba(255,228,160,.55) 30%,rgba(255,46,136,.14) 55%,rgba(58,91,255,0) 75%);filter:blur(2px)}
-.tz_chispas{position:absolute;left:0;top:-20px}
-.tz_chispas i{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--c);box-shadow:0 0 10px 2px var(--c);opacity:0}
-/* estados, en orden (los pone el script) */
-.tz_caja .tz_c3w,.tz_caja .tz_suelo{opacity:0;transition:opacity .6s ease}
-.tz_caja .tz_c3{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.tz_c3w{position:absolute;left:0;top:0;width:0;height:0;perspective:1100px}
-.tz_caja.tz_vista .tz_c3w,.tz_caja.tz_vista .tz_suelo{opacity:1}
-.tz_caja:not(.tz_vista) .tz_c3{transform:translateY(64px) rotateX(-24deg) rotateY(-34deg)}
-.tz_caja.tz_asoma .tz_ta3{transform:translateY(calc(var(--H) / -2 - var(--LH) / 2 - 6px))}
-.tz_caja.tz_asoma .tz_f.tz_dentro{opacity:1}
-.tz_caja.tz_abre .tz_ta3{transform:translateY(calc(var(--H) / -2 - 190px)) translateZ(-70px) rotateX(-28deg) rotateZ(-6deg)}
-.tz_ta3 i{transition:opacity .5s ease .4s}
-.tz_caja.tz_abre .tz_ta3 i{opacity:0}
-.tz_caja.tz_abre .tz_luz{animation:luz3 1.6s ease-out forwards}
-@keyframes luz3{0%{opacity:0;scale:.6 .3;transform-origin:50% 80%}30%{opacity:1}100%{opacity:0;scale:1.15 1.2}}
-.tz_caja.tz_abre .tz_chispas i{animation:chispa 1.6s cubic-bezier(.2,.7,.3,1) forwards}
-@keyframes chispa{0%{opacity:0;translate:0 0;scale:.4}20%{opacity:1}100%{opacity:0;translate:var(--x) var(--y);scale:1}}
-.tz_caja.tz_baja .tz_c3w{opacity:0;transition:opacity .7s ease .1s}
-.tz_caja.tz_baja .tz_c3{transform:translateY(90px) rotateX(-24deg) rotateY(-34deg) scale(.92);transition:transform .9s cubic-bezier(.55,0,.75,.2)}
-.tz_caja.tz_baja .tz_suelo{opacity:0}
-/* las piezas: empiezan dentro de la caja (--fx/--fy, el script) y vuelan a su sitio, una detrás de otra */
-.tz-regalo .tz_nube .tz_p{transform:translate(var(--fx,0),var(--fy,0)) scale(.18);opacity:0;
-  transition:transform 1.15s cubic-bezier(.16,1,.3,1) var(--dl,0s),opacity .25s ease var(--dl,0s),translate .6s var(--e),scale .5s var(--e),filter .5s ease,box-shadow .5s var(--e)}
-.tz-regalo .tz_nube.tz_sale .tz_p{transform:none;opacity:1}
-.tz-regalo .tz_nube .tz_et{opacity:0;transition:opacity .4s ease var(--dl,0s),translate .6s var(--e),scale .5s var(--e)}
+.tz_caja{position:absolute;inset:0;pointer-events:none}
+.tz_caja img{display:block;width:100%;height:auto}
+.tz_salida{
+  position:absolute;inset:-150px -50px;
+  mask-image:linear-gradient(to bottom,#000 calc(50% + 152px),transparent calc(50% + 221px))
+}
+.tz_delante{z-index:3}
+.tz_fondo,.tz_frente,.tz_caja .tz_tapa{
+  position:absolute;left:50%;width:320px;max-width:none;top:calc(50% - 46px);
+  transform:translateX(-50%);transform-origin:50% 12%
+}
+.tz_fondo{filter:drop-shadow(0 22px 18px rgba(16,34,58,.15))}
+.tz_fondo::before{content:"";position:absolute;inset:83% 6% -4%;border-radius:50%;background:#10223a30;filter:blur(11px)}
+.tz_fondo img{position:relative}
+/* El borde interior del papel recorta la salida del móvil. */
+.tz_frente{z-index:3;clip-path:polygon(3% 26%,76% 28.5%,93% 8%,97% 8%,97% 100%,3% 100%)}
+.tz_frente::after{content:"plandespegue.com";position:absolute;right:25.5%;bottom:10%;color:#697389;font:600 7.5px/1 var(--f);rotate:1deg}
+.tz_sello-d{position:absolute;left:41.5%;top:61%;translate:-50% -50%;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(140deg,white 45%,#eef1fb);box-shadow:0 2px 3px #10223a24,0 6px 12px -5px #10223a55;rotate:1deg}
+.tz_sello-d img{width:37px}
+.tz_caja .tz_tapa{top:calc(50% - 137px);width:330px;z-index:4;filter:drop-shadow(0 5px 4px #10223a30);transform-origin:42% 85%}
+/* La tapa primero cede y luego describe un arco. La base sigue opaca mientras oculta las piezas. */
+.tz_vista .tz_tapa{animation:tz-destapa 1.54s ease-in-out both}
+@keyframes tz-destapa{
+  0%,42%{transform:translateX(-50%)}
+  54%{transform:translate(-50%,-10px) rotate(-2.5deg)}
+  60%{transform:translate(-50%,-6px) rotate(-1deg);animation-timing-function:cubic-bezier(.16,.66,.28,1)}
+  80%{opacity:1;transform:translate(-59%,-127px) rotate(-12deg) scale(.93);animation-timing-function:ease-out}
+  100%{opacity:0;transform:translate(-82%,-121px) rotate(-23deg) scale(.62)}
+}
+.tz_luz{position:absolute;inset:-16% -12% 27%;opacity:0;
+  background:radial-gradient(closest-side at 50% 77%,#fff 14%,#fff1c8cc 34%,#ffb1d664 63%,transparent)}
+.tz_vista .tz_luz{animation:tz-luz 1.34s .72s ease-out both}
+@keyframes tz-luz{0%{opacity:0;scale:.7}40%{opacity:1}100%{opacity:0;scale:1.24}}
+.tz_vista :is(.tz_frente,.tz_fondo){animation:tz-retira .73s 1.59s ease-in both}
+@keyframes tz-retira{
+  0%{transform:translateX(-50%)}
+  19%{transform:translate(-50%,-5px);animation-timing-function:cubic-bezier(.42,0,.62,1)}
+  100%{transform:translate(-50%,267px) scale(.72)}
+}
+.tz-regalo .tz_nube{z-index:2;pointer-events:none}
+.tz-regalo .tz_nube.tz_etiq{pointer-events:auto}
+.tz-regalo .tz_nube .tz_p{opacity:0}
+.tz-regalo .tz_nube.tz_sale .tz_p{animation:tz-extrae 1.19s var(--salida) both}
+.tz-regalo .tz_nube.tz_sale .tz_main{animation-duration:1.4s}
+.tz-regalo .tz_nube .tz_p:nth-of-type(n+4){--altura:9px;--avance:.56}
+@keyframes tz-extrae{
+  0%{transform:translate(var(--fx),calc(var(--fy) + 32px)) scale(.16);opacity:0;animation-timing-function:cubic-bezier(.2,.68,.26,1)}
+  10%{opacity:1}
+  44%{transform:translate(calc(var(--fx) * var(--avance,.4)),calc(var(--fy) - var(--altura,45px))) scale(.57);animation-timing-function:cubic-bezier(.44,0,.16,1.08)}
+  100%{transform:none;opacity:1}
+}
+.tz-regalo .tz_nube .tz_et{opacity:0;pointer-events:none;transition:opacity .4s ease var(--dl),translate .6s var(--e),scale .5s var(--e)}
 .tz-regalo .tz_nube.tz_etiq .tz_et{opacity:1}
-@media (prefers-reduced-motion:reduce){.tz_caja{display:none}.tz-regalo .tz_nube .tz_p{transform:none;opacity:1}.tz-regalo .tz_nube .tz_et{opacity:1}}
+/* La lámina enseña primero el logotipo y después los colores, las letras y la fachada. */
+.tz_nube .tz_marca{border:3px solid #fff;padding:0}
+.tz_nube .tz_marca img{height:auto;border-radius:0}
+.tz_act .tz_etiq .tz_marca img{animation:tz-lamina 10s ease-in-out infinite}
+.tz_marca:hover img{animation-play-state:paused}
+@keyframes tz-lamina{0%,12%,92%,100%{transform:translateY(0)}45%,60%{transform:translateY(calc(126px - 100%))}}
+@media (prefers-reduced-motion:reduce){
+  .tz_caja{display:none}
+  .tz-regalo .tz_nube.tz_sale .tz_p{animation:none;transform:none;opacity:1}
+  .tz-regalo .tz_nube .tz_et{opacity:1}
+}
 
 /* ---------- 6 · tú decides: la línea se abre en dos y cada rama acaba en lo que pasa ---------- */
 .tz-fin svg.tz_ram{position:absolute;left:0;top:0;width:760px;height:680px;overflow:visible}
@@ -250,8 +235,8 @@
 .tz_ram .tz_si{stroke:url(#gr-si);stroke-dasharray:var(--len-tz_si);stroke-dashoffset:calc(var(--len-tz_si) * (1 - var(--b,0)))}
 .tz_ram .tz_no{stroke:#C9D2DE;stroke-dasharray:var(--len-tz_no);stroke-dashoffset:calc(var(--len-tz_no) * (1 - var(--b,0)))}
 .tz_ram .tz_gota{offset-rotate:0deg;offset-distance:calc(var(--b,0) * 100%);opacity:calc(1 - var(--b,0) * var(--b,0) * var(--b,0))}
-.tz_ram .tz_gota.tz_si{offset-path:path("M122 340 C 210 340, 200 170, 300 170");fill:#FF2E88;filter:drop-shadow(0 0 6px rgba(255,46,136,.8))}
-.tz_ram .tz_gota.tz_no{offset-path:path("M122 340 C 210 340, 200 510, 300 510");fill:#AEB8C6}
+.tz_ram .tz_gota.tz_si{fill:#FF2E88;filter:drop-shadow(0 0 6px rgba(255,46,136,.8))}
+.tz_ram .tz_gota.tz_no{fill:#AEB8C6}
 .tz-fin .tz-n{left:90px;background:#fff;color:#9AA6B6}
 .tz-fin.tz_on .tz-n{background:var(--noche);color:#fff;box-shadow:0 0 0 10px rgba(14,18,32,.08),0 14px 30px -10px rgba(14,18,32,.6)}
 .tz-fin .tz-n svg{width:28px;height:28px}
@@ -260,8 +245,8 @@
 .tz_sal{position:absolute;left:300px;width:420px;display:flex;align-items:center;gap:18px;padding:16px;border-radius:20px;background:#fff;
   box-shadow:0 0 0 1px rgba(16,34,58,.07),0 24px 48px -26px rgba(16,34,58,.45);
   opacity:0;translate:-18px 0;scale:.96;transition:opacity .5s,translate .7s var(--e),scale .7s var(--e)}
-.tz_sal.tz_ve{opacity:1;translate:0 0;scale:1}
-.tz_sal.tz_si{top:78px}
+.tz_act .tz_sal.tz_ve{opacity:1;translate:0 0;scale:1}
+.tz_sal.tz_si{top:66px}
 .tz_sal.tz_no{top:430px;background:#F7F8FA;box-shadow:inset 0 0 0 1.5px #E3E8EF}
 .tz_sal figure{position:relative;margin:0;width:112px;height:150px;flex:none;border-radius:14px}
 .tz_sal figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:14px;box-shadow:0 0 0 1px rgba(16,34,58,.08)}
@@ -278,10 +263,9 @@
 .tz_sal.tz_no figure img{filter:grayscale(1) blur(calc(var(--d,0) * 6px));opacity:calc(.85 - var(--d,0) * .85);scale:calc(1 - var(--d,0) * .08)}
 .tz_sal.tz_no b{color:#5F6B7A}
 
-/* aviso de «sigue bajando»: abajo en el centro; se va en el último paso */
+/* «Sigue bajando» acompaña a toda la tira, incluida la decisión. */
 .tz-baja{position:absolute;left:50%;bottom:clamp(14px,3.5vh,32px);translate:-50% 0;z-index:5;display:grid;justify-items:center;gap:6px;
   font-size:12.5px;font-weight:500;letter-spacing:.04em;color:var(--suave);transition:opacity .5s ease,translate .5s ease;pointer-events:none}
-.tz-baja.tz_fuera{opacity:0;translate:-50% 8px}
 .tz-baja .tz_raton{width:22px;height:34px;border-radius:12px;box-shadow:inset 0 0 0 2px #B9C3D0;position:relative}
 .tz-baja .tz_raton::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--azul);animation:rueda 1.6s ease-in-out infinite}
 @keyframes rueda{0%{opacity:0;translate:0 -2px}30%{opacity:1}80%{opacity:0;translate:0 9px}100%{opacity:0}}
@@ -290,16 +274,18 @@
 @media (hover:none){.tz-baja .tz_raton{display:none}.tz-baja .tz_flecha{display:block}}
 @media (prefers-reduced-motion:reduce){.tz-baja .tz_raton::after,.tz-baja .tz_flecha{animation:none}}
 /* móvil: la bifurcación, más compacta para que quepa entera */
-@media (max-width:640px){
-  .tz_sal{left:236px;width:300px;gap:12px;padding:12px;box-sizing:border-box}
+@media (max-width:1119px){
+  .tz_sal{left:194px;width:326px;gap:16px;padding:14px;box-sizing:border-box}
   .tz_sal figure{width:84px;height:112px}
-  .tz_sal b{font-size:24px;line-height:28px}.tz_sal small{font-size:14px;line-height:19px}
-  .tz_sal.tz_si{top:110px}.tz_sal.tz_no{top:450px}
-  .tz-fin .tz-txt.tz_dec{left:0;width:180px}
-  .tz_sello{width:54px;height:54px;font-size:10px}
+  .tz_sal b{font-size:25px;line-height:29px}.tz_sal small{font-size:17px;line-height:21px}
+  .tz_sal.tz_si{top:75px}
+  .tz_sal.tz_no{top:420px}
+  .tz-fin .tz-txt.tz_dec{left:0;width:178px}
+  .tz_dec b{font-size:26px}
+  .tz-fin .tz_dec small{font-size:17px}
+  .tz-ven{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+  .tz_sello{width:50px;height:50px;right:-5px;bottom:-6px;font-size:10px}
 }
-/* móvil: la misma tira, un paso por pantalla, difuminado más corto */
-@media (max-width:640px){.tz-ven{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}}
 @media (prefers-reduced-motion:reduce){.tz_nube .tz_p,.tz_nube .tz_et,.tz-n,.tz-txt{transition:none}}
 
 .tz_osm{position:absolute;right:8px;bottom:6px;z-index:3;font:500 9px/1 var(--f);color:#8A8B7C;background:rgba(251,248,242,.8);padding:2px 5px;border-radius:4px}
@@ -311,7 +297,7 @@
 .tz_sal .tz_pack .tz_k2{right:-4px;top:30px;width:66px;height:50px;rotate:8deg}
 .tz_sal .tz_pack .tz_k3{left:50%;top:22px;width:56px;height:112px;margin-left:-28px;border-radius:11px;box-shadow:0 0 0 3px #10223A,0 14px 22px -10px rgba(16,34,58,.6)}
 .tz_sal.tz_no .tz_pack{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(16,34,58,.035) 6px 12px);box-shadow:inset 0 0 0 1.5px #D5DCE6}
-@media (max-width:640px){
+@media (max-width:1119px){
   .tz_sal .tz_pack .tz_k1{width:48px;height:68px;top:10px}
   .tz_sal .tz_pack .tz_k2{width:50px;height:38px;top:24px}
   .tz_sal .tz_pack .tz_k3{width:42px;height:84px;margin-left:-21px;top:16px;border-radius:9px;box-shadow:0 0 0 2.5px #10223A,0 10px 18px -8px rgba(16,34,58,.6)}
@@ -319,7 +305,7 @@
 
 /* el paso que se va y el que llega se funden con un leve desenfoque: se lee como un solo cambio, no como dos tarjetas */
 .tz-ilu,.tz-isla figure{filter:blur(6px);transition:opacity .5s ease,scale .7s var(--e),translate .7s var(--e),filter .5s ease}
-.tz_act .tz-ilu,.tz_act figure{filter:blur(0)}
+.tz_act .tz-ilu,.tz_act figure{filter:none}
 @media (prefers-reduced-motion:reduce){.tz-ilu,.tz-isla figure{filter:none}}
 
 /* ---------- 15-dic: título dentro de la parte fija; números que se pulsan; el siguiente llama ---------- */
@@ -343,45 +329,95 @@
 @keyframes tz-llama{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c,var(--tinta)) 38%,transparent)}45%,100%{box-shadow:0 0 0 16px color-mix(in srgb,var(--c,var(--tinta)) 0%,transparent)}}
 @media (prefers-reduced-motion:reduce){.tz_sig .tz-n::after{animation:none}}
 
-/* ---------- paso 2 · tus clientes y tu competencia (15-dic) ----------
-   La gente aparece con el móvil, teclea lo que busca, el bocadillo se convierte en la peluquería que encuentra
-   y camina hasta ella dejando huellas. Donde se busca queda un brillo: el mapa va dibujando dónde está la demanda. */
-.tz_gente{position:absolute;inset:0;z-index:3;pointer-events:none}
-.tz_brillo{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--h) 24%,transparent),transparent);pointer-events:none}
-.tz_huella{position:absolute;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--h);opacity:.75}
-.tz_per{position:absolute;width:0;height:0}
-/* la persona es el punto de ubicación de los mapas: punto de su color con borde blanco, halo mientras busca y haz hacia donde va */
-.tz_punto{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--h);box-shadow:0 0 0 3px #fff,0 3px 8px -1px rgba(16,34,58,.45);z-index:2}
-.tz_halo{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:color-mix(in srgb,var(--h) 30%,transparent);opacity:0}
-.tz_per.tz_busca .tz_halo{animation:tz-halo 1.6s ease-out infinite}
-@keyframes tz-halo{0%{opacity:.9;scale:1}100%{opacity:0;scale:3.4}}
-.tz_cono{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;opacity:0;transition:opacity .35s ease;rotate:var(--rumbo,0deg);
-  background:conic-gradient(from -32deg,color-mix(in srgb,var(--h) 42%,transparent),color-mix(in srgb,var(--h) 0%,transparent) 64deg,transparent 0);
-  -webkit-mask:radial-gradient(closest-side,#000 30%,transparent 100%);mask:radial-gradient(closest-side,#000 30%,transparent 100%)}
-.tz_per.tz_anda .tz_cono{opacity:1}
-.tz_bo{position:absolute;left:0;bottom:16px;display:grid;padding:6px 11px 6px 9px;border-radius:12px;white-space:nowrap;
-  background:#fff;color:var(--tinta);font:600 11px/15px var(--f);box-shadow:0 6px 18px -6px rgba(16,34,58,.42),0 0 0 1px rgba(16,34,58,.05);
-  translate:var(--bx,-50%) 0;transform-origin:var(--cola,50%) 100%}
-.tz_bo::after{content:"";position:absolute;left:var(--cola,50%);top:100%;width:9px;height:9px;margin:-5px 0 0 -4.5px;background:#fff;rotate:45deg;border-radius:0 0 2px 0}
-.tz_bo.tz_abajo{bottom:auto;top:16px;transform-origin:var(--cola,50%) 0}
-.tz_bo.tz_abajo::after{top:auto;bottom:100%;margin:0 0 -5px -4.5px;border-radius:2px 0 0 0}
-.tz_bo > span{grid-area:1/1;display:flex;align-items:center;gap:6px;transition:opacity .22s ease,filter .22s ease,translate .3s cubic-bezier(.22,1,.36,1)}
-.tz_bo svg{width:11px;height:11px;flex:none}
-.tz_bo .tz_q svg{color:var(--azul)}
-.tz_bo .tz_car{display:inline-block;width:1.5px;height:12px;margin-left:1px;background:var(--azul);animation:tz-car .9s steps(1) infinite}
-@keyframes tz-car{50%{opacity:0}}
-.tz_bo .tz_r{opacity:0;filter:blur(3px);translate:0 4px}
-.tz_bo .tz_r svg{color:#5F6B7A}
-.tz_bo .tz_r.tz_tuyo svg{color:#2E3820}
+/* Paso 2. Figuras de Negocio Local con el móvil orientado hacia el centro del mapa. */
+.tz_gente,.tz_busqueda{position:absolute;inset:0;pointer-events:none}
+.tz_gente{z-index:3}
+.tz_per{position:absolute;width:0;height:0;will-change:transform,opacity}
+.tz_retrato{
+  position:absolute;bottom:-6px;left:-49px;width:98px;height:98px;
+  background:url(img/proceso/clientes.webp) no-repeat;background-size:300% 200%;
+  filter:drop-shadow(0 1px 1px #10223a26) drop-shadow(0 4px 4px #10223a30);
+  transform-origin:50% 92%;animation:tz-entra .52s cubic-bezier(.22,.8,.24,1) both,tz-respira 2.15s ease-in-out
+}
+.tz_izquierda .tz_retrato{scale:-1 1}
+@keyframes tz-entra{from{transform:translate(24px,6px) scale(.8);opacity:0}to{transform:none;opacity:1}}
+@keyframes tz-respira{50%{translate:0 -3px}}
+@keyframes tz-aparece{from{opacity:0;transform:translateY(6px) scale(.72)}}
+.tz_bo{position:absolute;right:39px;bottom:10px;display:grid;align-items:center;padding:8px 14px;border-radius:15px;white-space:nowrap;
+  background:#fff;color:var(--tinta);font:550 14px/19px var(--f);box-shadow:0 5px 16px -6px #10223a5c,0 0 0 1px #10223a0a;
+  transform-origin:right center;animation:tz-aparece .32s var(--e) .12s both;transition:opacity .3s,translate .35s var(--e)}
+.tz_bo::after{content:"";position:absolute;left:100%;top:50%;width:10px;height:10px;margin:-5px 0 0 -6px;background:#fff;rotate:45deg;border-radius:2px}
+.tz_izquierda .tz_bo{left:39px;right:auto;transform-origin:left center}
+.tz_izquierda .tz_bo::after{left:0;margin-left:-4px}
+.tz_bo > span{grid-area:1/1;display:flex;align-items:center;gap:7px;transition:opacity .22s ease,translate .3s var(--e)}
+.tz_bo svg{width:15px;height:15px;flex:none;color:var(--h)}
+.tz_bo .tz_txt{position:relative}
+@media (prefers-reduced-motion:no-preference){
+  .tz_bo .tz_txt::after{
+    content:"";position:absolute;inset:0 -2px 0 0;background:#fff;border-left:1.5px solid var(--h);
+    animation:tz-escribe .75s .17s cubic-bezier(.26,.26,.4,1) both
+  }
+  .tz_bo .tz_txt{overflow:hidden;padding-right:2px}
+}
+@keyframes tz-escribe{from{transform:translateX(0)}to{transform:translateX(calc(100% - 4px))}}
+.tz_bo .tz_r{opacity:0;translate:0 4px;justify-content:center}
 .tz_bo .tz_r em{font-style:normal;color:#E6A700}
-.tz_bo.tz_res .tz_q{opacity:0;filter:blur(3px);translate:0 -4px}
-.tz_bo.tz_res .tz_r{opacity:1;filter:blur(0);translate:0 0}
-.tz_mas{position:absolute;margin:0;translate:-50% -100%;font:700 12px/1 var(--f);color:var(--m);text-shadow:0 1px 0 #fff,0 0 6px #fff;pointer-events:none}
-/* la chincheta a la que llega alguien da un bote y suelta una onda */
-.tz_pin.tz_llega s{animation:tz-llega .7s cubic-bezier(.34,1.56,.64,1)}
-@keyframes tz-llega{40%{scale:1.4}}
-.tz_pin.tz_llega::after{content:"";position:absolute;left:50%;bottom:2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;pointer-events:none;animation:tz-onda .9s ease-out forwards}
-@keyframes tz-onda{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--m,#3A5BFF) 55%,transparent)}to{box-shadow:0 0 0 22px color-mix(in srgb,var(--m,#3A5BFF) 0%,transparent)}}
+.tz_res .tz_q{opacity:0;translate:0 -4px}
+.tz_res .tz_r{opacity:1;translate:0 0;transition-delay:.12s}
+.tz_camino .tz_bo{opacity:0;translate:0 -5px;transition-duration:.16s}
+.tz_pin.tz_llega{z-index:4}
+.tz_pin.tz_llega s{animation:tz-llega .65s ease}
+@keyframes tz-llega{35%{scale:1.22}}
+.tz_pin.tz_llega::after{
+  content:"";position:absolute;bottom:0;left:50%;margin-left:-6px;width:12px;height:12px;border-radius:50%;
+  animation:tz-onda .78s ease-out
+}
+@keyframes tz-onda{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--m) 58%,transparent)}to{box-shadow:0 0 0 20px transparent}}
+.tz_pin.tz_llega em{box-shadow:0 0 0 2px var(--m),0 4px 10px #10223a24}
+/* El euro sale de la punta, gira hacia el lector y queda junto al pin, sin cubrir la valoración. */
+.tz_moneda{
+  --lado:1;position:absolute;left:50%;bottom:0;margin-left:-17px;width:34px;height:34px;
+  display:grid;place-items:center;border:2px solid #fff3bb;border-radius:50%;
+  font:700 22px/1 var(--f);color:#804308;text-shadow:0 1px #fff4bf;
+  background:linear-gradient(145deg,#fff1a7 5%,#ffd64b 40%,#ffb317 90%);
+  box-shadow:inset 0 0 0 2px #e99612,inset 0 3px 4px #fff9ce,0 2px #cc790c,0 5px 10px #68420344;
+  opacity:0
+}
+.tz_pin:not(.tz_tu) .tz_moneda{bottom:-12px}
+.tz_tu .tz_moneda{--lado:-1}
+.tz_llega .tz_moneda{animation:tz-ingreso 1.06s ease-out both}
+@keyframes tz-ingreso{
+  0%{transform:translateY(12px) scale(.24) rotateY(-100deg)}
+  15%{opacity:1}
+  36%{transform:translate(calc(44px * var(--lado)),-6px) scale(1.09) rotateY(12deg) rotate(7deg)}
+  56%,78%{transform:translate(calc(46px * var(--lado)),4px);opacity:1}
+  100%{transform:translate(calc(46px * var(--lado)),-5px) scale(.82);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .tz_retrato,.tz_bo{animation:none}
+  .tz_i2 .tz_tu em{box-shadow:0 0 0 2px var(--azul)}
+}
+@media (max-width:899px){
+  .tz_i1-bus,.tz_i1-res b{font-size:17px}
+  .tz_i1-res li{font-size:15px;line-height:18px}
+  .tz_i4 .tz_pal span,.tz_i4 .tz_let span{font-size:13px;line-height:16px}
+  .tz_i4 .tz_let b{margin-bottom:3px}
+  .tz_i4 .tz_pal small{font-size:11.5px}
+  .tz-tit{margin-inline:12px;font-size:clamp(23px,7.45vw,30px);line-height:1.17}
+  .tz-txt small{font-size:20px;line-height:26px}
+  .tz-isla figcaption{left:45px;right:45px;font-size:25px;line-height:31px}
+  .tz-isla figcaption small{font-size:19px;line-height:25px;text-wrap:balance}
+  .tz_pin em{font-size:13.5px;line-height:17px}
+  .tz_bo{font-size:16px;line-height:20px}
+  .tz_i2-chip{font-size:15px;line-height:20px}
+  .tz_osm{font-size:11px}
+}
+@media (max-height:800px){
+  .tz-baja{display:flex;bottom:15px}
+  .tz-baja .tz_raton{display:none}
+  .tz-baja .tz_flecha{display:block}
+  .tz-tit{font-size:min(7vw,5.4vh,42px);line-height:1.1}
+}
 
 /* paso 5 · la web nueva está viva: en el móvil se recorre sola (el mismo vídeo de «Qué incluye»), frente a la web parada del principio */
 .tz_nube .tz_main .tz_vive{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:cover;object-position:top;border-radius:18px;opacity:0;transition:opacity .5s ease}

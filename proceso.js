@@ -1,12 +1,14 @@
 /* Bloque «Tú no haces nada»: la tira lateral, sus paradas y la animación de cada paso */
 /* regalo: cada pieza sabe dónde está la boca de la caja (en px de la nube) y su turno para salir */
 document.querySelectorAll('.tz-regalo .tz_nube').forEach(function (nb) {
-  var bx = nb.offsetWidth / 2, by = nb.offsetHeight / 2 - 30 / 1.55, ps = [].slice.call(nb.querySelectorAll('.tz_p')), orden = [2, 0, 1, 3, 4];
-  ps.forEach(function (p, i) {
-    p.style.setProperty('--fx', (bx - p.offsetLeft - p.offsetWidth / 2).toFixed(0) + 'px');
-    p.style.setProperty('--fy', (by - p.offsetTop - p.offsetHeight / 2).toFixed(0) + 'px');
-    var d = (orden.indexOf(i) * .09).toFixed(2) + 's'; p.style.setProperty('--dl', d);
-    var e = p.nextElementSibling; if (e && e.classList.contains('tz_et')) e.style.setProperty('--dl', d);
+  var bx = nb.offsetWidth / 2, by = nb.offsetHeight / 2;
+  var salidas = [1.34, 1.41, 1.22, 1.54, 1.62];
+  nb.querySelectorAll('.tz_p').forEach(function (p, i) {
+    p.style.setProperty('--fx', (bx - p.offsetLeft - p.offsetWidth / 2) + 'px');
+    p.style.setProperty('--fy', (by - p.offsetTop - p.offsetHeight / 2) + 'px');
+    p.style.setProperty('--salida', salidas[i] + 's');
+    var etiqueta = p.nextElementSibling;
+    if (etiqueta) etiqueta.style.setProperty('--dl', ((salidas[i] - salidas[2]) / 2).toFixed(2) + 's');
   });
 });
 /* etiquetas: crecen desde el centro de su pieza, para ir con ella */
@@ -23,9 +25,20 @@ document.querySelectorAll('.tz_nube .tz_p').forEach(function (p) {
   var cl = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; }, suave = function (v) { return v * v * v * (v * (v * 6 - 15) + 10); };
   var llamaT = 0, act = -1, xVa = null, tween = null, anis = {};
   function ease(v) { return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; }
-  /* ramas del final: su largo real, para dibujarlas poco a poco */
+  /* Las ramas llegan al centro de cada tarjeta, aunque el texto cambie de línea en móvil. */
   var fin = ri.querySelector('.tz-fin');
-  ri.querySelectorAll('.tz_ram path').forEach(function (p) { fin.style.setProperty('--len-' + p.getAttribute('class'), p.getTotalLength().toFixed(1)); });
+  function mideRamas() {
+    fin.querySelectorAll('.tz_ram path').forEach(function (rama) {
+      var clase = rama.getAttribute('class');
+      var tarjeta = fin.querySelector('.tz_sal.' + clase);
+      var x = tarjeta.offsetLeft, y = tarjeta.offsetTop + tarjeta.offsetHeight / 2;
+      var codo = x - 122 < 100 ? x - 4 : (122 + x) / 2;
+      var curva = 'M122 340 C' + codo + ' 340 ' + codo + ' ' + y + ' ' + x + ' ' + y;
+      rama.setAttribute('d', curva);
+      fin.querySelector('.tz_gota.' + clase).style.offsetPath = 'path("' + curva + '")';
+      fin.style.setProperty('--len-' + clase, rama.getTotalLength().toFixed(1));
+    });
+  }
 
   var tit = document.getElementById('tz-tit'), ult = its.length - 1, paso = 1;
   /* la altura de scroll en la que cada paso queda centrado (con la tira ya fija bajo la cabecera) */
@@ -34,27 +47,30 @@ document.querySelectorAll('.tz_nube .tz_p').forEach(function (p) {
   function mide() {
     var cabEl = document.querySelector('.cab'); cab = cabEl ? cabEl.offsetHeight : 0;   /* la cabecera fija de la web: la tira empieza debajo */
     sec.parentNode.style.setProperty('--tz-cab', cab + 'px');
-    var alto = innerHeight - cab - 130;   /* deja sitio abajo para el aviso de «Sigue bajando» */
-    k = Math.max(.45, Math.min(1.25, alto / 680, innerWidth / 580));
+    /* Reservamos el hueco real del aviso y del pie más largo, también cuando ocupa dos líneas. */
+    var hueco = document.getElementById('tz-baja').offsetTop - 18;
+    var gap = innerHeight < 600 ? 12 : innerWidth < 900 ? 28 : 38;
+    var th = tit.offsetHeight;
+    var altoPie = Math.max.apply(null, [].map.call(ri.querySelectorAll('figcaption'), function (pie) {
+      return pie.offsetTop + pie.offsetHeight;
+    }));
+    var borde = 340 - 300 * 1.55 / 2;  /* parte superior de la nube en el lienzo */
+    var libre = hueco - th - gap;
+    k = Math.max(.32, Math.min(1.25, innerWidth / 540, (libre - 20) / (altoPie - borde), (hueco - 16) / 520));
+    var titTop = Math.max(8, (libre - (altoPie - borde) * k) / 2);
+    var mt = titTop + th + gap - borde * k;
     ven.style.height = (680 * k) + 'px';
-    /* la tira va siempre centrada en el hueco bajo la cabecera (sin saltos al pasar de paso);
-       el título se acerca subiendo el bloque, para quedar a la misma distancia de la nube que en el resto de la web (52 px; 28 en móvil) */
-    /* lo que se ve de cada paso ocupa del 27 al ~510 del lienzo (el pie del regalo baja algo más) (no el lienzo entero): eso es lo que se centra, dejando abajo sitio para «Sigue bajando» */
-    var mt = Math.max(16 - 27 * k, (innerHeight - cab - 80) / 2 - 268 * k);
-    /* el título va dentro de la parte fija, encima de la nube y a la distancia de siempre (52 px; 28 en móvil):
-       se queda quieto con ella y se va con ella al pasar al paso 1 */
-    var gap = innerWidth < 900 ? 28 : 52, th = tit.offsetHeight, nubeTop = mt + (340 - 465 / 2) * k;
-    if (nubeTop < th + gap + 12) { mt += th + gap + 12 - nubeTop; nubeTop = th + gap + 12; }
     ven.style.marginTop = mt.toFixed(1) + 'px';
-    var titTop = nubeTop - gap - th;
     tit.style.top = titTop.toFixed(1) + 'px';
-    sec.style.marginTop = (-titTop).toFixed(1) + 'px';   /* el título empieza donde empezaría en el flujo normal */
-    bajo = 0;
+    sec.style.marginTop = -Math.min(titTop, parseFloat(getComputedStyle(sec.parentNode).paddingTop)) + 'px';
+    /* Al retirarse el título, centramos el conjunto de ilustración, número y texto. */
+    bajo = hueco / 2 - 285 * k - mt;
     var pad = innerWidth / k / 2;   /* margen para que la primera y la última pieza puedan quedar centradas */
     ri.style.paddingLeft = (pad - its[0].offsetWidth / 2) + 'px';
     ri.style.paddingRight = (pad - its[its.length - 1].offsetWidth / 2) + 'px';
     paradas = its.map(function (el) { return (el.offsetLeft + el.offsetWidth / 2) * k - innerWidth / 2; });
     /* la última pieza (la bifurcación) */
+    mideRamas();
     var z0 = its[its.length - 1], der = 0;
     z0.querySelectorAll('.tz_sal').forEach(function (s) { der = Math.max(der, s.offsetLeft + s.offsetWidth); });
     var xc = paradas[paradas.length - 1], xi = z0.offsetLeft * k - 12, xd = (z0.offsetLeft + der + 14) * k - innerWidth;
@@ -65,7 +81,24 @@ document.querySelectorAll('.tz_nube .tz_p').forEach(function (p) {
     rec = innerHeight * .6 * (paradas.length - 1);   /* cada paso, algo más de media pantalla de scroll */
     lead = 0; paso = rec / ult;
     sec.style.height = (innerHeight + rec + innerHeight * .15) + 'px';
-    if (act >= 0) coloca(paradas[act], act === 0 ? 0 : bajo); pide();
+    if (act >= 0) {
+      if (tween) {
+        cancelAnimationFrame(tween);
+        tween = null;
+        its[act].classList.add('tz_act', 'tz_on');
+        if (act === 0) tit.classList.remove('tz_ido');
+        arranca(its[act]);
+      }
+      coloca(paradas[act], posicionY(act));
+    }
+    pide();
+  }
+
+  function posicionY(i) {
+    if (i === 0) return 0;
+    /* El regalo y la bifurcación llegan más abajo que las tarjetas numeradas. */
+    if (i === ult) return bajo - 55 * k;
+    return i === 5 ? bajo - 88 * k : bajo;
   }
 
   /* el scroll solo elige en qué paso estás; la tira viaja hasta él con su propio tiempo (suave, sin tirones) */
@@ -89,9 +122,8 @@ document.querySelectorAll('.tz_nube .tz_p').forEach(function (p) {
     its.forEach(function (el, j) { el.classList.toggle('tz_va', j === i); });   /* el nudo de una isla se aparta en cuanto vas hacia ella */   /* el título se va a la vez que la nube de «Lo que hay en internet» */
     clearTimeout(llamaT); its.forEach(function (el) { el.classList.remove('tz_sig'); });
     if (i < ult) llamaT = setTimeout(function () { its[i + 1].classList.add('tz_sig'); }, 1800);   /* y el siguiente número te llama, muy suave */
-    document.getElementById('tz-baja').classList.toggle('tz_fuera', i >= its.length - 2);
     its.forEach(function (el, j) { if (j !== i) { el.classList.remove('tz_act'); el.classList.toggle('tz_on', j < i); para(el); } });   /* los pasos ya hechos se quedan encendidos */
-    var de = xVa === null ? paradas[i] : xVa, a = paradas[i], t0 = performance.now(), dyDe = yVa2, dyA = i === 0 ? 0 : bajo,
+    var de = xVa === null ? paradas[i] : xVa, a = paradas[i], t0 = performance.now(), dyDe = yVa2, dyA = posicionY(i),
         dur = quieto ? 0 : Math.min(1500, 850 + 220 * (Math.abs(i - (antes < 0 ? i : antes)) - 1));
     if (tween) cancelAnimationFrame(tween);
     (function paso(ahora) {
@@ -102,100 +134,101 @@ document.querySelectorAll('.tz_nube .tz_p').forEach(function (p) {
     })(t0);
   }
 
-  /* ===== paso 2 · tus clientes y tu competencia =====
-     Cada persona aparece con el móvil y teclea lo que busca (búsquedas reales del estudio de Peine de Olivo,
-     más una dicha como la diría alguien). El bocadillo se convierte en la peluquería que encuentra y camina hasta ella
-     dejando huellas: unas veces eres tú y otras la competencia. Donde se busca queda un brillo (dónde está la demanda).
-     Como mucho, dos personas a la vez. */
+  /* Paso 2. El resultado de la búsqueda y la llegada se leen de la misma chincheta. */
   var gente = (function () {
-    var ROPA = { rosa: '#FF2E88', azul: '#3A5BFF', agua: '#1FB5A4', amar: '#F2B100', oliva: '#2E3820' };
     var LUPA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
     var PUNTO = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
-    /* a qué peluquería llega cada una: 0 = tú, 1 = San Marcos, 2 = Linarejos (las que tienen nombre en el mapa) */
-    var SITIO = [{ n: 'Peine de Olivo', e: '4,8' }, { n: 'San Marcos', e: '4,9' }, { n: 'Linarejos', e: '4,8' }];
+    /* Una fila por figura, de izquierda a derecha en clientes.webp. */
     var GUION = [
-      { x: 86, y: 54, q: 'peluquería cerca de mí', va: 1, ropa: 'rosa', piel: 0, pelo: 0, largo: 1 },
-      { x: 60, y: 88, q: 'me quiero cortar la barba', va: 0, ropa: 'azul', piel: 2, pelo: 2, barba: 1 },
-      { x: 34, y: 50, q: 'peluquería linares', va: 2, ropa: 'agua', piel: 1, pelo: 1 },
-      { x: 88, y: 84, q: 'mechas balayage', va: 0, ropa: 'amar', piel: 3, pelo: 3, largo: 1 },
-      { x: 8, y: 26, q: 'corte de pelo hombre', va: 2, ropa: 'azul', piel: 1, pelo: 0, abajo: 1 },
-      { x: 74, y: 74, q: 'peluquería sin cita', va: 1, ropa: 'rosa', piel: 2, pelo: 1, largo: 1 }
+      { x: 395, y: 228, local: 0, q: 'peluquería cerca de mí', color: 'var(--azul)' },
+      { x: 74, y: 226, local: 2, q: 'me quiero cortar la barba', color: 'var(--rosa)' },
+      { x: 402, y: 230, local: 1, q: 'peluquería linares', color: '#009C8D' },
+      { x: 70, y: 225, local: 0, q: 'mechas balayage', color: '#E79D00' },
+      { x: 60, y: 226, local: 2, q: 'corte de pelo hombre', color: 'var(--azul)' },
+      { x: 390, y: 229, local: 1, q: 'peluquería sin cita', color: 'var(--rosa)' }
     ];
-    var caja, pins, tm = [], rafs = [], i = 0, vivo = false;
-    function luego(f, ms) { tm.push(setTimeout(f, ms)); }
-    function bez(a, c, b, t) { var u = 1 - t; return u * u * a + 2 * u * t * c + t * t * b; }
-    function una(g) {
-      var w = caja.offsetWidth, h = caja.offsetHeight, pin = pins[g.va], color = ROPA[g.ropa];
-      var sx = g.x / 100 * w, sy = g.y / 100 * h, tx = parseFloat(pin.style.left) / 100 * w, ty = parseFloat(pin.style.top) / 100 * h - (g.va ? 10 : 18);   /* llega a la cabeza de la chincheta */
-      /* donde se busca, queda un brillo que se apaga despacio */
-      var br = document.createElement('i'); br.className = 'tz_brillo'; br.style.setProperty('--h', color); br.style.left = sx + 'px'; br.style.top = sy + 'px';
-      caja.appendChild(br);
-      br.animate([{ opacity: 0, scale: .4 }, { opacity: 1, scale: 1, offset: .12 }, { opacity: 1, scale: 1, offset: .5 }, { opacity: 0, scale: 1.1 }], { duration: 7000, easing: 'ease-out', fill: 'forwards' }).onfinish = function () { br.remove(); };
-      var p = document.createElement('div'); p.className = 'tz_per tz_busca'; p.style.left = sx + 'px'; p.style.top = sy + 'px'; p.style.setProperty('--h', color);
-      p.innerHTML = '<i class="tz_halo"></i><i class="tz_cono"></i><i class="tz_punto"></i>';
-      var b = document.createElement('span'); b.className = 'tz_bo' + (g.abajo ? ' tz_abajo' : '');
-      var sitio = SITIO[g.va];
-      b.innerHTML = '<span class="tz_q">' + LUPA + '<span class="tz_txt"></span><i class="tz_car"></i></span>' +
-        '<span class="tz_r' + (g.va ? '' : ' tz_tuyo') + '">' + PUNTO + sitio.n + ' · ' + sitio.e + ' <em>★</em></span>';
-      b.querySelector('.tz_txt').textContent = g.q;   /* mide con el texto entero; luego se teclea */
-      p.appendChild(b); caja.appendChild(p);
-      /* el bocadillo no se sale de la tarjeta: se desplaza y la cola sigue apuntando a la persona */
-      var bw = b.offsetWidth, izq = Math.max(8 - sx, Math.min(w - 8 - sx - bw, -bw / 2));
-      b.style.setProperty('--bx', izq.toFixed(1) + 'px'); b.style.setProperty('--cola', (-izq).toFixed(1) + 'px');
-      var txt = b.querySelector('.tz_txt'); txt.textContent = '';
-      p.querySelector('.tz_punto').animate([{ opacity: 0, scale: .2 }, { opacity: 1, scale: 1 }], { duration: 440, easing: 'cubic-bezier(.34,1.56,.64,1)', fill: 'both' });
-      b.animate([{ opacity: 0, scale: .6 }, { opacity: 1, scale: 1 }], { duration: 280, delay: 240, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' });
-      /* teclea */
-      var k = 0; luego(function teclea() { if (!vivo) return; txt.textContent = g.q.slice(0, ++k); if (k < g.q.length) luego(teclea, 38 + Math.random() * 30); }, 520);
-      var tEsc = 520 + g.q.length * 53 + 380;
-      luego(function () { b.classList.add('tz_res'); p.classList.remove('tz_busca'); }, tEsc);   /* encuentra su peluquería */
-      luego(function () {   /* y va hacia ella */
-        b.animate([{ opacity: 1, scale: 1 }, { opacity: 0, scale: .85 }], { duration: 200, easing: 'ease-in', fill: 'both' });
-        p.classList.add('tz_anda');
-        var dx = tx - sx, dy = ty - sy, L = Math.hypot(dx, dy), lado = (g.x > 50 ? 1 : -1) * (dy > 0 ? 1 : -1);
-        var cx = (sx + tx) / 2 - dy * .28 * lado, cy = (sy + ty) / 2 + dx * .28 * lado;
-        var D = Math.max(1100, Math.min(1900, L * 6.5)), t0 = performance.now(), ult = { x: sx, y: sy };
-        (function camina(ahora) {
-          if (!p.isConnected) return;
-          var f = Math.min(1, (ahora - t0) / D), e = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
-          var x = bez(sx, cx, tx, e), y = bez(sy, cy, ty, e);
-          var dxe = 2 * (1 - e) * (cx - sx) + 2 * e * (tx - cx), dye = 2 * (1 - e) * (cy - sy) + 2 * e * (ty - cy);   /* hacia dónde mira: la tangente del camino */
-          p.style.setProperty('--rumbo', (Math.atan2(dye, dxe) * 180 / Math.PI + 90).toFixed(1) + 'deg');
-          p.style.left = x.toFixed(1) + 'px'; p.style.top = y.toFixed(1) + 'px';
-          if (Math.hypot(x - ult.x, y - ult.y) > 9 && f < .92) {   /* huellas que se borran solas */
-            var hu = document.createElement('i'); hu.className = 'tz_huella'; hu.style.setProperty('--h', color);
-            hu.style.left = x.toFixed(1) + 'px'; hu.style.top = y.toFixed(1) + 'px'; caja.insertBefore(hu, caja.firstChild);
-            hu.animate([{ opacity: .75 }, { opacity: .75, offset: .4 }, { opacity: 0 }], { duration: 2200, fill: 'forwards' }).onfinish = function () { hu.remove(); };
-            ult = { x: x, y: y };
-          }
-          if (f < 1) { rafs.push(requestAnimationFrame(camina)); return; }
-          /* llega: entra en la peluquería, la chincheta da un bote y sube un +1 de su color */
-          p.classList.remove('tz_anda');
-          p.animate([{ opacity: 1, scale: 1 }, { opacity: 0, scale: .3 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).onfinish = function () { p.remove(); };
-          pin.style.setProperty('--m', color); pin.classList.remove('tz_llega'); void pin.offsetWidth; pin.classList.add('tz_llega');
-          var m = document.createElement('b'); m.className = 'tz_mas'; m.textContent = '+1'; m.style.setProperty('--m', color);
-          m.style.left = tx + 'px'; m.style.top = (ty - (g.va ? 16 : 24)) + 'px'; caja.appendChild(m);
-          m.animate([{ opacity: 0, translate: '-50% -60%' }, { opacity: 1, translate: '-50% -100%', offset: .25 }, { opacity: 0, translate: '-50% -190%' }], { duration: 1100, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' }).onfinish = function () { m.remove(); };
-        })(t0);
-      }, tEsc + 900);
+    var caja, turnos = new Set(), siguiente = 0;
+    var locales = ri.querySelectorAll('.tz_pin[data-local]');
+    locales.forEach(function (pin) {
+      pin.insertAdjacentHTML('beforeend', '<i class="tz_moneda" aria-hidden="true">€</i>');
+    });
+    function luego(ms, tarea) {
+      var id = setTimeout(function () { turnos.delete(id); tarea(); }, ms);
+      turnos.add(id);
     }
-    function sigue() { if (!vivo) return; una(GUION[i++ % GUION.length]); luego(sigue, 2900); }
+    /* Una sola curva, con la aceleración aplicada al recorrido completo.
+       La figura conserva el tamaño mientras se acerca y se recoge en el último tramo. */
+    function visita(p, dx, dy) {
+      var cuadros = [], curva = Math.abs(dx) < 90 ? 22 * Math.sign(dx) : 0;
+      for (var j = 0; j <= 30; j++) {
+        var t = j / 30;
+        var x = dx * t + curva * 4 * t * (1 - t);
+        var y = dy * t + (curva ? 6 : 14) * 4 * t * (1 - t);
+        var s = 1 - .24 * t - .62 * Math.pow(t, 5);
+        cuadros.push({
+          transform: 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + s + ')',
+          opacity: cl((1 - t) / .16)
+        });
+      }
+      return p.animate(cuadros, { duration: 840, easing: 'cubic-bezier(.36,0,.58,.94)', fill: 'forwards' });
+    }
+
+    function busca(i) {
+      var g = GUION[i], destino = locales[g.local];
+      var nombre = destino.querySelector('em').firstChild.textContent.replace(/^Tú/, destino.dataset.local).trim();
+      var escena = document.createElement('div');
+      escena.className = 'tz_busqueda';
+      escena.style.setProperty('--h', g.color);
+      escena.innerHTML =
+        '<div class="tz_per' + (g.x < caja.offsetWidth / 2 ? ' tz_izquierda' : '') + '">' +
+          '<i class="tz_retrato"></i>' +
+          '<span class="tz_bo">' +
+            '<span class="tz_q">' + LUPA + '<span class="tz_txt"></span></span>' +
+            '<span class="tz_r">' + PUNTO + nombre + ' <em>★</em></span>' +
+          '</span>' +
+        '</div>';
+      var p = escena.querySelector('.tz_per');
+      p.style.left = g.x + 'px';
+      p.style.top = g.y + 'px';
+      p.querySelector('.tz_retrato').style.backgroundPosition = (i % 3 * 50) + '% ' + (i < 3 ? 0 : 100) + '%';
+      var txt = p.querySelector('.tz_txt');
+      txt.textContent = g.q;
+      caja.appendChild(escena);
+      if (quieto) return;
+
+      luego(1220, function () { escena.classList.add('tz_res'); });
+      luego(2020, function () { escena.classList.add('tz_camino'); });
+      luego(2150, function () {
+        var movimiento = visita(p, destino.offsetLeft - g.x, destino.offsetTop - g.y);
+        movimiento.onfinish = function () {
+          if (!escena.isConnected) return;
+          siguiente = (i + 1) % GUION.length;
+          destino.style.setProperty('--m', g.color);
+          destino.classList.add('tz_llega');
+          escena.remove();
+          luego(1060, function () { destino.classList.remove('tz_llega'); });
+          busca(siguiente);
+        };
+      });
+    }
     return {
       empieza: function (el) {
-        if (vivo) return;
-        caja = el.querySelector('.tz_gente'); pins = [el.querySelector('.tz_tu')].concat([].slice.call(el.querySelectorAll('.tz_pin:not(.tz_tu)')));
-        if (quieto) return;
-        vivo = true; i = 0;
-        luego(sigue, 1000);   /* primero caen las chinchetas; luego llega la gente */
+        caja = el.querySelector('.tz_gente');
+        if (quieto) busca(0);
+        else luego(300, function () { busca(siguiente); });
       },
       para: function () {
-        vivo = false; tm.forEach(clearTimeout); tm = []; rafs.forEach(cancelAnimationFrame); rafs = [];
-        if (caja) [].slice.call(caja.children).forEach(function (p) { p.getAnimations().forEach(function (a) { a.pause(); }); p.animate([{ opacity: getComputedStyle(p).opacity }, { opacity: 0 }], { duration: 350, fill: 'forwards' }).onfinish = function () { p.remove(); }; });
+        turnos.forEach(clearTimeout);
+        turnos.clear();
+        if (!caja) return;
+        caja.replaceChildren();
+        locales.forEach(function (pin) { pin.classList.remove('tz_llega'); });
+        caja = null;
       }
     };
   })();
 
-  /* la animación de cada paso corre sola al llegar (1,8 s) y vuelve a empezar si vuelves */
+  /* La animación de cada paso corre al llegar y vuelve a empezar si vuelves. */
   function arranca(el) {
     var n = +el.dataset.paso; if (!n || anis[n]) return;
     if (n === 2) gente.empieza(el);
@@ -236,16 +269,14 @@ document.querySelectorAll('.tz_nube .tz_p').forEach(function (p) {
       el.querySelectorAll('.tz_let span').forEach(function (s, j) { s.classList.toggle('tz_ve', t > .68 + j * .05); });
     } else if (n === 5) {
       var cj = el.querySelector('.tz_caja'), nb = el.querySelector('.tz_nube');
-      cj.classList.toggle('tz_vista', t > .19);      /* llega la caja */
-      cj.classList.toggle('tz_asoma', t > .36);      /* la tapa se despega y asoma la luz */
-      cj.classList.toggle('tz_abre', t > .46);       /* se va la tapa */
-      nb.classList.toggle('tz_sale', t > .52);       /* suben las piezas */
-      cj.classList.toggle('tz_baja', t > .64);       /* la caja se retira */
-      nb.classList.toggle('tz_etiq', t > .86);
+      /* Una sola señal pone en marcha la tapa, las dos caras de la caja y las piezas. */
+      cj.classList.toggle('tz_vista', t > 0);
+      nb.classList.toggle('tz_sale', t > 0);
+      nb.classList.toggle('tz_etiq', t > .81);
       var vi = el.querySelector('.tz_vive');   /* cuando las piezas ya han subido, la web del móvil empieza a recorrerse */
       if (vi && !quieto) {
-        if (t > .6 && vi.paused && !vi.dataset.va) { vi.dataset.va = 1; vi.preload = 'auto'; vi.onplaying = function () { vi.classList.add('tz_ve'); }; var pr = vi.play(); if (pr) pr.catch(function () {}); }
-        if (t < .6 && vi.dataset.va) { delete vi.dataset.va; vi.pause(); vi.currentTime = 0; vi.classList.remove('tz_ve'); }
+        if (t > .77 && vi.paused && !vi.dataset.va) { vi.dataset.va = 1; vi.preload = 'auto'; vi.onplaying = function () { vi.classList.add('tz_ve'); }; var pr = vi.play(); if (pr) pr.catch(function () {}); }
+        if (t < .77 && vi.dataset.va) { delete vi.dataset.va; vi.pause(); vi.currentTime = 0; vi.classList.remove('tz_ve'); }
       }
     } else if (n === 6) {
       el.style.setProperty('--b', suave(cl((t - .2) / .3)).toFixed(4));          /* las ramas se dibujan */
@@ -256,11 +287,25 @@ document.querySelectorAll('.tz_nube .tz_p').forEach(function (p) {
     }
   }
 
-  /* ===== el scroll dentro del bloque: un gesto = un paso =====
-     Rueda, trackpad, dedo y teclado mueven exactamente un paso; la inercia del mismo gesto no cuenta.
-     En el primer paso hacia arriba y en el último hacia abajo, el gesto nuevo sigue con la página. */
+  /* Al saltar por el menú, ninguna parada intermedia puede capturar el gesto. */
+  document.addEventListener('click', function (e) {
+    var enlace = e.target.closest('a[href^="#"]');
+    if (!enlace || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var destino = enlace.hash.length > 1 && document.getElementById(enlace.hash.slice(1));
+    if (!destino) return;
+    var mt = parseFloat(getComputedStyle(destino).scrollMarginTop) || 0;
+    var sp = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    var y1 = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, destino.getBoundingClientRect().top + scrollY - Math.max(mt, sp)));
+    var y0 = scrollY;
+    if (Math.max(y0, y1) < anclaY(0) || Math.min(y0, y1) > anclaY(ult)) return;   /* no cruza la tira: lo hace el navegador */
+    e.preventDefault();
+    if (location.hash !== enlace.hash) history.pushState(null, '', enlace.hash);
+    g.t = tq.fin = -Infinity; tq.on = false;
+    scrollTo({ top: y1, behavior: 'instant' });
+  });
+
+  /* Rueda, trackpad, dedo y teclado avanzan un paso por gesto. */
   function dentro() { var y = scrollY; return y >= anclaY(0) - 2 && y <= anclaY(ult) + 2; }
-  var tPide = 0;
   function irA(j, suave) {
     j = Math.max(0, Math.min(ult, j));
     var y = anclaY(j);

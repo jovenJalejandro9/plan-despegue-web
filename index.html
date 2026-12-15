@@ -25,18 +25,19 @@
 <script>/* el invitado se reconoce antes de pintar, para que nada salte */
 (function(){var q=new URLSearchParams(location.search);if(q.get('desde')==='propuesta'||/\/propuesta\//.test(document.referrer))document.documentElement.className+=' invitado';})();</script>
 <link rel="preload" href="fuentes/google-sans-flex-latin-718756.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fuentes/sans.css?v=1797370878">
-<link rel="stylesheet" href="estilos.css?v=1797370878">
-<link rel="stylesheet" href="mapa-pruebas/comun/base.css?v=1797370878">
-<link rel="stylesheet" href="mapa-pruebas/comun/grande.css?v=1797370878">
-<link rel="stylesheet" href="mapa-pruebas/comun/r4.css?v=1797370878">
-<link rel="stylesheet" href="mapa-pruebas/n/n.css?v=1797370878">
-<link rel="stylesheet" href="sub.css?v=1797370878">
-<link rel="stylesheet" href="apuntes/apuntes.css?v=1797370878">
-<link rel="stylesheet" href="wa.css?v=1797370878">
-<link rel="stylesheet" href="nl.css?v=1797370878">
-<link rel="stylesheet" href="como.css?v=1797370878">
-<link rel="stylesheet" href="proceso.css?v=1797370878">
+<link rel="stylesheet" href="fuentes/sans.css?v=1797375806">
+<link rel="stylesheet" href="estilos.css?v=1797375806">
+<link rel="stylesheet" href="mapa-pruebas/comun/base.css?v=1797375806">
+<link rel="stylesheet" href="mapa-pruebas/comun/grande.css?v=1797375806">
+<link rel="stylesheet" href="mapa-pruebas/comun/r4.css?v=1797375806">
+<link rel="stylesheet" href="mapa-pruebas/n/n.css?v=1797375806">
+<link rel="stylesheet" href="sub.css?v=1797375806">
+<link rel="stylesheet" href="apuntes/apuntes.css?v=1797375806">
+<link rel="stylesheet" href="wa.css?v=1797375806">
+<link rel="stylesheet" href="nl.css?v=1797375806">
+<link rel="stylesheet" href="como.css?v=1797375806">
+<link rel="stylesheet" href="proceso.css?v=1797375806">
+<link rel="stylesheet" href="recorrido.css?v=1797375806">
 </head>
 <body class="op-n n-hecho n-logo">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -166,14 +167,14 @@
         <!-- 2 -->
         <div class="tz-it tz-paso" style="--c:var(--azul)" data-paso="2">
           <div class="tz-ilu tz_i2"><span class="tz_osm">© OpenStreetMap</span>
-            <span class="tz_pin tz_tu" style="left:50%;top:58%"><s><img src="estudio-muestra/web-muestra/img/simbolo-crema.svg" alt=""></s><em>Tú · 4,8 <span>★</span></em></span>
-            <span class="tz_pin" style="left:70%;top:30%"><s></s><em>San Marcos · 4,9 <span>★</span></em></span>
-            <span class="tz_pin" style="left:26%;top:26%"><s></s><em>Linarejos · 4,8 <span>★</span></em></span>
-            <span class="tz_pin" style="left:84%;top:70%"><s></s></span>
-            <span class="tz_pin" style="left:20%;top:74%"><s></s></span>
+            <span class="tz_pin tz_tu" data-local="Peine de Olivo" style="left:50%;top:58%"><s><img src="estudio-muestra/web-muestra/img/simbolo-crema.svg" alt=""></s><em>Tú · 4,8 <span>★</span></em></span>
+            <span class="tz_pin" data-local="San Marcos" style="left:70%;top:30%"><s></s><em>San Marcos · 4,9 <span>★</span></em></span>
+            <span class="tz_pin" data-local="Linarejos" style="left:26%;top:26%"><s></s><em>Linarejos · 4,8 <span>★</span></em></span>
+            <span class="tz_pin" style="left:95%;top:48%"><s></s></span>
+            <span class="tz_pin" style="left:9%;top:24%"><s></s></span>
             <span class="tz_pin" style="left:91%;top:20%"><s></s></span>
-            <span class="tz_pin" style="left:8%;top:46%"><s></s></span>
-            <span class="tz_pin" style="left:66%;top:96%"><s></s></span>
+            <span class="tz_pin" style="left:6%;top:47%"><s></s></span>
+            <span class="tz_pin" style="left:66%;top:94%"><s></s></span>
             <div class="tz_gente" aria-hidden="true"></div>
             <span class="tz_i2-chip"><i>7</i>peluquerías a menos de 2 km</span>
           </div>
@@ -217,19 +218,21 @@
         <div class="tz-it tz-isla tz-regalo" data-paso="5" style="--c:var(--tinta)">
           <figure>
             <div class="tz_caja" aria-hidden="true">
-              <span class="tz_suelo"></span>
+              <div class="tz_salida"><div class="tz_fondo"><img src="img/proceso/caja.webp" alt=""></div></div>
               <span class="tz_luz"></span>
-              <span class="tz_chispas"><i style="--x:-20px;--y:-155px;--c:var(--agua);animation-delay:0.29s"></i><i style="--x:14px;--y:-153px;--c:var(--azul);animation-delay:0.26s"></i><i style="--x:68px;--y:-222px;--c:var(--rosa);animation-delay:0.32s"></i><i style="--x:40px;--y:-197px;--c:var(--amar);animation-delay:0.30s"></i><i style="--x:-31px;--y:-139px;--c:#fff;animation-delay:0.26s"></i><i style="--x:60px;--y:-170px;--c:var(--agua);animation-delay:0.23s"></i><i style="--x:-42px;--y:-201px;--c:var(--rosa);animation-delay:0.34s"></i><i style="--x:53px;--y:-181px;--c:var(--amar);animation-delay:0.38s"></i></span>
-              <div class="tz_c3w"><div class="tz_c3">
-                <div class="tz_cu3"><i class="tz_f tz_fr"></i><i class="tz_f tz_ba"></i><i class="tz_f tz_de"></i><i class="tz_f tz_iz"></i><i class="tz_f tz_fo"></i><i class="tz_f tz_dentro"></i></div>
-                <div class="tz_ta3"><i class="tz_t tz_fr"></i><i class="tz_t tz_ba"></i><i class="tz_t tz_de"></i><i class="tz_t tz_iz"></i><i class="tz_t tz_ar"><span class="tz_sello-d"><img src="favicon.svg" alt=""></span></i></div>
-              </div></div>
+              <div class="tz_salida tz_delante">
+                <div class="tz_frente">
+                  <img src="img/proceso/caja.webp" alt="">
+                  <span class="tz_sello-d"><img src="favicon.svg" alt=""></span>
+                </div>
+              </div>
+              <img class="tz_tapa" src="img/proceso/tapa.webp" alt="">
             </div>
             <div class="tz_nube tz_hecho">
               <div class="tz_p" style="left:0;top:10px;width:106px;height:106px;--r:-4deg;--dx:-16px;--dy:-10px"><img src="img/olivo/post-olivo-600.webp" alt=""></div>
               <span class="tz_et" style="left:0;top:0;--dx:-16px;--dy:-10px">Tus redes</span>
-              <div class="tz_p" style="right:0;top:0;width:98px;height:150px;--r:4deg;--dx:16px;--dy:-10px"><img src="img/olivo/marca-olivo.webp" alt="" style="object-position:top"></div>
-              <span class="tz_et" style="right:0;top:140px;--dx:16px;--dy:-10px">Tu marca</span>
+              <div class="tz_p tz_marca" style="right:0;top:0;width:106px;height:132px;--r:4deg;--dx:16px;--dy:-10px"><img src="img/olivo/marca-olivo.webp" alt=""></div>
+              <span class="tz_et" style="right:0;top:124px;--dx:16px;--dy:-10px">Tu marca</span>
               <div class="tz_p tz_main" style="left:50%;top:28px;width:128px;height:240px;margin-left:-64px"><img src="estudio-muestra/img/olivo-portada-movil.webp" alt="" style="object-position:top"><video class="tz_vive" muted loop playsinline preload="none" aria-hidden="true"><source src="img/olivo/web-movil.mp4" type="video/mp4"></video></div>
               <span class="tz_et" style="left:50%;top:256px;translate:-10% 0">Tu web</span>
               <div class="tz_p" style="left:4px;top:150px;width:94px;height:110px;z-index:3;--r:-3deg;--dx:-16px;--dy:10px"><img src="img/atril-olivo/atril-mesa.webp" alt=""></div>
@@ -308,6 +311,7 @@
         <h2 id="h-precios">Trabajo de gran agencia.<br>Ya no es un lujo.</h2>
         <p class="niv-sub" id="niv-sub"></p>
       </div>
+      <div class="ahorro-vuelo" id="ahorro-vuelo"></div>
       <div class="aviso-sel" id="aviso-sel"></div>
     </div>
     <div class="niveles" id="lista-niveles"></div>
@@ -348,11 +352,11 @@
     <details class="contraste-det" id="contraste-det">
       <summary>
         <span class="cd-tit">Lo que cuesta cada pieza por separado</span>
-        <span class="cd-comp"><span class="cd-mkt">Precio de mercado:</span> <s>más de 1.450 €</s><span class="cd-fl" aria-hidden="true">→</span><b>En Vuelo: 249,90 €</b></span>
+        <span class="cd-comp"></span>
       </summary>
       <div class="contraste">
         <div class="contraste-txt">
-          <h3>Por separado, más de 1.450 €. En Vuelo, 249,90 €.</h3>
+          <h3 id="comparacion-vuelo"></h3>
           <p id="porque"></p>
         </div>
         <div class="compara" id="compara"></div>
@@ -415,17 +419,18 @@
 
 <a class="fijo solo-i" id="fijo-i" href="#portada" data-volver>Volver a mi web</a>
 
-<script src="contenido.js?v=1797370878"></script>
-<script src="letras.js?v=1797370878"></script>
-<script src="app.js?v=1797370878"></script>
-<script src="proceso.js?v=1797370878" defer></script>
+<script src="contenido.js?v=1797375806"></script>
+<script src="letras.js?v=1797375806"></script>
+<script src="app.js?v=1797375806"></script>
+<script src="proceso.js?v=1797375806" defer></script>
+<script src="recorrido.js?v=1797375806" defer></script>
 <script>window.MP_RAIZ = "mapa-pruebas/"; window.MP_EN_WEB = true;</script>
-<script src="mapa-pruebas/comun/base.js?v=1797370878"></script>
-<script src="mapa-pruebas/comun/piezas.js?v=1797370878"></script>
-<script src="mapa-pruebas/comun/r4.js?v=1797370878"></script>
-<script src="mapa-pruebas/comun/olas.js?v=1797370878" defer></script>
-<script src="mapa-pruebas/comun/estelas.js?v=1797370878" defer></script>
-<script src="mapa-pruebas/n/n.js?v=1797370878" defer></script>
-<script src="nl.js?v=1797370878" defer></script>
+<script src="mapa-pruebas/comun/base.js?v=1797375806"></script>
+<script src="mapa-pruebas/comun/piezas.js?v=1797375806"></script>
+<script src="mapa-pruebas/comun/r4.js?v=1797375806"></script>
+<script src="mapa-pruebas/comun/olas.js?v=1797375806" defer></script>
+<script src="mapa-pruebas/comun/estelas.js?v=1797375806" defer></script>
+<script src="mapa-pruebas/n/n.js?v=1797375806" defer></script>
+<script src="nl.js?v=1797375806" defer></script>
 </body>
 </html>
