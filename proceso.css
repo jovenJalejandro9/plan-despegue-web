@@ -316,3 +316,74 @@
   .tz_sal .tz_pack .tz_k2{width:50px;height:38px;top:24px}
   .tz_sal .tz_pack .tz_k3{width:42px;height:84px;margin-left:-21px;top:16px;border-radius:9px;box-shadow:0 0 0 2.5px #10223A,0 10px 18px -8px rgba(16,34,58,.6)}
 }
+
+/* el paso que se va y el que llega se funden con un leve desenfoque: se lee como un solo cambio, no como dos tarjetas */
+.tz-ilu,.tz-isla figure{filter:blur(6px);transition:opacity .5s ease,scale .7s var(--e),translate .7s var(--e),filter .5s ease}
+.tz_act .tz-ilu,.tz_act figure{filter:blur(0)}
+@media (prefers-reduced-motion:reduce){.tz-ilu,.tz-isla figure{filter:none}}
+
+/* ---------- 15-dic: título dentro de la parte fija; números que se pulsan; el siguiente llama ---------- */
+.tz-car .tz-tit{position:absolute;left:0;right:0;top:0;z-index:4;transition:opacity .5s ease,translate .7s var(--e),filter .5s ease}
+/* el título se va igual que el contenido de cada paso (y a la vez que la nube de debajo): se apaga en su sitio, sin moverse */
+.tz-car .tz-tit{transition:opacity .5s ease,filter .5s ease}
+.tz-tit.tz_ido{opacity:0;filter:blur(6px);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.tz-tit.tz_ido{filter:none}}
+.tz-n{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tz_act .tz-n{cursor:default}
+.tz-n:focus-visible{outline:3px solid var(--azul);outline-offset:4px}
+@media (hover:hover){.tz-it:not(.tz_act) .tz-n:hover{scale:1.12}}
+/* nudos de las dos islas: solo se ven cuando su nube no está (la nube los tapa) */
+.tz-n-isla{transition:opacity .4s,scale .55s cubic-bezier(.34,1.56,.64,1),background .4s,color .4s,box-shadow .4s}
+.tz-isla.tz_act .tz-n-isla,.tz-isla.tz_va .tz-n-isla{opacity:0;scale:.6;pointer-events:none}
+.tz-isla .tz-n-isla:not(.tz-n5){width:26px;height:26px}
+.tz_on .tz-n-isla:not(.tz-n5){box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 12%,transparent)}
+/* el siguiente número llama: un anillo de su color que se abre y se apaga, cada pocos segundos */
+.tz_sig .tz-n{color:color-mix(in srgb,var(--c,var(--tinta)) 70%,var(--noche,#10223A));box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--c,var(--tinta)) 45%,#D5DCE6)}
+.tz_sig .tz-n::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;animation:tz-llama 3.2s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes tz-llama{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c,var(--tinta)) 38%,transparent)}45%,100%{box-shadow:0 0 0 16px color-mix(in srgb,var(--c,var(--tinta)) 0%,transparent)}}
+@media (prefers-reduced-motion:reduce){.tz_sig .tz-n::after{animation:none}}
+
+/* ---------- paso 2 · tus clientes y tu competencia (15-dic) ----------
+   La gente aparece con el móvil, teclea lo que busca, el bocadillo se convierte en la peluquería que encuentra
+   y camina hasta ella dejando huellas. Donde se busca queda un brillo: el mapa va dibujando dónde está la demanda. */
+.tz_gente{position:absolute;inset:0;z-index:3;pointer-events:none}
+.tz_brillo{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--h) 24%,transparent),transparent);pointer-events:none}
+.tz_huella{position:absolute;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--h);opacity:.75}
+.tz_per{position:absolute;width:0;height:0}
+/* la persona es el punto de ubicación de los mapas: punto de su color con borde blanco, halo mientras busca y haz hacia donde va */
+.tz_punto{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--h);box-shadow:0 0 0 3px #fff,0 3px 8px -1px rgba(16,34,58,.45);z-index:2}
+.tz_halo{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:color-mix(in srgb,var(--h) 30%,transparent);opacity:0}
+.tz_per.tz_busca .tz_halo{animation:tz-halo 1.6s ease-out infinite}
+@keyframes tz-halo{0%{opacity:.9;scale:1}100%{opacity:0;scale:3.4}}
+.tz_cono{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;opacity:0;transition:opacity .35s ease;rotate:var(--rumbo,0deg);
+  background:conic-gradient(from -32deg,color-mix(in srgb,var(--h) 42%,transparent),color-mix(in srgb,var(--h) 0%,transparent) 64deg,transparent 0);
+  -webkit-mask:radial-gradient(closest-side,#000 30%,transparent 100%);mask:radial-gradient(closest-side,#000 30%,transparent 100%)}
+.tz_per.tz_anda .tz_cono{opacity:1}
+.tz_bo{position:absolute;left:0;bottom:16px;display:grid;padding:6px 11px 6px 9px;border-radius:12px;white-space:nowrap;
+  background:#fff;color:var(--tinta);font:600 11px/15px var(--f);box-shadow:0 6px 18px -6px rgba(16,34,58,.42),0 0 0 1px rgba(16,34,58,.05);
+  translate:var(--bx,-50%) 0;transform-origin:var(--cola,50%) 100%}
+.tz_bo::after{content:"";position:absolute;left:var(--cola,50%);top:100%;width:9px;height:9px;margin:-5px 0 0 -4.5px;background:#fff;rotate:45deg;border-radius:0 0 2px 0}
+.tz_bo.tz_abajo{bottom:auto;top:16px;transform-origin:var(--cola,50%) 0}
+.tz_bo.tz_abajo::after{top:auto;bottom:100%;margin:0 0 -5px -4.5px;border-radius:2px 0 0 0}
+.tz_bo > span{grid-area:1/1;display:flex;align-items:center;gap:6px;transition:opacity .22s ease,filter .22s ease,translate .3s cubic-bezier(.22,1,.36,1)}
+.tz_bo svg{width:11px;height:11px;flex:none}
+.tz_bo .tz_q svg{color:var(--azul)}
+.tz_bo .tz_car{display:inline-block;width:1.5px;height:12px;margin-left:1px;background:var(--azul);animation:tz-car .9s steps(1) infinite}
+@keyframes tz-car{50%{opacity:0}}
+.tz_bo .tz_r{opacity:0;filter:blur(3px);translate:0 4px}
+.tz_bo .tz_r svg{color:#5F6B7A}
+.tz_bo .tz_r.tz_tuyo svg{color:#2E3820}
+.tz_bo .tz_r em{font-style:normal;color:#E6A700}
+.tz_bo.tz_res .tz_q{opacity:0;filter:blur(3px);translate:0 -4px}
+.tz_bo.tz_res .tz_r{opacity:1;filter:blur(0);translate:0 0}
+.tz_mas{position:absolute;margin:0;translate:-50% -100%;font:700 12px/1 var(--f);color:var(--m);text-shadow:0 1px 0 #fff,0 0 6px #fff;pointer-events:none}
+/* la chincheta a la que llega alguien da un bote y suelta una onda */
+.tz_pin.tz_llega s{animation:tz-llega .7s cubic-bezier(.34,1.56,.64,1)}
+@keyframes tz-llega{40%{scale:1.4}}
+.tz_pin.tz_llega::after{content:"";position:absolute;left:50%;bottom:2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;pointer-events:none;animation:tz-onda .9s ease-out forwards}
+@keyframes tz-onda{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--m,#3A5BFF) 55%,transparent)}to{box-shadow:0 0 0 22px color-mix(in srgb,var(--m,#3A5BFF) 0%,transparent)}}
+
+/* paso 5 · la web nueva está viva: en el móvil se recorre sola (el mismo vídeo de «Qué incluye»), frente a la web parada del principio */
+.tz_nube .tz_main .tz_vive{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:cover;object-position:top;border-radius:18px;opacity:0;transition:opacity .5s ease}
+.tz_nube .tz_main .tz_vive.tz_ve{opacity:1}
+@media (prefers-reduced-motion:reduce){.tz_nube .tz_main .tz_vive{display:none}}

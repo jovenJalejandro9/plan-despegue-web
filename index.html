@@ -25,18 +25,18 @@
 <script>/* el invitado se reconoce antes de pintar, para que nada salte */
 (function(){var q=new URLSearchParams(location.search);if(q.get('desde')==='propuesta'||/\/propuesta\//.test(document.referrer))document.documentElement.className+=' invitado';})();</script>
 <link rel="preload" href="fuentes/google-sans-flex-latin-718756.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fuentes/sans.css?v=1797286753">
-<link rel="stylesheet" href="estilos.css?v=1797286753">
-<link rel="stylesheet" href="mapa-pruebas/comun/base.css?v=1797286753">
-<link rel="stylesheet" href="mapa-pruebas/comun/grande.css?v=1797286753">
-<link rel="stylesheet" href="mapa-pruebas/comun/r4.css?v=1797286753">
-<link rel="stylesheet" href="mapa-pruebas/n/n.css?v=1797286753">
-<link rel="stylesheet" href="sub.css?v=1797286753">
-<link rel="stylesheet" href="apuntes/apuntes.css?v=1797286753">
-<link rel="stylesheet" href="wa.css?v=1797286753">
-<link rel="stylesheet" href="nl.css?v=1797286753">
-<link rel="stylesheet" href="como.css?v=1797286753">
-<link rel="stylesheet" href="proceso.css?v=1797286753">
+<link rel="stylesheet" href="fuentes/sans.css?v=1797370878">
+<link rel="stylesheet" href="estilos.css?v=1797370878">
+<link rel="stylesheet" href="mapa-pruebas/comun/base.css?v=1797370878">
+<link rel="stylesheet" href="mapa-pruebas/comun/grande.css?v=1797370878">
+<link rel="stylesheet" href="mapa-pruebas/comun/r4.css?v=1797370878">
+<link rel="stylesheet" href="mapa-pruebas/n/n.css?v=1797370878">
+<link rel="stylesheet" href="sub.css?v=1797370878">
+<link rel="stylesheet" href="apuntes/apuntes.css?v=1797370878">
+<link rel="stylesheet" href="wa.css?v=1797370878">
+<link rel="stylesheet" href="nl.css?v=1797370878">
+<link rel="stylesheet" href="como.css?v=1797370878">
+<link rel="stylesheet" href="proceso.css?v=1797370878">
 </head>
 <body class="op-n n-hecho n-logo">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -117,9 +117,9 @@
 
 <!-- 3 · Qué incluye -->
 <section class="tz_tz sec" id="proceso" aria-labelledby="tz-tit">
-  <h2 class="tz-tit" id="tz-tit">Tú no haces nada.<br>Si te gusta, te lo quedas.</h2>
   <div class="tz-car" id="tz">
   <div class="tz-pin">
+    <h2 class="tz-tit" id="tz-tit">Tú no haces nada.<br>Si te gusta, te lo quedas.</h2>
     <div class="tz-baja" id="tz-baja" aria-hidden="true"><span class="tz_raton"></span><svg class="tz_flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>Sigue bajando</div>
     <div class="tz-ven">
       <div class="tz-ri" id="tz-ri">
@@ -145,6 +145,7 @@
               <span class="tz_et" style="right:-6px;top:232px;--dx:16px;--dy:8px">Tus reseñas</span>
             </div>
           </figure>
+          <span class="tz-n tz-n-isla" style="--c:var(--tinta)"></span>
           <figcaption>Lo que hay en internet<small>Así te encuentra hoy quien te busca</small></figcaption>
         </div>
 
@@ -173,10 +174,11 @@
             <span class="tz_pin" style="left:91%;top:20%"><s></s></span>
             <span class="tz_pin" style="left:8%;top:46%"><s></s></span>
             <span class="tz_pin" style="left:66%;top:96%"><s></s></span>
+            <div class="tz_gente" aria-hidden="true"></div>
             <span class="tz_i2-chip"><i>7</i>peluquerías a menos de 2 km</span>
           </div>
           <span class="tz-n">2</span>
-          <div class="tz-txt"><b>Estudiamos tu zona y tu competencia</b><small>Quién te busca y a quién encuentra</small></div>
+          <div class="tz-txt"><b>Estudiamos tus clientes y tu competencia</b><small>Quién te busca y a quién encuentra</small></div>
         </div>
 
         <!-- 3 -->
@@ -228,7 +230,7 @@
               <span class="tz_et" style="left:0;top:0;--dx:-16px;--dy:-10px">Tus redes</span>
               <div class="tz_p" style="right:0;top:0;width:98px;height:150px;--r:4deg;--dx:16px;--dy:-10px"><img src="img/olivo/marca-olivo.webp" alt="" style="object-position:top"></div>
               <span class="tz_et" style="right:0;top:140px;--dx:16px;--dy:-10px">Tu marca</span>
-              <div class="tz_p tz_main" style="left:50%;top:28px;width:128px;height:240px;margin-left:-64px"><img src="estudio-muestra/img/olivo-portada-movil.webp" alt="" style="object-position:top"></div>
+              <div class="tz_p tz_main" style="left:50%;top:28px;width:128px;height:240px;margin-left:-64px"><img src="estudio-muestra/img/olivo-portada-movil.webp" alt="" style="object-position:top"><video class="tz_vive" muted loop playsinline preload="none" aria-hidden="true"><source src="img/olivo/web-movil.mp4" type="video/mp4"></video></div>
               <span class="tz_et" style="left:50%;top:256px;translate:-10% 0">Tu web</span>
               <div class="tz_p" style="left:4px;top:150px;width:94px;height:110px;z-index:3;--r:-3deg;--dx:-16px;--dy:10px"><img src="img/atril-olivo/atril-mesa.webp" alt=""></div>
               <span class="tz_et" style="left:-14px;top:262px;--dx:-16px;--dy:10px">Atril de mostrador</span>
@@ -236,6 +238,7 @@
               <span class="tz_et" style="right:0;top:252px;--dx:16px;--dy:10px">Tus fotos</span>
             </div>
           </figure>
+          <span class="tz-n tz-n-isla tz-n5">5</span>
           <figcaption><span class="tz_n5">5</span>Te lo enseñamos terminado<small>Web, marca, redes, fotos y piezas para tu local, en 5 días laborables</small></figcaption>
         </div>
 
@@ -412,17 +415,17 @@
 
 <a class="fijo solo-i" id="fijo-i" href="#portada" data-volver>Volver a mi web</a>
 
-<script src="contenido.js?v=1797286753"></script>
-<script src="letras.js?v=1797286753"></script>
-<script src="app.js?v=1797286753"></script>
-<script src="proceso.js?v=1797286753" defer></script>
+<script src="contenido.js?v=1797370878"></script>
+<script src="letras.js?v=1797370878"></script>
+<script src="app.js?v=1797370878"></script>
+<script src="proceso.js?v=1797370878" defer></script>
 <script>window.MP_RAIZ = "mapa-pruebas/"; window.MP_EN_WEB = true;</script>
-<script src="mapa-pruebas/comun/base.js?v=1797286753"></script>
-<script src="mapa-pruebas/comun/piezas.js?v=1797286753"></script>
-<script src="mapa-pruebas/comun/r4.js?v=1797286753"></script>
-<script src="mapa-pruebas/comun/olas.js?v=1797286753" defer></script>
-<script src="mapa-pruebas/comun/estelas.js?v=1797286753" defer></script>
-<script src="mapa-pruebas/n/n.js?v=1797286753" defer></script>
-<script src="nl.js?v=1797286753" defer></script>
+<script src="mapa-pruebas/comun/base.js?v=1797370878"></script>
+<script src="mapa-pruebas/comun/piezas.js?v=1797370878"></script>
+<script src="mapa-pruebas/comun/r4.js?v=1797370878"></script>
+<script src="mapa-pruebas/comun/olas.js?v=1797370878" defer></script>
+<script src="mapa-pruebas/comun/estelas.js?v=1797370878" defer></script>
+<script src="mapa-pruebas/n/n.js?v=1797370878" defer></script>
+<script src="nl.js?v=1797370878" defer></script>
 </body>
 </html>
