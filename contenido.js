@@ -15,7 +15,7 @@ window.PD = {
 
   marca: {
     frase: 'Cualquier negocio merece una presencia digital de gran agencia.',
-    mecanica: 'Nunca antes había costado tan poco dinero, tiempo ni esfuerzo.',
+    mecanica: 'Nunca antes había costado tan poco dinero, tiempo y esfuerzo.',
   },
 
   /* Los cuatro frentes: cada uno es un trazo de la D y lleva su color en toda la página */
@@ -65,7 +65,7 @@ window.PD = {
   avisosPlan: {
     google: [['Te han encontrado', 'Buscaban «peluquería cerca de mí»', 'lupa'], ['Han visitado tu web', 'Desde tu ficha de Google', 'web']],
     redes: ['Te han escrito por Instagram', '«¿Tenéis hueco el sábado?»', 'mensaje'],
-    post: 'Cobrizo de Rocío. Tinte completo, desde 36 €. Si es tu primer tinte con nosotras, pásate 48 horas antes para la prueba de alergia.'
+    post: 'Cobrizo de Rocío. Tinte completo, desde 36 €. Si es tu primer tinte con nosotros, pásate 48 horas antes para la prueba de alergia.'
   },
   /* Datos reales del estudio de muestra (Peine de Olivo) para la tarjeta interactiva de #plan */
   estudioMuestra: {

@@ -66,7 +66,7 @@ const DATOS = {
       titulo: 'Así te ve hoy quien te busca',
       img: 'img/olivo-ficha.webp', w: 816, h: 1174,
       alt: 'Ficha de Google Maps de Peine de Olivo (simulada): fotos de la fachada, del salón y de un balayage, 4,8 estrellas con 127 reseñas, abierto hasta las 20:00 y, en sitio web, «Añadir sitio web»',
-      puntos: [['Bien', '4,8 estrellas con 127 reseñas y buenas fotos.'], ['Falta', 'Sin web: Google muestra «Añadir sitio web».'], ['Falta', 'Solo cita por teléfono en horario comercial.']],
+      puntos: [['Bien', '4,8 estrellas con 127 reseñas y buenas fotos.'], ['Falta', 'Tu web no sale en tu ficha: Google muestra «Añadir sitio web».'], ['Falta', 'Solo cita por teléfono en horario comercial.']],
       pie: 'Ficha simulada en móvil.'
     },
     lectura: 'Tienes una de las mejores notas de Linares (4,8). Tu web convierte esa reputación en citas.'
@@ -133,7 +133,7 @@ const DATOS = {
     },
     {
       titulo: 'Aire y orden de decisión.',
-      texto: 'Seis bloques, una idea por bloque: trabajos, precios, equipo, opiniones y mapa.',
+      texto: 'Seis bloques, una idea por bloque: portada, trabajos, precios, equipo, opiniones y mapa.',
       medidas: ['Margen 56 px', 'Texto 5 · foto 7', '6 bloques'],
       figura: {
         img: 'img/olivo-portada-escritorio.webp', w: 1280, h: 800, tipo: 'escritorio',

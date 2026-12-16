@@ -225,15 +225,15 @@
 @media (prefers-reduced-motion:reduce){.n-plazo-vivo i{animation:none}}
 
 /* ===== Escala del hero de negocio-local (estudio/GOOGLE.md, regla 9 y 22) =====
-   H1 36/44 a 390 → 64/72 desde 1280 · entrada 16/24 → 18/28 · pastilla 15–16 · botón píldora 16/500 de 48–50 de alto.
+   H1 igual que la portada: 36 a 390 → 68 desde 1280 · entrada 16/24 → 18/28 · pastilla 15–16 · botón píldora 16/500 de 48–50 de alto.
    Solo en la disposición 2 (la de negocio-local): no toca otros botones ni otras portadas. */
-.r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt h1{font-size:clamp(36px,calc(23.73px + 3.146vw),64px);line-height:1.125;font-weight:500;letter-spacing:-.03125em;max-width:840px;margin-inline:auto;text-wrap:balance}
+.r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt h1{font-size:clamp(36px,calc(24.11px + 3.048vw),68px);line-height:1.12;font-weight:500;letter-spacing:-.03em;max-width:840px;margin-inline:auto;text-wrap:balance}
 .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt h1 .n-br{display:block}
 .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt .entrada{font-size:18px;line-height:28px;max-width:840px;margin-inline:auto;text-wrap:balance}
 .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt .ante-plan{font-size:16px;line-height:24px}
 .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt .acciones .btn{min-height:50px;padding:12px 24px;font-size:16px;line-height:22px;font-weight:500;border-radius:999px}
 @media (max-width:899px){
-  .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt h1{line-height:1.2223;letter-spacing:-.025em;margin-top:12px}
+  .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt h1{line-height:1.18;letter-spacing:-.025em;margin-top:12px}
   .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt .entrada{font-size:16px;line-height:24px;margin-top:12px}
   .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt .ante-plan{font-size:15px;line-height:22px}
   .r4:is(.n-d2 *,[data-n-disp="2"]) .mp-txt .acciones{gap:10px}

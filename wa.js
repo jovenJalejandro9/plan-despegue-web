@@ -145,5 +145,56 @@
     });
     [].forEach.call(document.querySelectorAll('[data-wa-en-pagina]'), function (c) { c.classList.add('wa-raiz'); c.appendChild(formulario()); });
   }
+
+  /* ===== Correo que nunca se queda muerto =====
+     Un mailto: no abre nada si el ordenador no tiene app de correo (muchos Mac, Windows sin Outlook, dentro de WhatsApp o Instagram).
+     Por eso cada enlace de correo de la web abre una tarjeta pequeña con la dirección y tres salidas: copiarla, Gmail o la app de correo. */
+  var tarjeta = null, ultimoFoco = null;
+  function cierraCorreo() {
+    if (!tarjeta) return;
+    var t = tarjeta; tarjeta = null; t.classList.remove('ver');
+    document.removeEventListener('keydown', escCorreo, true);
+    setTimeout(function () { t.remove(); }, 200);
+    if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
+  }
+  function escCorreo(e) { if (e.key === 'Escape') { e.preventDefault(); cierraCorreo(); } }
+  function abreCorreo(a) {
+    cierraCorreo();
+    var url = a.getAttribute('href'), m = url.replace(/^mailto:/i, '').split('?'), para = decodeURIComponent(m[0]) || CORREO;
+    var q = new URLSearchParams(m[1] || ''), asunto = q.get('subject') || '', cuerpo = q.get('body') || '';
+    var gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(para) + (asunto ? '&su=' + encodeURIComponent(asunto) : '') + (cuerpo ? '&body=' + encodeURIComponent(cuerpo) : '');
+    var t = document.createElement('div'); t.className = 'wa-raiz co-tarjeta'; t.setAttribute('role', 'dialog'); t.setAttribute('aria-label', 'Escribirnos por correo');
+    t.innerHTML = '<button class="co-cerrar" type="button" aria-label="Cerrar">' + CRUZ + '</button>' +
+      '<p class="co-et">Escríbenos a</p><p class="co-dir">' + para + '</p>' +
+      '<div class="co-ops"><button class="co-op co-copiar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copiar la dirección</span></button>' +
+      '<a class="co-op" href="' + gmail + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 13l9-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Abrir en Gmail</span></a>' +
+      '<a class="co-op" data-correo-directo href="' + url.replace(/"/g, '&quot;') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Abrir mi app de correo</span></a></div>';
+    document.body.appendChild(t); tarjeta = t; ultimoFoco = a;
+    /* junto al botón si cabe; en móvil, como hoja desde abajo */
+    if (!matchMedia('(max-width:639px)').matches) {
+      var r = a.getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight;
+      var x = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)), y = r.bottom + 10 + h < innerHeight - 12 ? r.bottom + 10 : Math.max(12, r.top - 10 - h);
+      t.style.left = x + 'px'; t.style.top = y + 'px';
+    }
+    requestAnimationFrame(function () { t.classList.add('ver'); });
+    t.querySelector('.co-cerrar').addEventListener('click', cierraCorreo);
+    var cop = t.querySelector('.co-copiar');
+    cop.addEventListener('click', function () {
+      var hecho = function () { cop.classList.add('ok'); cop.querySelector('span').textContent = 'Copiada'; setTimeout(function () { if (cop.isConnected) { cop.classList.remove('ok'); cop.querySelector('span').textContent = 'Copiar la dirección'; } }, 2200); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(para).then(hecho, function () { selecciona(); });
+      else selecciona();
+      function selecciona() { var r = document.createRange(); r.selectNodeContents(t.querySelector('.co-dir')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { if (document.execCommand('copy')) hecho(); } catch (e) {} }
+    });
+    [].forEach.call(t.querySelectorAll('a.co-op'), function (o) { o.addEventListener('click', function () { setTimeout(cierraCorreo, 150); }); });
+    document.addEventListener('keydown', escCorreo, true);
+    setTimeout(function () { cop.focus({ preventScroll: true }); }, 30);
+  }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (tarjeta && !e.target.closest('.co-tarjeta') && (!a || a.hasAttribute('data-correo-directo'))) { cierraCorreo(); }
+    if (!a || a.hasAttribute('data-correo-directo') || a.closest('.co-tarjeta')) return;
+    e.preventDefault(); abreCorreo(a);
+  });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', monta); else monta();
 })();

@@ -142,7 +142,7 @@ MP.zonas = el => {
   el.innerHTML = `<div class="env">
   <p class="antetitulo">Municipios</p>
   <h2 id="h-zonas">Dónde estamos ahora</h2>
-  <p class="zn-sub">Cada mes abrimos un municipio. Cuando cierra, pasamos al siguiente.</p>
+  <p class="zn-sub">Cada mes abrimos uno o dos municipios. Cuando uno cierra, pasamos al siguiente.</p>
   <div>
   <article class="zn-ahora">
     <div class="zn-ahora-t">
@@ -162,7 +162,7 @@ MP.zonas = el => {
   <p class="zn-despues"><span>Después, en estudio:</span> ${DESPUES.map(d => `<span class="zn-chip">${d}</span>`).join('')}</p>
   </div>
   <aside class="ayto">
-    <p><b>Para ayuntamientos.</b> ¿Quieres que tu municipio sea el siguiente? Te contamos cómo funciona.</p>
+    <p><b>Para ayuntamientos.</b> ¿Quiere que su municipio sea el siguiente? Le contamos cómo funciona.</p>
     <a class="btn btn-borde btn-peq" href="${AYTO}">Proponer mi municipio</a>
   </aside>
 </div>`;

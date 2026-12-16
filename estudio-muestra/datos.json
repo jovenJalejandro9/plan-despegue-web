@@ -201,7 +201,7 @@
    "servicios": [
     {
      "id": "recogido",
-     "n": "Recogido o semirecogido",
+     "n": "Recogido o semirrecogido",
      "d": "Invitadas, comuniones y graduaciones",
      "precio": "45 € / 32 €",
      "corto": "Recogido",
@@ -352,7 +352,7 @@
  ],
  "resenasLista": [
   {
-   "n": "Pilar Gómez",
+   "n": "Pilar G.",
    "autor": "Local Guide · 41 reseñas",
    "color": "#7A6A4F",
    "estrellas": 5,
@@ -360,7 +360,7 @@
    "t": "Voy con Rocío desde que abrieron y ahora también traigo a mi hija. Tengo bastantes canas y me las cubre sin que quede ese color plano de tinte. Y antes de empezar te dice lo que va a costar, así que al pagar no hay sorpresas."
   },
   {
-   "n": "Lucía Ramos",
+   "n": "Lucía R.",
    "autor": "12 reseñas",
    "color": "#8B5A36",
    "estrellas": 4,
@@ -376,7 +376,7 @@
    "t": "Dani me corta desde que me vine a vivir a Linares, hace ya dos años. Degradado perfecto y 14,50€ con lavado. Recomiendo 100%"
   },
   {
-   "n": "Raquel Peña",
+   "n": "Raquel P.",
    "autor": "6 reseñas · 2 fotos",
    "color": "#6B4F7A",
    "estrellas": 5,
@@ -384,7 +384,7 @@
    "t": "Tengo el pelo muy rizado y siempre salía de las peluquerías con forma de triángulo. Nerea me lo corta en seco, rizo a rizo, y por fin tiene forma. Tarda más que un corte normal pero merece la pena!!"
   },
   {
-   "n": "Ana Belén Torres",
+   "n": "Ana Belén T.",
    "autor": "3 reseñas",
    "color": "#5C6B45",
    "estrellas": 5,
@@ -392,7 +392,7 @@
    "t": "Nerea le hizo el recogido a mi hija para la comunion y aguanto perfecto todo el dia, hasta despues del convite. Repetiremos seguro 😊"
   },
   {
-   "n": "MERCEDES ALONSO",
+   "n": "Mercedes A.",
    "autor": "1 reseña",
    "color": "#7A4F55",
    "estrellas": 5,
@@ -403,7 +403,7 @@
  "notasCarta": [
   [
    "gota",
-   "Si es tu primer tinte con nosotras, pásate 48 horas antes para la prueba de alergia. Es gratis y son 5 minutos."
+   "Si es tu primer tinte con nosotros, pásate 48 horas antes para la prueba de alergia. Es gratis y son 5 minutos."
   ],
   [
    "reloj",

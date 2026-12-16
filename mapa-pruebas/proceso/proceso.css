@@ -41,7 +41,7 @@
   .proc-nav{display:flex}
   .proc-pista{grid-auto-columns:340px;column-gap:20px}
 }
-@media (min-width:900px){.proc{padding:96px 0 80px}.proc h2{font-size:44px;line-height:52px;letter-spacing:-1px}.proc-pista{grid-auto-columns:360px}}
+@media (min-width:900px){.proc{padding:96px 0 80px}.proc h2{font-size:48px;line-height:56px;letter-spacing:-1px}.proc-pista{grid-auto-columns:360px}}
 @media (prefers-reduced-motion:reduce){.proc-t,.proc-prog i,.proc-b{transition:none}}
 
 /* fijo con el scroll: la pista no se arrastra a mano (la mueve el scroll vertical) */

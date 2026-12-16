@@ -301,8 +301,20 @@ document.querySelectorAll('.tz_nube .tz_p').forEach(function (p) {
     e.preventDefault();
     if (location.hash !== enlace.hash) history.pushState(null, '', enlace.hash);
     g.t = tq.fin = -Infinity; tq.on = false;
-    scrollTo({ top: y1, behavior: 'instant' });
+    /* viaje propio y siempre suave (Alex, 15-dic: el menú nunca salta) */
+    var dist = y1 - y0, dur = quieto ? 0 : Math.min(1100, 520 + Math.abs(dist) * .06), t0 = performance.now(), mio = ++viaje;
+    if (!dur) { scrollTo({ top: y1, behavior: 'instant' }); viaje = 0; return; }
+    document.documentElement.classList.add('tz_directo');
+    (function paso(ahora) {
+      if (mio !== viaje) return;
+      var k = Math.min(1, (ahora - t0) / dur), e2 = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      scrollTo({ top: y0 + dist * e2, behavior: 'instant' });
+      if (k < 1) requestAnimationFrame(paso); else { viaje = 0; document.documentElement.classList.remove('tz_directo'); }
+    })(t0);
   });
+  var viaje = 0;
+  function corta() { if (viaje) { viaje = 0; document.documentElement.classList.remove('tz_directo'); } }
+  ['wheel', 'touchstart', 'keydown'].forEach(function (t) { addEventListener(t, corta, { capture: true, passive: true }); });
 
   /* Rueda, trackpad, dedo y teclado avanzan un paso por gesto. */
   function dentro() { var y = scrollY; return y >= anclaY(0) - 2 && y <= anclaY(ult) + 2; }
@@ -359,7 +371,7 @@ document.querySelectorAll('.tz_nube .tz_p').forEach(function (p) {
   var yAntes = scrollY;
   function alScroll() {
     var y = scrollY, a0 = anclaY(0), aN = anclaY(ult), ahora = performance.now();
-    var usuario = ahora - g.t < 140 || tq.on || ahora - tq.fin < 1500;
+    var usuario = !viaje && ahora - g.t < 140 || tq.on || ahora - tq.fin < 1500;
     if (usuario && !g.nativo && !(tq.dec === 'nativo')) {
       if (yAntes < a0 - 1 && y > a0 + 1 && y < aN) { scrollTo({ top: a0, behavior: 'instant' }); g.hecho = true; g.tc = ahora; y = a0; }
       else if (yAntes > aN + 1 && y < aN - 1 && y > a0) { scrollTo({ top: aN, behavior: 'instant' }); g.hecho = true; g.tc = ahora; y = aN; }
@@ -368,7 +380,7 @@ document.querySelectorAll('.tz_nube .tz_p').forEach(function (p) {
   }
   /* si sueltas a medio camino (arrastrando la barra), se asienta en el paso */
   addEventListener('scrollend', function () {
-    if (act < 0 || !dentro() || tq.on || performance.now() - g.t < 200) return;
+    if (viaje || act < 0 || !dentro() || tq.on || performance.now() - g.t < 200) return;
     var y = anclaY(act); if (Math.abs(scrollY - y) > 2) scrollTo({ top: y, behavior: 'instant' });
   });
 

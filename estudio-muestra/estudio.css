@@ -10,12 +10,12 @@
 .est .antetitulo{color:var(--azul-o)}
 .est-nav{gap:6px 22px}
 .est-nav #imprimir{margin-left:4px}
-@media (max-width:640px){.est-nav a{display:none}}
+@media (max-width:640px){.est-nav a:not(.btn){display:none}}
 
 /* ——— portada ——— */
 .est-portada{padding:36px 0 40px;overflow:hidden}
 .est-portada-in{display:grid;gap:36px}
-.est-portada h1{font-size:44px;line-height:48px;letter-spacing:-1px;margin-top:14px}
+.est-portada h1{font-size:34px;line-height:40px;letter-spacing:-.6px;margin-top:14px}
 .est-meta{font-size:15px;line-height:22px;color:var(--suave);margin-top:10px;font-variant-numeric:tabular-nums}
 .est-entrada{font-size:19px;line-height:29px;margin-top:22px;max-width:540px}
 .est-indice{list-style:none;padding:0;margin-top:28px;border-top:1px solid var(--linea)}
@@ -34,7 +34,7 @@
 .est-sec{padding:72px 0 8px}
 .est-kicker{display:flex;align-items:center;gap:12px;font-size:13px;line-height:18px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
 .est-kicker::after{content:"";flex:1;height:1px;background:var(--linea)}
-.est-sec h2{font-size:32px;line-height:38px;letter-spacing:-.6px;margin-top:16px;max-width:720px}
+.est-sec h2{font-size:30px;line-height:36px;letter-spacing:-.4px;margin-top:16px;max-width:720px}
 
 .tarjeta{border:1px solid var(--linea);border-radius:20px;padding:22px 20px;background:#fff}
 .t-et{font-size:13px;line-height:18px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
@@ -213,9 +213,9 @@ figcaption span{flex:0 0 auto;font-weight:500;color:var(--cota-o);font-variant-n
 @media (min-width:700px){
   .est-env{width:min(100% - 80px,1120px)}
   .est-portada{padding:64px 0 48px}
-  .est-portada h1{font-size:64px;line-height:68px;letter-spacing:-1.8px}
+  .est-portada h1{font-size:48px;line-height:54px;letter-spacing:-1px}
   .est-sec{padding:112px 0 8px}
-  .est-sec h2{font-size:44px;line-height:50px;letter-spacing:-1px}
+  .est-sec h2{font-size:48px;line-height:56px;letter-spacing:-1px}
   .tarjeta{padding:28px}
   .mer-grid{grid-template-columns:1.25fr 1fr}
   .cerca-lista li{grid-template-columns:minmax(0,1fr) 90px 120px 90px;grid-template-areas:"n k s r";align-items:center}

@@ -76,7 +76,7 @@
 /* versión en página (Negocio Local) */
 .wa-seccion{padding:72px 20px;background:var(--wa-gris)}
 .wa-seccion-in{max-width:1080px;margin:0 auto;display:grid;gap:32px;align-items:center}
-.wa-seccion h2{margin:0;font:500 clamp(30px,4.4vw,44px)/1.1 var(--wa-f);letter-spacing:-.02em;text-wrap:balance}
+.wa-seccion h2{margin:0;font:500 clamp(30px,4.4vw,48px)/1.18 var(--wa-f);letter-spacing:-.02em;text-wrap:balance}
 .wa-seccion p.wa-lema{margin:14px 0 0;font-size:18px;line-height:1.5;color:var(--wa-suave);max-width:36ch}
 .wa-tarjeta{background:#fff;border-radius:22px;box-shadow:0 1px 2px rgba(16,34,58,.08),0 24px 48px -24px rgba(16,34,58,.30);max-width:460px;width:100%;justify-self:center}
 @media (min-width:860px){.wa-seccion{padding:112px 32px}.wa-seccion-in{grid-template-columns:1fr 440px;gap:64px}.wa-tarjeta{justify-self:end}}
@@ -90,7 +90,7 @@
 .wa-gancho{padding:8px 20px 56px}
 .wa-gancho-in{max-width:1080px;margin:0 auto;display:grid;gap:22px;padding:28px 24px;border-radius:24px;background:#fff;
   box-shadow:inset 0 0 0 1px var(--wa-linea),0 1px 2px rgba(16,34,58,.06),0 24px 48px -28px rgba(16,34,58,.30)}
-.wa-gancho h2{margin:0;font:500 clamp(26px,3.4vw,36px)/1.12 var(--wa-f);letter-spacing:-.02em;color:var(--wa-tinta);text-wrap:balance}
+.wa-gancho h2{margin:0;font:500 clamp(30px,3.4vw,40px)/1.18 var(--wa-f);letter-spacing:-.02em;color:var(--wa-tinta);text-wrap:balance}
 .wa-gancho p{margin:8px 0 0;font-size:17px;line-height:1.5;color:var(--wa-suave);text-wrap:pretty}
 .wa-gancho-f{display:grid;gap:10px;margin:0}
 .wa-gancho-f label{display:block}
@@ -111,3 +111,25 @@
 @media (max-width:639px){html.invitado .wa-lanza{bottom:84px}}
 /* pantallas de 320-359 px (iPhone SE 1.ª gen., Android pequeños): que el gancho no empuje la página de lado */
 @media (max-width:359px){.wa-gancho{padding-inline:12px}.wa-gancho-in{padding:24px 18px}.wa-gancho-f .wa-ir{padding:0 16px}}
+
+/* tarjeta de correo (wa.js): la dirección y tres salidas, para que un mailto: sin app de correo no se quede muerto */
+.co-tarjeta{position:fixed;z-index:90;width:300px;padding:18px 18px 14px;border-radius:18px;background:#fff;
+  box-shadow:0 0 0 1px rgba(16,34,58,.06),0 2px 6px rgba(16,34,58,.10),0 24px 48px -18px rgba(16,34,58,.45);
+  opacity:0;transform:translateY(6px) scale(.97);transform-origin:50% 0;transition:opacity .18s var(--wa-ease),transform .22s var(--wa-ease)}
+.co-tarjeta.ver{opacity:1;transform:none}
+.co-cerrar{position:absolute;right:8px;top:8px;width:34px;height:34px;border:0;border-radius:50%;background:none;color:var(--wa-suave);display:grid;place-items:center;cursor:pointer}
+.co-cerrar:hover{background:var(--wa-gris)}
+.co-cerrar svg{width:18px;height:18px}
+.co-et{margin:0;font-size:13px;color:var(--wa-suave)}
+.co-dir{margin:2px 0 12px;font-size:17px;font-weight:600;letter-spacing:-.01em;user-select:all;word-break:break-all}
+.co-ops{display:grid;gap:6px}
+.co-op{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--wa-gris);color:var(--wa-tinta);
+  font:600 15px/1.2 var(--wa-f);text-decoration:none;text-align:left;cursor:pointer;transition:background .15s var(--wa-ease),transform .12s var(--wa-ease)}
+.co-op:hover{background:#ECEFF3}
+.co-op:active{transform:scale(.98)}
+.co-op:focus-visible,.co-cerrar:focus-visible{outline:3px solid #3A5BFF;outline-offset:2px}
+.co-op svg{width:20px;height:20px;flex:none;color:#3A5BFF}
+.co-op.ok{background:#E6F6EC;color:#0F6B37}
+.co-op.ok svg{color:#0F8445}
+@media (max-width:639px){.co-tarjeta{left:0;right:0;bottom:0;top:auto;width:auto;border-radius:22px 22px 0 0;padding:20px 20px max(18px,env(safe-area-inset-bottom));transform:translateY(24px)}}
+@media (prefers-reduced-motion:reduce){.co-tarjeta{transition:opacity .15s}}

@@ -181,7 +181,7 @@
 }
 @media (min-width:900px){
   .zn{padding:96px 0}
-  .zn h2{font-size:44px;line-height:52px;letter-spacing:-1px}
+  .zn h2{font-size:48px;line-height:56px;letter-spacing:-1px}
   /* escritorio: línea horizontal */
   .zn-ruta{grid-template-columns:repeat(7,minmax(0,1fr));margin-top:28px}
   .zn-p{display:flex;flex-direction:column;align-items:flex-start;padding:0 14px 0 0}

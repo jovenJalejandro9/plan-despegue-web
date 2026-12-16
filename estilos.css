@@ -452,7 +452,7 @@ body.maqueta .nivel[data-n]:after{right:8px;top:8px}
   .esc-impresa{grid-column:2;margin:0}
   .esc-cartel .prueba{max-width:none}
   .esc-impresa .pie-pz{font-size:11px;line-height:14px;text-align:left!important}
-  .sel h2{font-size:28px;line-height:34px}
+  .sel h2{font-size:30px;line-height:36px}
   .t-compara,.t-compara tbody,.t-compara tfoot,.t-compara caption{display:block}
   .t-compara thead{display:none}
   .t-compara caption{padding:0 0 10px;background:var(--gris)}
@@ -528,7 +528,7 @@ body.maqueta .nivel[data-n]:after{right:8px;top:8px}
   .sel-txt{grid-row:1/span 2}
   .sel-otra{grid-column:2;grid-row:2;margin:28px 0 0;padding:28px 0 0 40px;border-left:1px solid rgba(255,255,255,.14)}
   .sel-otra-t{font-size:18px;line-height:26px}
-  .sel h2{font-size:44px;line-height:52px;letter-spacing:-1px}
+  .sel h2{font-size:48px;line-height:56px;letter-spacing:-1px}
   .sel-txt{grid-column:1}
   .sel-lado{grid-column:2;margin-top:36px;padding:0 0 0 40px;border-top:0;border-left:1px solid rgba(255,255,255,.14);gap:22px;grid-row:1}
   .sel-cifras{gap:24px}
@@ -764,7 +764,7 @@ body.maqueta .t-compara [data-n]:after,body.maqueta .tabla-env [data-n]:after{ri
   .preg-env{display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:72px;align-items:start}
   .contacto{margin-top:76px;padding:32px;position:sticky;top:96px}
   .cierre{padding:88px 0}
-  .cierre h2{font-size:44px;line-height:52px;letter-spacing:-1px}
+  .cierre h2{font-size:48px;line-height:56px;letter-spacing:-1px}
   .pie-in{grid-template-columns:2fr 1fr 1fr;column-gap:48px}
 }
 .huecos summary{font-size:12px;padding:6px 12px}
@@ -951,7 +951,7 @@ body.maqueta .t-compara [data-n]:after,body.maqueta .tabla-env [data-n]:after{ri
 .sec.nlb{padding:64px 0 72px;background:var(--gris);text-align:center}
 .nl-in{display:flex;flex-direction:column;align-items:center}
 .nl-pas a{background:#fff;box-shadow:0 0 0 1px var(--linea)}
-.sec.nlb h2{margin-top:20px;font-size:32px;line-height:40px;letter-spacing:-.5px;max-width:840px}
+.sec.nlb h2{margin-top:20px;font-size:30px;line-height:36px;letter-spacing:-.4px;max-width:840px}
 .grad-mun{color:var(--azul-o)}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   .grad-mun{background:linear-gradient(95deg,#00A693 0%,#3A5BFF 48%,#FF2E88 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em;margin-bottom:-.08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -1168,6 +1168,13 @@ html:not(.invitado) .aviso-sel{display:none}
   .em-tabs button i{display:none}
   .em-g{grid-template-columns:minmax(0,1fr)}
   .em-tm{display:none}
+  /* en móvil cada vista ocupa lo mismo: sin las letras en Diseño (ya están en el estudio) y con la web más baja */
+  .em-dis>.em-t+.em-t{display:none}
+  .em-dis .em-web{flex:none;min-height:0;height:118px}
+  .em-comp{padding:14px}
+  .em-comp-top{flex-direction:column;align-items:flex-start;gap:2px}
+  .em-comp-top .em-n{font-size:22px;line-height:28px}
+  .em-gap{flex-direction:column;align-items:flex-start;gap:2px}
 }
 @media (min-width:640px){
   .bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}

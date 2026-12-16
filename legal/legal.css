@@ -6,7 +6,7 @@
 .lg-top h1{font-size:34px;line-height:40px;letter-spacing:-.6px;margin-top:12px;max-width:760px}
 .lg-entrada{font-size:18px;line-height:28px;color:var(--suave);max-width:660px;margin-top:14px}
 .lg-meta{font-size:14px;color:var(--suave);margin-top:14px}
-@media (min-width:700px){.lg-top h1{font-size:46px;line-height:52px;letter-spacing:-1px}}
+@media (min-width:700px){.lg-top h1{font-size:48px;line-height:54px;letter-spacing:-1px}}
 
 /* las cinco páginas, como pestañas */
 .lg-paginas{margin-top:28px;border-bottom:1px solid var(--linea)}

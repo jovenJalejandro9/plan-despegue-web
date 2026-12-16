@@ -28,7 +28,7 @@
 
 /* portada de Apuntes */
 .ap-top{padding:56px 0 28px}
-.ap-top h1{font-size:36px;line-height:42px;letter-spacing:-.6px;margin-top:12px;max-width:760px}
+.ap-top h1{font-size:34px;line-height:40px;letter-spacing:-.6px;margin-top:12px;max-width:760px}
 .ap-entrada{font-size:18px;line-height:28px;color:var(--suave);max-width:680px;margin-top:16px}
 .ap-filtro{list-style:none;padding:0;margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
 .ap-filtro li{padding:6px 14px;border-radius:999px;background:var(--ft);color:var(--fo);font-size:14px;font-weight:500}
@@ -49,8 +49,8 @@
 .art-env{max-width:760px}
 .miga{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--suave)}
 .miga a{color:var(--azul-o);text-decoration:none}
-.art h1{font-size:32px;line-height:38px;letter-spacing:-.5px;margin-top:18px}
-@media (min-width:700px){.art h1{font-size:44px;line-height:50px;letter-spacing:-.9px}}
+.art h1{font-size:34px;line-height:40px;letter-spacing:-.6px;margin-top:18px}
+@media (min-width:700px){.art h1{font-size:48px;line-height:54px;letter-spacing:-1px}}
 .art-lead{font-size:19px;line-height:29px;margin-top:18px}
 .art-meta{font-size:14px;color:var(--suave);margin-top:14px}
 .art-cuerpo{font-size:17px;line-height:28px}
