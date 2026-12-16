@@ -246,7 +246,20 @@ html.invitado .tz-baja{bottom:82px}
   box-shadow:0 0 0 1px rgba(16,34,58,.07),0 24px 48px -26px rgba(16,34,58,.45);
   opacity:0;translate:-18px 0;scale:.96;transition:opacity .5s,translate .7s var(--e),scale .7s var(--e)}
 .tz_act .tz_sal.tz_ve{opacity:1;translate:0 0;scale:1}
-.tz_sal.tz_si{top:66px}
+.tz_sal.tz_si{top:51px;display:grid;grid-template-columns:112px minmax(0,1fr);row-gap:14px}
+.tz_coste{grid-column:1/-1;display:grid;grid-template-columns:1fr 108px auto;align-items:center;gap:8px 18px;
+  border-top:1px solid #e1e7f0;padding:14px 4px 3px;color:var(--suave);text-decoration:none;font-size:18px;line-height:24px;
+  font-weight:450;letter-spacing:-.02em;visibility:hidden}
+.tz_coste strong{font-size:23px;letter-spacing:.17em;font-weight:550}
+.tz_coste span:last-of-type,.tz_coste strong:last-of-type,.tz_coste svg{color:var(--azul-o);font-weight:600}
+.tz_coste svg{grid-column:3;grid-row:1/3;transition:translate .24s var(--e)}
+.tz_coste:hover svg,.tz_coste:focus-visible svg{translate:3px 0}
+.tz_act .tz_sal.tz_ve .tz_coste{visibility:visible}
+@media(prefers-reduced-motion:no-preference){
+  .tz_act .tz_sal.tz_ve .tz_coste{animation:tz-coste .5s .35s var(--e) backwards}
+  .tz_act .tz_sal.tz_ve .tz_coste strong:last-of-type{animation:tz-coste .4s .65s var(--e) backwards}
+  @keyframes tz-coste{from{opacity:0;transform:translateY(-5px)}}
+}
 .tz_sal.tz_no{top:430px;background:#F7F8FA;box-shadow:inset 0 0 0 1.5px #E3E8EF}
 .tz_sal figure{position:relative;margin:0;width:112px;height:150px;flex:none;border-radius:14px}
 .tz_sal figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:14px;box-shadow:0 0 0 1px rgba(16,34,58,.08)}
@@ -278,7 +291,9 @@ html.invitado .tz-baja{bottom:82px}
   .tz_sal{left:194px;width:326px;gap:16px;padding:14px;box-sizing:border-box}
   .tz_sal figure{width:84px;height:112px}
   .tz_sal b{font-size:25px;line-height:29px}.tz_sal small{font-size:17px;line-height:21px}
-  .tz_sal.tz_si{top:75px}
+  .tz_sal.tz_si{top:55px;grid-template-columns:84px minmax(0,1fr)}
+  .tz_coste{grid-template-columns:1fr auto auto;gap:7px 12px;padding:13px 0 2px;font-size:17px}
+  .tz_coste strong{font-size:21px;letter-spacing:.12em}
   .tz_sal.tz_no{top:420px}
   .tz-fin .tz-txt.tz_dec{left:0;width:178px}
   .tz_dec b{font-size:26px}

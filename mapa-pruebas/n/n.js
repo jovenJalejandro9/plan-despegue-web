@@ -22,9 +22,10 @@ if (cvH) cvH.style.display = 'none';
 const movil = () => esc.clientWidth < 900;
 const M = 16;   // margen de seguridad con los bordes de la escena
 
-/* ===== Estilos del mapa (?m=0|1|2|3; por defecto 1 · Brisa en toda la web) ===== */
+/* La portada usa la trama fina. Las demás páginas mantienen su estilo. */
+const portada = sec.classList.contains('portada-mapa');
 const _qm = MP.q.get('m');
-let ESTILO = _qm !== null && !isNaN(+_qm) ? Math.max(0, Math.min(3, +_qm)) : 1;
+const ESTILO = _qm !== null && !isNaN(+_qm) ? Math.max(0, Math.min(4, +_qm)) : (portada ? 4 : 1);
 
 /* ===== Disposición del banner ===== */
 // una página que fija la suya (data-n-disp, negocio-local) queda en esa disposición y en el ritmo 2, sin selector; la maqueta n.html elige con ?d y ?r
@@ -110,7 +111,7 @@ function coloca(W, H) {
   { const v = LY, th = cam.th; LY = L1; cam.th = L1.th0; TOP1 = 1e9; for (const [x, y, c2] of PTS) if (!c2) TOP1 = Math.min(TOP1, proy(...mundo(x, y, c2))[1]); LY = v; cam.th = th; }
   aplicaCam(); cam.th = LY.th0;
   return { paso: +((m ? (DISP === 2 ? 7.6 : 6.4) : 7.4) / L1.s).toFixed(2),   // d2 en móvil: mapa a todo lo ancho, puntos algo más separados (menos trabajo)
-    radio: m ? 1.75 : 2.3, alto: m ? 10 : 15,
+    radio: ESTILO === 4 ? (m ? 1.5 : 1.75) : (m ? 1.75 : 2.3), alto: m ? 10 : 15,
     f: (x, y, c2) => { const [wx, wy] = mundo(x, y, c2); const [sx, sy, p] = proy(wx, wy); return [sx, sy, p * (LY.s / L1.s) ** .85 * (c2 ? .92 : 1)]; } };
 }
 
@@ -140,7 +141,6 @@ const SEL = {
   }
 };
 const A = SEL.avisos;
-const portada = sec.classList.contains('portada-mapa');
 const MATERIAL = [   // cada negocio con sus piezas elegidas y los avisos que le cuadran
   { id: 'flor', piezas: ['ficha:flor', 'tarjeta:flor', 'post:flor', 'marca:flor'], av: { ficha: [A.encontrado], tarjeta: [A.tarjetas, A.tarjetaQR], post: [A.instagram], marca: [A.marca] } },
   { id: 'argania', piezas: ['ficha:argania', 'atril:argania-whatsapp', 'tarjeta:argania'], av: { ficha: [A.resena], atril: [A.hogazas], tarjeta: [A.tarjetas, A.tarjetaQR] } },
@@ -155,7 +155,13 @@ const MATERIAL = [   // cada negocio con sus piezas elegidas y los avisos que le
   { id: 'arco', piezas: ['tarjeta:arco'], av: { tarjeta: [A.tarjetas, A.tarjetaQR] } }
 ];
 // Solo en la portada general. En la campaña se conserva la selección original.
-if (portada) MATERIAL.push({ id: 'optica', piezas: ['web:optica'], av: { web: [A.cita, A.publicada] } });
+if (portada) {
+  MATERIAL.push({ id: 'optica', piezas: ['web:optica'], av: { web: [A.cita, A.publicada] } });
+  ESC.NEG.argania.movil = RAIZ + '../portada-viva/img/movil-obrador.webp?v=f6';
+  const obrador = MATERIAL.find(n => n.id === 'argania');
+  obrador.piezas.push('movil:argania');
+  obrador.av.movil = [A.hogazas, A.pedidoWeb];
+}
 const ANON = [A.publicada, A.visitada, A.pedidoWeb, A.cita, A.whatsapp, A.tarjetaQR, A.qr, A.navidad, A.tarjetas, A.marca, A.instagram];   // los puntos que solo se encienden
 const avisoDe = (n, spec) => { if (!spec) return n.av0; const v = n.av && (n.av[spec] || n.av[spec.split(':')[0]]); return v ? v[(Math.random() * v.length) | 0] : n.av0; };
 const AV = { tarjeta: A.tarjetas };
@@ -184,7 +190,7 @@ function puntosDeTierra(G) {
 }
 function reparte(sel) {
   // la floristería en el centro, los demás negocios con material repartidos; el resto, negocios sin material
-  const orden = [3, 0, 4, 1, 5, 6, 2, 7, 8, 9, 10, 15];
+  const orden = [3, portada ? 18 : 0, 4, 1, 5, 6, 2, 7, 8, 9, 10, 15];
   NEGOCIOS = sel.map((g, i) => ({ id: 'n' + i, g, anon: true }));
   MATERIAL.forEach((m, j) => Object.assign(NEGOCIOS[orden[j]], m, { anon: false }));
   NEGOCIOS.forEach((n, i) => { n.av0 = n.anon ? ANON[i % ANON.length] : avisoDe(n, n.piezas[0]); });
@@ -323,7 +329,7 @@ function fx(p) {
 }
 function nodoWeb(id = 'flor') {
   const el = document.createElement('figure'); el.className = 'pz pz-web'; el.style.setProperty('--fc', C.azul);
-  el.innerHTML = `<div class="pz-obj"><img src="${RAIZ}n/img/pantalla-${id}.webp?v=f4" alt="" width="902" height="558" decoding="async"></div>`;   // la web sola: web-<id> sin la barra del navegador (recortada en pantalla-<id>)
+  el.innerHTML = `<div class="pz-obj"><img src="${RAIZ}n/img/pantalla-${id}.webp?v=f5" alt="" width="902" height="558" decoding="async"></div>`;   // la web sola: web-<id> sin la barra del navegador (recortada en pantalla-<id>)
   return el;
 }
 function sueltaPieza(p) { if (!p || p.baja) return; p.baja = 1; p.tb = vt; if (p.vid) try { p.vid.pause(); } catch (e) {} p.nodo.classList.add('sale'); p.nodo.classList.remove('ve'); luego(620, () => { liberaVid(p); p.w.remove(); const i = PZ.indexOf(p); if (i >= 0) PZ.splice(i, 1); }); }
@@ -483,33 +489,28 @@ const RITMOS = {
     let k = 0;
     const rnd = (a, b) => a + Math.random() * (b - a);
     /* reparto: una baraja de tipos de pieza que se va sacando, para que en ~20 s salgan casi todos (webs de varios negocios) */
-    let baraja = [], primeraWeb = portada;
+    // Separar los dos retratos y espaciarlos entre trabajos distintos.
+    const retratos = portada ? ['web:optica', 'movil:argania'] : [];
+    let baraja = [], turno = 0, intervalo = 0;
     const TIPOS = ['web', 'tarjeta', 'movil', 'post', 'atril', 'web', 'ficha', 'marca', 'tarjeta', 'web', 'atril', 'movil', null, null];
     const saca = () => { if (!baraja.length) { baraja = TIPOS.slice().sort(() => Math.random() - .5); } return baraja.shift(); };
     let usados = [];
     const destino = (desde, evita) => {
       for (let i = 0; i < 4; i++) {
         const t = saca();
-        // La primera web muestra una persona. Después vuelve a entrar toda la selección.
-        if (primeraWeb && t === 'web') {
-          primeraWeb = false;
-          const optica = NEGOCIOS.find(n => n.id === 'optica');
-          if (optica !== evita && optica !== desde && !vivos().some(s => s.neg === optica)) {
-            usados.push(optica);
-            return [optica, 'web:optica'];
-          }
-        }
         if (t === null) { const n = elige(n => n.anon && n !== evita, .2); if (n) return [n, null]; continue; }
-        const conT = n => n !== evita && !n.anon && n.piezas.some(s => s.startsWith(t + ':'));
+        const deTipo = s => s.startsWith(t + ':') && !retratos.includes(s);
+        const conT = n => n !== evita && !n.anon && n.piezas.some(deTipo)
+          && !(turno === 1 && n.id === 'argania');
         const n = elige(n => conT(n) && !usados.includes(n), .22) || elige(conT, .12); if (!n) continue;
-        const ops = n.piezas.filter(s => s.startsWith(t + ':')), sp = ops[(Math.random() * ops.length) | 0];
+        const ops = n.piezas.filter(deTipo), sp = ops[(Math.random() * ops.length) | 0];
         usados.push(n); if (usados.length > 5) usados.shift();
         return [n, sp];
       }
       const n = elige(n => n !== evita, .12); return n ? [n, null] : null;
     };
     const plan = (n, sp) => {   // qué trae el negocio y de qué color se pinta (la estela llega ya de ese color)
-      const tipo = sp && sp.split(':')[0], grande = tipo === 'web' || tipo === 'marca' || (!movil() && Math.random() < .2);
+      const tipo = sp && sp.split(':')[0], grande = tipo === 'web' || tipo === 'marca' || sp === 'movil:argania' || (!movil() && Math.random() < .2);
       const datos = avisoDe(n, sp), talla = grande && tipo !== 'tarjeta' ? 'grande' : 'normal', color = FCOL[datos[3]] || C.azul;
       // se reserva ANTES de lanzar la estela: si no cabe ni su pieza ni su aviso, no se va a ese negocio
       const st = reserva(n, { pieza: sp, talla, color, datos, aviso: Math.random() < .85, avisoSiFalla: 1, peq: movil() ? 1 : 0, vida: 9000 });   // tope de seguridad: se retira al llegar la siguiente
@@ -576,10 +577,25 @@ const RITMOS = {
     };
     const parada = desde => {
       gid++;
-      const d1 = destino(desde);
-      if (!d1) { luego(500, () => parada(desde)); return; }
-      const [n, sp] = d1, pn = plan(n, sp);
-      if (!pn) { luego(120, () => parada(desde)); return; }   // no cabe: otro destino enseguida
+      // Un retrato solo cuenta si cabe la foto. Si no, el recorrido continúa
+      // con otra pieza y vuelve a probar cuando la zona se ha despejado.
+      let n, pn;
+      if (retratos.length && !intervalo) {
+        const sp = retratos[turno % retratos.length];
+        n = NEGOCIOS.find(b => b.piezas?.includes(sp));
+        if (n !== desde && !SIT.some(s => s.neg === n)) {
+          pn = plan(n, sp);
+          if (pn && !pn.st.pz) { anula(pn.st); pn = null; }
+          if (pn) { turno++; intervalo = turno === 1 ? 1 : 4; }
+        }
+      }
+      if (!pn) {
+        const d1 = destino(desde);
+        if (!d1) { luego(500, () => parada(desde)); return; }
+        n = d1[0]; pn = plan(n, d1[1]);
+        if (!pn) { luego(120, () => parada(desde)); return; }
+        if (intervalo) intervalo--;
+      }
       // 1 de cada 3 saltos la estela se BIFURCA: tramo común neutro, un brillo tenue en el punto de división y dos ramas, cada una del color de su destino
       const otro = desde && !quieto && k > 0 && (bifDebe = bifDebe || ++desdeBif >= 2) && segundo(desde, n);   // si toca y no hay pareja, en el salto siguiente
       if (otro) { bifurca(desde, n, pn, otro[0], otro[1], () => luego(Math.max(pausaDe(pn), pausaDe(otro[1])), () => parada(n))); return; }
@@ -848,13 +864,23 @@ function limpia() { SIT.slice().forEach(apaga); }
 function composicionQuieta() {   // versión estática: tres negocios en tres puntos de España, dos avisos
   SIT.splice(0).forEach(() => {}); PZ.splice(0).forEach(p => p.w.remove()); AVS.splice(0).forEach(a => a.el.remove()); BLOQ = null;
   const por = id => NEGOCIOS.find(n => n.id === id);
-  enciende(por('sabuesos'), { pieza: 'web:sabuesos', talla: 'grande', aviso: 1 });
-  enciende(por('dulce'), { pieza: 'movil:dulce', talla: 'mini' });
+  if (portada) {
+    enciende(por('argania'), { pieza: 'movil:argania', talla: 'normal' });
+    enciende(por('optica'), { pieza: 'web:optica', talla: 'grande', aviso: 1, peq: movil() });
+  } else {
+    enciende(por('sabuesos'), { pieza: 'web:sabuesos', talla: 'grande', aviso: 1 });
+    enciende(por('dulce'), { pieza: 'movil:dulce', talla: 'mini' });
+  }
   enciende(por('cuba'), { pieza: 'atril:cuba-carta', talla: 'mini', aviso: 1, peq: 1 });
   NEGOCIOS.filter(n => n.anon).slice(0, movil() ? 2 : 5).forEach(n => enciende(n, {}));
   dibuja(0);
 }
-MP.despues(() => MP.geo().then(G => {
+// La portada puede arrancar al medirse el titular, sin esperar al vídeo del regalo.
+const alMedir = portada ? fn => {
+  const listo = () => requestAnimationFrame(fn);
+  document.fonts.load('500 40px "Google Sans Flex"').then(listo, listo);
+} : MP.despues;
+alMedir(() => MP.geo().then(G => {
   G.esp.forEach(r => r.p.forEach(([x, y], i) => { if (i % 2 === 0) PTS.push([x, y, r.can ? 1 : 0]); }));
 
   /* ===== 3 versiones sutiles partiendo del mapa original (sin olas, color con otro formato) ===== */
@@ -894,6 +920,16 @@ MP.despues(() => MP.geo().then(G => {
     : Math.max(0, Math.min(1, ((gx - 85) / 480) * .84 + ((gy - 65) / 490) * .26));
 
   const cfgEstilo = m => {
+    if (m === 4) {   // Trama plana. El color más intenso se reserva para el negocio que se enciende.
+      const papel = OLAS.hex('#d7dfec');
+      return {
+        forma: 1, halo: .22, cimas: 0, introAlto: .12, oleaje: { A: 0 }, efecto: 'brisa',
+        colorBase: (gx, gy, sx, sy, can) => {
+          const u = diagU(gx, gy, can), marca = grad4(u);
+          return [...mezcla(papel, marca, .14), 1, u, mezcla(papel, marca, .44)];
+        }
+      };
+    }
     if (m === 1) {   // 1 · Brisa: misma base fina, tinte pastel equilibrado de los 4 colores (30 %) + barrido suave de luz, cero olas
       return {
         forma: 0, halo: .42, cimas: 0, introAlto: .35, oleaje: { A: 0 }, efecto: 'brisa',

@@ -25,19 +25,19 @@
 <script>/* el invitado se reconoce antes de pintar, para que nada salte */
 (function(){var q=new URLSearchParams(location.search);if(q.get('desde')==='propuesta'||/\/propuesta\//.test(document.referrer))document.documentElement.className+=' invitado';})();</script>
 <link rel="preload" href="fuentes/google-sans-flex-latin-718756.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fuentes/sans.css?v=1797380815">
-<link rel="stylesheet" href="estilos.css?v=1797380815">
-<link rel="stylesheet" href="mapa-pruebas/comun/base.css?v=1797380815">
-<link rel="stylesheet" href="mapa-pruebas/comun/grande.css?v=1797380815">
-<link rel="stylesheet" href="mapa-pruebas/comun/r4.css?v=1797380815">
-<link rel="stylesheet" href="mapa-pruebas/n/n.css?v=1797380815">
-<link rel="stylesheet" href="sub.css?v=1797380815">
-<link rel="stylesheet" href="apuntes/apuntes.css?v=1797380815">
-<link rel="stylesheet" href="wa.css?v=1797380815">
-<link rel="stylesheet" href="nl.css?v=1797380815">
-<link rel="stylesheet" href="como.css?v=1797380815">
-<link rel="stylesheet" href="proceso.css?v=1797380815">
-<link rel="stylesheet" href="recorrido.css?v=1797380815">
+<link rel="stylesheet" href="fuentes/sans.css?v=1797387108">
+<link rel="stylesheet" href="estilos.css?v=1797387108">
+<link rel="stylesheet" href="mapa-pruebas/comun/base.css?v=1797387108">
+<link rel="stylesheet" href="mapa-pruebas/comun/grande.css?v=1797387108">
+<link rel="stylesheet" href="mapa-pruebas/comun/r4.css?v=1797387108">
+<link rel="stylesheet" href="mapa-pruebas/n/n.css?v=1797387108">
+<link rel="stylesheet" href="sub.css?v=1797387108">
+<link rel="stylesheet" href="apuntes/apuntes.css?v=1797387108">
+<link rel="stylesheet" href="wa.css?v=1797387108">
+<link rel="stylesheet" href="nl.css?v=1797387108">
+<link rel="stylesheet" href="como.css?v=1797387108">
+<link rel="stylesheet" href="proceso.css?v=1797387108">
+<link rel="stylesheet" href="recorrido.css?v=1797387108">
 </head>
 <body class="op-n n-hecho n-logo">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -258,6 +258,11 @@
           <div class="tz_sal tz_si">
             <figure class="tz_pack"><img class="tz_k1" src="img/olivo/marca-olivo.webp" alt=""><img class="tz_k2" src="estudio-muestra/img/ad/fachada-despues.webp" alt=""><img class="tz_k3" src="estudio-muestra/img/olivo-portada-movil.webp" alt=""><span class="tz_sello">Es<br>tuyo</span></figure>
             <div><b>Te lo quedas</b><small>Solo entonces pagas, y web, marca, fotos y archivos pasan a ser tuyos.</small></div>
+            <a class="tz_coste" href="#precios" aria-label="Comparar precios. Agencia tradicional, nivel de precio alto. Plan Despegue, nivel de precio bajo.">
+              <span>Agencia tradicional</span><strong aria-hidden="true">€€€€</strong>
+              <span>Plan Despegue</span><strong aria-hidden="true">€</strong>
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+            </a>
           </div>
           <div class="tz_sal tz_no">
             <figure class="tz_pack"><img class="tz_k1" src="img/olivo/marca-olivo.webp" alt=""><img class="tz_k2" src="estudio-muestra/img/ad/fachada-despues.webp" alt=""><img class="tz_k3" src="estudio-muestra/img/olivo-portada-movil.webp" alt=""></figure>
@@ -311,7 +316,6 @@
         <h2 id="h-precios">Trabajo de gran agencia.<br>Ya no es un lujo.</h2>
         <p class="niv-sub" id="niv-sub"></p>
       </div>
-      <div class="ahorro-vuelo" id="ahorro-vuelo"></div>
       <div class="aviso-sel" id="aviso-sel"></div>
     </div>
     <div class="niveles" id="lista-niveles"></div>
@@ -352,11 +356,11 @@
     <details class="contraste-det" id="contraste-det">
       <summary>
         <span class="cd-tit">Lo que cuesta cada pieza por separado</span>
-        <span class="cd-comp"></span>
       </summary>
       <div class="contraste">
         <div class="contraste-txt">
-          <h3 id="comparacion-vuelo"></h3>
+          <div class="cd-planes" role="group" aria-label="Comparar por plan"></div>
+          <h3 id="comparacion-plan" aria-live="polite"></h3>
           <p id="porque"></p>
         </div>
         <div class="compara" id="compara"></div>
@@ -419,18 +423,18 @@
 
 <a class="fijo solo-i" id="fijo-i" href="#portada" data-volver>Volver a mi web</a>
 
-<script src="contenido.js?v=1797380815"></script>
-<script src="letras.js?v=1797380815"></script>
-<script src="app.js?v=1797380815"></script>
-<script src="proceso.js?v=1797380815" defer></script>
-<script src="recorrido.js?v=1797380815" defer></script>
+<script src="contenido.js?v=1797387108"></script>
+<script src="letras.js?v=1797387108"></script>
+<script src="app.js?v=1797387108"></script>
+<script src="proceso.js?v=1797387108" defer></script>
+<script src="recorrido.js?v=1797387108" defer></script>
 <script>window.MP_RAIZ = "mapa-pruebas/"; window.MP_EN_WEB = true;</script>
-<script src="mapa-pruebas/comun/base.js?v=1797380815"></script>
-<script src="mapa-pruebas/comun/piezas.js?v=1797380815"></script>
-<script src="mapa-pruebas/comun/r4.js?v=1797380815"></script>
-<script src="mapa-pruebas/comun/olas.js?v=1797380815" defer></script>
-<script src="mapa-pruebas/comun/estelas.js?v=1797380815" defer></script>
-<script src="mapa-pruebas/n/n.js?v=1797380815" defer></script>
-<script src="nl.js?v=1797380815" defer></script>
+<script src="mapa-pruebas/comun/base.js?v=1797387108"></script>
+<script src="mapa-pruebas/comun/piezas.js?v=1797387108"></script>
+<script src="mapa-pruebas/comun/r4.js?v=1797387108"></script>
+<script src="mapa-pruebas/comun/olas.js?v=1797387108" defer></script>
+<script src="mapa-pruebas/comun/estelas.js?v=1797387108" defer></script>
+<script src="mapa-pruebas/n/n.js?v=1797387108" defer></script>
+<script src="nl.js?v=1797387108" defer></script>
 </body>
 </html>

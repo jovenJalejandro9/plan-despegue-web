@@ -6,7 +6,6 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const at = (k, v) => v ? ` ${k}="${esc(v)}"` : '';
 const H = v => at('data-hueco', v), R = v => at('data-relleno', v);
 const eur = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-const abajo = (n, k) => Math.floor(n / k) * k;
 const invitado = document.documentElement.classList.contains('invitado');
 const q = new URLSearchParams(location.search);
 const PUBLICADA = true;
@@ -258,56 +257,56 @@ tabs.addEventListener('keydown', e => {
 panel.addEventListener('click', e => { const b = e.target.closest('[data-mueve]'); if (b) ponNeg(secAct, negAct + +b.dataset.mueve, true); });
 
 /* 6 · Precios: todo sale de la tabla de piezas, importes sin IVA */
-const pz = D.piezas.filter(p => p.nivel === 'pista' || p.nivel === 'vuelo');
-const NV = D.niveles.find(n => n.id === 'vuelo');
-const precioVuelo = Number(NV.precio.replace(',', '.'));
-const vueloSep = pz.reduce((total, p) => total + p.mercado, 0);
-const umbral = abajo(vueloSep, 50);
-const porSeparado = (umbral < vueloSep ? 'más de ' : '') + eur(umbral) + ' €';
-const conVuelo = NV.precio + ' €';
-const ahorro = eur(Math.round((vueloSep - precioVuelo) / 50) * 50) + '&nbsp;€';
-
-/* El mismo ejemplo acompaña a las tarifas y el desglose. */
-const importes = `
-  <span class="precio-referencia">Por separado<strong>${porSeparado}</strong></span>
-  <span class="precio-plan">Plan ${NV.nombre}<strong>${conVuelo}</strong></span>`;
-const resumen = $('#ahorro-vuelo');
-resumen.style.setProperty('--proporcion', precioVuelo / vueloSep);
-resumen.innerHTML = `
-  <h3>Con ${NV.nombre} ahorras <span>unos ${ahorro}</span></h3>
-  <div class="precio-barras">${importes}</div>
-  <div class="precio-pie"><span>Tarifas de referencia sin IVA</span><a href="#contraste-det">Ver desglose</a></div>`;
+/* Solo comparamos el diseño que se entrega. Las tarifas de imprenta y los
+   soportes físicos se conservan en las fuentes, fuera de esta suma. */
+const referencias = D.niveles.map((nivel, i) => {
+  const incluidos = D.niveles.slice(0, i + 1).map(n => n.id);
+  const piezas = D.piezas.filter(p => incluidos.includes(p.nivel) && (p.soloDiseno ?? p.mercado) > 0);
+  const total = piezas.reduce((suma, p) => suma + (p.soloDiseno ?? p.mercado), 0);
+  return { nivel, piezas, importe: eur(total) + ' €' };
+});
 const desglose = $('#contraste-det');
-resumen.querySelector('a').addEventListener('click', () => { desglose.open = true; });
+const selectorPlan = $('.cd-planes');
+selectorPlan.innerHTML = D.niveles.map(n => `<button type="button" data-plan="${n.id}" aria-controls="compara">${n.nombre}</button>`).join('');
+function compararPlan(id) {
+  const { nivel, piezas, importe } = referencias.find(r => r.nivel.id === id);
+  for (const b of selectorPlan.children) b.setAttribute('aria-pressed', b.dataset.plan === id);
+  $('#comparacion-plan').textContent = `Unos ${importe} por separado. Con Plan Despegue, ${nivel.precio} €.`;
+  $('#compara').innerHTML = `<table class="t-compara">
+    <caption>Tarifas de referencia para ${nivel.nombre}, sin IVA</caption>
+    <thead><tr><th scope="col">Pieza</th><th scope="col" class="tc-f">Tarifa de</th><th scope="col">Precio</th></tr></thead>
+    <tbody>${piezas.map(p => `<tr${p.id === 'web' ? H(D.pistaHueco) : ''}>
+      <th scope="row">${p.unidad ? (p.mercado / p.unidad) + ' ' + p.t.toLowerCase() : p.t}</th>
+      <td class="tc-f">${p.deDiseno || p.de}</td><td>${eur(p.soloDiseno ?? p.mercado)} €</td>
+    </tr>`).join('')}</tbody>
+    <tfoot><tr><th scope="row" colspan="2">Agencia tradicional</th><td>≈ ${importe}</td></tr>
+    <tr class="tc-vuelo"${R(D.nivelesRelleno)}><th scope="row" colspan="2"><span class="tc-marca">Plan ${nivel.nombre}</span></th><td>${nivel.precio} €</td></tr></tfoot>
+  </table>
+  <p class="t-fuentes">Estimación a partir del precio de una web a medida en una agencia pequeña${piezas.length > 1 ? ' y tarifas publicadas por pieza' : ''}. Solo sumamos los trabajos de la tabla, sin impresión ni soportes físicos. ${D.fuentesFecha} <a href="legal/fuentes.html#pieza-a-pieza">Ver las fuentes, con su fecha</a></p>`;
+}
+selectorPlan.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) compararPlan(b.dataset.plan);
+});
+$('#lista-niveles').addEventListener('click', e => {
+  const enlace = e.target.closest('.niv-ref');
+  if (!enlace || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  compararPlan(enlace.dataset.plan);
+  desglose.open = true;
+});
+compararPlan(D.niveles.find(n => n.destaca)?.id || D.niveles[0].id);
 if (location.hash === '#contraste-det') desglose.open = true;
-$('.cd-comp').innerHTML = `<span class="cd-mkt">Precio de mercado:</span> <s>${porSeparado}</s>
-  <span class="cd-fl" aria-hidden="true">→</span><b>En ${NV.nombre}: ${conVuelo}</b>`;
-$('#comparacion-vuelo').textContent = `Por separado, ${porSeparado}. En ${NV.nombre}, ${conVuelo}.`;
-const fuentesA = `<a href="legal/fuentes.html">Ver las fuentes, con su fecha</a>`;
-
-/* Comparación sobria, después de los niveles: la web, la ficha y lo pequeño agrupado (tarjetas, logo y atril) */
-const precioPz = p => p.hasta ? `desde ${eur(p.mercado)} €` : `${eur(p.mercado)} €`;
-const peqT = pz.filter(p => p.grupo === 'mano').reduce((total, p) => total + p.mercado, 0);
-const filasC = [...pz.filter(p => !p.grupo).map(p => ({ t: p.t, de: p.de, pr: precioPz(p), h: p.id === 'web' ? D.pistaHueco : '' })), { t: D.grupo.t, de: D.grupo.de, pr: `${eur(peqT)} €` }];
-$('#compara').innerHTML = `<table class="t-compara">
-  <caption>Cada pieza de Plan Vuelo encargada por separado (sin IVA)</caption>
-  <thead><tr><th scope="col">Pieza</th><th scope="col" class="tc-f">Tarifa de</th><th scope="col">Por separado</th></tr></thead>
-  <tbody>${filasC.map(f => `<tr${H(f.h)}><th scope="row">${f.t}</th><td class="tc-f">${f.de}</td><td>${f.pr}</td></tr>`).join('')}</tbody>
-  <tfoot><tr><th scope="row" colspan="2">Todo por separado</th><td>${porSeparado}</td></tr>
-  <tr class="tc-vuelo"${R(D.nivelesRelleno)}><th scope="row" colspan="2"><span class="tc-marca">Plan Vuelo</span>, todo junto</th><td>${NV.precio} €</td></tr></tfoot>
-</table>
-<p class="t-fuentes">Importes sin IVA. ${D.fuentesFecha} ${fuentesA}</p>`;
 /* Explicación que acompaña a las tarifas al abrir el desglose. */
 $('#porque').outerHTML = `<p class="porque">Combinamos dirección de agencia con agentes de inteligencia artificial que ejecutan en horas lo que normalmente lleva semanas, sin reuniones ni visitas.</p>`;
 
-$('#niv-sub').innerHTML = `<span${H(D.pagoHueco)}>Un solo pago.</span>`;
+$('#niv-sub').innerHTML = `<span${H(D.pagoHueco)}>Un solo pago.</span> Precios sin IVA.`;
 $('#aviso-sel').innerHTML = `<a class="solo-i" href="${esc(volver)}" data-volver>Volver a mi web <span aria-hidden="true">→</span></a>`;
 const waTxt = (n, esSusc) => esSusc ? `Hola, quiero información sobre ${n}.` : `Hola, estoy interesado en el plan ${n}.`;
 const boton = (n, cls, txt, esSusc = false) => D.contacto.whatsapp
   ? `<a class="${cls}" href="https://wa.me/${D.contacto.whatsapp}?text=${encodeURIComponent(waTxt(n, esSusc))}" target="_blank" rel="noopener">${txt}</a>`
   : `<a class="${cls}" href="mailto:${D.contacto.correo}?subject=${encodeURIComponent((esSusc ? 'Información · ' : 'Plan ') + n)}&body=${encodeURIComponent(waTxt(n, esSusc))}">${txt}</a>`;
 const fmtPrecio = (v, u) => { const [e, d] = String(v).split(','); return d ? `${e}<span>,${d} ${u}</span>` : `${e}<span> ${u}</span>`; };
-$('#lista-niveles').innerHTML = D.niveles.map(n => {
+$('#lista-niveles').innerHTML = referencias.map(({ nivel: n, importe }) => {
   const dest = !!n.destaca;
   const pedir = boton(n.nombre, dest ? 'btn niv-cta' : 'btn btn-borde niv-cta', `Elegir ${n.nombre}`);
   const cuerpo = `${n.previo ? `<p class="niv-previo">${n.previo}</p>` : ''}
@@ -316,6 +315,10 @@ $('#lista-niveles').innerHTML = D.niveles.map(n => {
     <div class="niv-top">
       <div class="niv-tit"><h3>${n.nombre}</h3>${dest ? `<span class="niv-badge">${n.destaca}</span>` : ''}</div>
       <p class="niv-para">${n.para}</p>
+      <a class="niv-ref" data-plan="${n.id}" href="#contraste-det" aria-label="Agencia tradicional, unos ${importe}. Ver cómo se calcula la referencia de ${n.nombre}.">
+        Agencia tradicional <strong>≈ ${importe}</strong>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5m0-8v1.5"/></svg>
+      </a>
       <div class="niv-pr"><p class="niv-precio">${fmtPrecio(n.precio, '€')}</p><p class="niv-iva">pago único</p></div>
       ${pedir}
     </div>
@@ -452,11 +455,16 @@ if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => { es.forEach(e => zonas[e.target.id] = e.isIntersecting); ponFijo(); });
   ['portada', 'despegue', 'precios', 'contacto'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
   $$('main>section').forEach(sec => { const f = document.createElement('i'); f.className = 'fin'; f.setAttribute('aria-hidden', 'true'); sec.appendChild(f); });
-  const vigila = $$('main h2, main .antetitulo, .cita figcaption, .fin, main .btn, main .btn-texto, main .ya-btn');
+  const vigila = $$('main h2, main .antetitulo, .cita figcaption, .fin, main .btn, main .btn-texto, main .ya-btn, #lista-niveles, #contraste-det, #tabla-niv');
   let bio = null;
   const banda = () => {
     if (bio) bio.disconnect(); enBanda.clear();
-    bio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? enBanda.add(e.target) : enBanda.delete(e.target)); ponFijo(); },
+    bio = new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? enBanda.add(e.target) : enBanda.delete(e.target));
+      ponFijo();
+      // El botón flotante no debe ocultar un precio ni el acceso al desglose.
+      document.body.classList.toggle('leyendo-precios', ['lista-niveles','contraste-det','tabla-niv'].some(id => enBanda.has(document.getElementById(id))));
+    },
       { rootMargin: `-${Math.max(0, innerHeight - 90)}px 0px 0px 0px` });
     vigila.forEach(el => bio.observe(el));
   };

@@ -40,11 +40,14 @@ document.querySelectorAll('.tz_nube .tz_p').forEach(function (p) {
     });
   }
 
-  var tit = document.getElementById('tz-tit'), ult = its.length - 1, paso = 1;
+  var tit = document.getElementById('tz-tit'), ult = its.length - 1, paso = 1, duracionPaso = 850;
   /* la altura de scroll en la que cada paso queda centrado (con la tira ya fija bajo la cabecera) */
   function anclaY(i) { return sec.getBoundingClientRect().top + scrollY - cab + i * paso; }
 
   function mide() {
+    // Al plegarse la barra del navegador cambia la altura de cada paso.
+    // Conservamos el que estaba centrado sin mover al lector si ya salió.
+    var centrada = !viaje && gesto && gesto.destino === act && Math.abs(scrollY - gesto.y) < 2;
     var cabEl = document.querySelector('.cab'); cab = cabEl ? cabEl.offsetHeight : 0;   /* la cabecera fija de la web: la tira empieza debajo */
     sec.parentNode.style.setProperty('--tz-cab', cab + 'px');
     /* Reservamos el hueco real del aviso y del pie más largo, también cuando ocupa dos líneas. */
@@ -90,6 +93,10 @@ document.querySelectorAll('.tz_nube .tz_p').forEach(function (p) {
         arranca(its[act]);
       }
       coloca(paradas[act], posicionY(act));
+      if (centrada) {
+        gesto.y = anclaY(act);
+        if (Math.abs(scrollY - gesto.y) > 1) scrollTo({ top: gesto.y, behavior: 'instant' });
+      }
     }
     pide();
   }
@@ -124,7 +131,7 @@ document.querySelectorAll('.tz_nube .tz_p').forEach(function (p) {
     if (i < ult) llamaT = setTimeout(function () { its[i + 1].classList.add('tz_sig'); }, 1800);   /* y el siguiente número te llama, muy suave */
     its.forEach(function (el, j) { if (j !== i) { el.classList.remove('tz_act'); el.classList.toggle('tz_on', j < i); para(el); } });   /* los pasos ya hechos se quedan encendidos */
     var de = xVa === null ? paradas[i] : xVa, a = paradas[i], t0 = performance.now(), dyDe = yVa2, dyA = posicionY(i),
-        dur = quieto ? 0 : Math.min(1500, 850 + 220 * (Math.abs(i - (antes < 0 ? i : antes)) - 1));
+        dur = quieto ? 0 : Math.min(1500, duracionPaso + 220 * (Math.abs(i - (antes < 0 ? i : antes)) - 1));
     if (tween) cancelAnimationFrame(tween);
     (function paso(ahora) {
       var f = dur ? cl((ahora - t0) / dur) : 1;
@@ -300,7 +307,7 @@ document.querySelectorAll('.tz_nube .tz_p').forEach(function (p) {
     if (Math.max(y0, y1) < anclaY(0) || Math.min(y0, y1) > anclaY(ult)) return;   /* no cruza la tira: lo hace el navegador */
     e.preventDefault();
     if (location.hash !== enlace.hash) history.pushState(null, '', enlace.hash);
-    g.t = tq.fin = -Infinity; tq.on = false;
+    gesto = null; disponible = 0;
     /* viaje propio y siempre suave (Alex, 15-dic: el menú nunca salta) */
     var dist = y1 - y0, dur = quieto ? 0 : Math.min(1100, 520 + Math.abs(dist) * .06), t0 = performance.now(), mio = ++viaje;
     if (!dur) { scrollTo({ top: y1, behavior: 'instant' }); viaje = 0; return; }
@@ -316,72 +323,124 @@ document.querySelectorAll('.tz_nube .tz_p').forEach(function (p) {
   function corta() { if (viaje) { viaje = 0; document.documentElement.classList.remove('tz_directo'); } }
   ['wheel', 'touchstart', 'keydown'].forEach(function (t) { addEventListener(t, corta, { capture: true, passive: true }); });
 
-  /* Rueda, trackpad, dedo y teclado avanzan un paso por gesto. */
-  function dentro() { var y = scrollY; return y >= anclaY(0) - 2 && y <= anclaY(ult) + 2; }
-  function irA(j, suave) {
+  /* Un gesto elige una única parada. Ni la inercia ni un segundo impulso
+     durante el viaje pueden sustituir el destino antes de verlo centrado. */
+  var gesto = null, disponible = 0, pausaRueda = 260;
+  function dentro() { return scrollY >= anclaY(0) - 2 && scrollY <= anclaY(ult) + 2; }
+  function empieza(tipo, dir) {
+    // En móvil el dedo puede haber cruzado el borde antes de recibir «scroll».
+    var borde = scrollY < anclaY(0) - 2 ? 0 : scrollY > anclaY(ult) + 2 ? ult : null;
+    gesto = { tipo: tipo, dir: dir, t: performance.now(), borde: borde, suma: 0, destino: null, libre: false };
+  }
+  function irA(j, directo) {
     j = Math.max(0, Math.min(ult, j));
     var y = anclaY(j);
-    if (suave && !dentro()) { scrollTo({ top: y, behavior: 'smooth' }); return; }
-    scrollTo({ top: y, behavior: 'instant' });   /* la tira está fija: el salto no se ve; lo suave lo pone su viaje */
-    if (j !== act) ve(j);
+    if (directo) {
+      gesto = null;
+      if (!dentro()) { scrollTo({ top: y, behavior: quieto ? 'instant' : 'smooth' }); return; }
+    } else {
+      gesto.destino = j;
+      gesto.y = y;
+    }
+    scrollTo({ top: y, behavior: 'instant' });
+    if (j !== act) {
+      disponible = performance.now() + (quieto ? 350 : duracionPaso + 160);
+      ve(j);
+    }
   }
-  var g = { t: -1e9, mag: 0, acc: 0, dir: 0, hecho: false, nativo: false, tc: 0 };
-  addEventListener('wheel', function (e) {
-    if (e.ctrlKey) return;   /* pellizco para ampliar */
-    var dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
-    if (!dy || Math.abs(e.deltaX) > Math.abs(dy)) return;
-    var ahora = performance.now(), mag = Math.abs(dy), dir = dy > 0 ? 1 : -1;
-    /* gesto nuevo: tras una pausa, al cambiar de sentido o si el empujón crece en plena inercia */
-    var nuevo = ahora - g.t > 200 || dir !== g.dir || (g.hecho && ahora - g.tc > 380 && mag > g.mag * 2 && mag > 20);
-    g.t = ahora; g.mag = mag;
-    if (nuevo) { g.acc = 0; g.hecho = false; g.nativo = false; g.dir = dir; }
+  function consume(e, dir, distancia, umbral) {
+    if (gesto.libre) return;
+    if (gesto.destino !== null) {
+      if (e.cancelable) e.preventDefault();
+      return;
+    }
     if (!dentro()) return;
-    if (g.nativo) return;
-    if (g.hecho) { e.preventDefault(); return; }   /* la cola de inercia del gesto que ya cambió de paso */
-    var obj = act + dir;
-    if (obj < 0 || obj > ult) { if (g.acc === 0) { g.nativo = true; return; } e.preventDefault(); return; }
-    e.preventDefault(); g.acc += mag;
-    if (g.acc >= 24) { g.hecho = true; g.tc = ahora; irA(obj); }
+    if (gesto.borde !== null) {
+      if (e.cancelable) e.preventDefault();
+      irA(gesto.borde);
+      return;
+    }
+    var siguiente = act + dir;
+    var enViaje = performance.now() < disponible;
+    if (!enViaje && (siguiente < 0 || siguiente > ult)) {
+      gesto.libre = true;   /* al salir por un extremo vuelve el scroll normal */
+      return;
+    }
+    if (e.cancelable) e.preventDefault();
+    if (enViaje) irA(act);
+    else if (distancia >= umbral) irA(siguiente);
+  }
+  addEventListener('wheel', function (e) {
+    if (e.ctrlKey || e.defaultPrevented || !e.deltaY) return;
+    var dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1);
+    var ahora = performance.now(), dir = Math.sign(dy);
+    // Un pico de velocidad dentro de la misma ráfaga sigue siendo el mismo gesto.
+    if (!gesto || gesto.tipo !== 'rueda' || ahora - gesto.t > pausaRueda ||
+        (dir !== gesto.dir && (gesto.destino === null || ahora >= disponible) && Math.abs(dy) >= 8)) empieza('rueda', dir);
+    gesto.t = ahora;
+    if (!dentro()) {
+      // Si una muesca grande cruza la entrada, detenerla antes del salto nativo.
+      var borde = dir > 0 ? 0 : ult;
+      var hasta = (anclaY(borde) - scrollY) * dir;
+      if (hasta > 0 && Math.abs(dy) >= hasta && e.cancelable) {
+        e.preventDefault();
+        irA(borde);
+      }
+      return;
+    }
+    gesto.suma += Math.abs(dy);
+    consume(e, dir, gesto.suma, 24);
   }, { passive: false });
 
-  var tq = { y0: 0, dec: null, hecho: false, on: false, fin: -1e9 };
-  addEventListener('touchstart', function (e) { tq.on = true; tq.y0 = e.touches[0].clientY; tq.dec = null; tq.hecho = false; }, { passive: true });
+  addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { gesto = null; return; }
+    empieza('dedo', 0);
+    gesto.y0 = e.touches[0].clientY;
+    gesto.pulsado = true;
+  }, { passive: true });
   addEventListener('touchmove', function (e) {
-    if (!dentro() || e.touches.length > 1) return;
-    var d = tq.y0 - e.touches[0].clientY;
-    if (tq.dec === null) {
-      if (!d) { e.preventDefault(); return; }
-      var o = act + (d > 0 ? 1 : -1);
-      tq.dec = o < 0 || o > ult ? 'nativo' : 'paso';
-    }
-    if (tq.dec === 'nativo') return;
-    e.preventDefault();
-    if (!tq.hecho && Math.abs(d) > 34) { tq.hecho = true; irA(act + (d > 0 ? 1 : -1)); }
+    if (!gesto || gesto.tipo !== 'dedo' || e.touches.length !== 1) return;
+    var d = gesto.y0 - e.touches[0].clientY;
+    if (d) consume(e, Math.sign(d), Math.abs(d), 34);
   }, { passive: false });
-  addEventListener('touchend', function () { tq.on = false; tq.fin = performance.now(); }, { passive: true });
+  function suelta() {
+    if (!gesto || gesto.tipo !== 'dedo') return;
+    gesto.pulsado = false;
+    gesto.t = performance.now();
+  }
+  addEventListener('touchend', suelta, { passive: true });
+  addEventListener('touchcancel', suelta, { passive: true });
 
   addEventListener('keydown', function (e) {
-    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || /input|textarea|select/i.test(e.target.tagName) || e.target.isContentEditable || !dentro()) return;
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || /input|textarea|select/i.test(e.target.tagName) || e.target.isContentEditable) return;
     var k = e.key, dir = k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey) ? 1 : k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey) ? -1 : 0;
-    if (!dir || act + dir < 0 || act + dir > ult) return;
-    e.preventDefault(); irA(act + dir);
+    if (!dir || (k === ' ' && e.target.closest('button,[role="button"]'))) { gesto = null; return; }
+    if (!e.repeat || !gesto || gesto.tipo !== 'tecla' || gesto.dir !== dir) empieza('tecla', dir);
+    gesto.t = performance.now();
+    consume(e, dir, 1, 1);
   });
 
-  /* al entrar con impulso (rueda o dedo), la página se para en el primer paso (o en el último, si vienes de abajo) */
-  var yAntes = scrollY;
+  /* El movimiento nativo puede continuar después de levantar el dedo o de
+     un evento que el navegador no deja cancelar. Se conserva el mismo destino. */
   function alScroll() {
-    var y = scrollY, a0 = anclaY(0), aN = anclaY(ult), ahora = performance.now();
-    var usuario = !viaje && ahora - g.t < 140 || tq.on || ahora - tq.fin < 1500;
-    if (usuario && !g.nativo && !(tq.dec === 'nativo')) {
-      if (yAntes < a0 - 1 && y > a0 + 1 && y < aN) { scrollTo({ top: a0, behavior: 'instant' }); g.hecho = true; g.tc = ahora; y = a0; }
-      else if (yAntes > aN + 1 && y < aN - 1 && y > a0) { scrollTo({ top: aN, behavior: 'instant' }); g.hecho = true; g.tc = ahora; y = aN; }
+    var y = scrollY;
+    if (!viaje && gesto && !gesto.libre && (gesto.pulsado ||
+        performance.now() - gesto.t < (gesto.tipo === 'dedo' ? 1200 : gesto.tipo === 'tecla' ? 500 : pausaRueda))) {
+      if (gesto.destino === null) {
+        if (gesto.borde === 0 && y >= anclaY(0) - 2) irA(0);
+        else if (gesto.borde === ult && y <= anclaY(ult) + 2) irA(ult);
+      } else {
+        var meta = anclaY(gesto.destino);
+        if (Math.abs(y - meta) > 1) scrollTo({ top: meta, behavior: 'instant' });
+      }
     }
-    yAntes = y; pide();
+    pide();
   }
-  /* si sueltas a medio camino (arrastrando la barra), se asienta en el paso */
+  /* Si sueltas a medio camino arrastrando la barra, se asienta en el paso. */
   addEventListener('scrollend', function () {
-    if (viaje || act < 0 || !dentro() || tq.on || performance.now() - g.t < 200) return;
-    var y = anclaY(act); if (Math.abs(scrollY - y) > 2) scrollTo({ top: y, behavior: 'instant' });
+    if (viaje || act < 0 || !dentro() || (gesto && gesto.pulsado)) return;
+    var y = anclaY(act);
+    if (Math.abs(scrollY - y) > 2) scrollTo({ top: y, behavior: 'instant' });
   });
 
   /* los números se pueden pulsar: llevan a su paso */

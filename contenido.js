@@ -140,10 +140,10 @@ window.PD = {
   piezas: [
     { id: 'web', t: 'Web de una página', d: 'Diseño a medida, textos escritos para tu negocio y tus fotos, mejoradas', de: 'Wexpertos', nivel: 'pista', mercado: 1200, hasta: 1600, frente: 'web', fuente: 1 },
     { id: 'ficha', t: 'Ficha de Google, completa', de: 'Estudio Create y Seohub', nivel: 'vuelo', mercado: 150, frente: 'google', fuente: 2 },
-    { id: 'tarjetas', t: 'Diseño de tus tarjetas', grupo: 'mano', de: 'Estilos Multimedia y Vistaprint', nivel: 'vuelo', mercado: 45, frente: 'mano', fuente: 2 },
+    { id: 'tarjetas', t: 'Diseño de tus tarjetas', grupo: 'mano', de: 'Estilos Multimedia y Vistaprint', nivel: 'vuelo', mercado: 45, soloDiseno: 30, deDiseno: 'Estilos Multimedia', frente: 'mano', fuente: 2 },
     { id: 'logo', t: 'Logo redibujado', grupo: 'mano', de: 'Printum y Xeito Studio', nivel: 'vuelo', mercado: 30, frente: 'mano', fuente: 2 },
-    { id: 'atril', t: 'Atril con QR', grupo: 'mano', de: 'Rankzilla', nivel: 'vuelo', mercado: 30, frente: 'local', fuente: 2 },
-    { id: 'carteles', t: 'Carteles', nivel: 'altura', mercado: 240, unidad: 80, frente: 'local', fuente: 3 },
+    { id: 'atril', t: 'Atril con QR', grupo: 'mano', de: 'Rankzilla', nivel: 'vuelo', mercado: 30, soloDiseno: 0, frente: 'local', fuente: 2 },
+    { id: 'carteles', t: 'Carteles', de: 'Nerade y Davod', nivel: 'altura', mercado: 240, unidad: 80, frente: 'local', fuente: 3 },
     { id: 'carta', t: 'Carta', nivel: 'altura', mercado: 0, frente: 'mano' },
   ],
   grupo: { t: 'Tarjetas, logo y atril con QR', de: 'Vistaprint, Printum y Rankzilla, entre otros' },
