@@ -63,6 +63,10 @@ if (window.__brujula) {
   f.className = 'b'; f.title = 'Brújula digital';
   f.src = 'https://m-d52a2f48a6.agentsites.dev/b/' + window.__brujula + '/';
   document.body.appendChild(f);
+  /* bienvenida de unos segundos con el nombre del negocio (Alex, 17-dic): bienvenida.js; letras.js pinta el logo */
+  ['/letras.js', '/bienvenida.js'].forEach(function (src) {
+    var s = document.createElement('script'); s.src = src; s.async = false; document.body.appendChild(s);
+  });
 } else {
   document.write('<main><div class="c"><div class="r"><i style="background:#31D2BE"></i><i style="background:#3A5BFF"></i><i style="background:#FF2E88"></i><i style="background:#FFC21A"></i></div><h1>Esta página no existe</h1><p>Puede que el enlace esté incompleto o haya cambiado. Desde el inicio llegas a todo.</p><div class="acc"><a class="btn" href="/">Ir a Plan Despegue</a><a class="sec" href="https://wa.me/34747004805">Escríbenos por WhatsApp</a></div></div></main>');
 }
