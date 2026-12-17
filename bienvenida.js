@@ -9,7 +9,8 @@
   var empezar = function (nombre) { if (hecho) return; hecho = true; mostrar(nombre); };
   window.addEventListener('message', function (e) {
     var f = document.querySelector('iframe.b');
-    if (e.origin !== ORIGEN_B || !f || e.source !== f.contentWindow) return;
+    /* la Torre sirve la brújula con CSP «sandbox» (origen opaco: «null»): vale solo si viene de su propio iframe */
+    if ((e.origin !== ORIGEN_B && e.origin !== 'null') || !f || e.source !== f.contentWindow) return;
     if (e.data && e.data.pd === 'brujula' && typeof e.data.nombre === 'string') empezar(e.data.nombre.slice(0, 80));
   });
   if (window.__nombrePrueba) setTimeout(function () { empezar(window.__nombrePrueba); }, 300);
