@@ -261,7 +261,11 @@
 @keyframes fx-like{0%{opacity:0;transform:scale(.6)}22%{opacity:.95;transform:scale(1.06)}38%{transform:scale(.98)}62%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.n-capa .fx-capa,.n-capa .fx-vid,.n-capa .fx-like{display:none}}
 
-/* Frase de la portada (Alex, 17-dic): el mensaje clave, más grande que una entradilla */
-.r4 .mp-txt .entrada.n-lema{font-size:20px;line-height:28px;font-weight:500;color:var(--tinta);letter-spacing:-.01em}
-@media (min-width:768px){.r4 .mp-txt .entrada.n-lema{font-size:24px;line-height:33px}}
-@media (min-width:1280px){.r4 .mp-txt .entrada.n-lema{font-size:27px;line-height:37px}}
+/* Frase de la portada (Alex, 17-dic): subtítulo del titular. Jerarquía clara (impeccable/typeset): el titular manda
+   (36→68 px, 500); el subtítulo es ~1/3 (18→24 px), peso 400 y tinta algo más suave; corte fijo entre frases:
+   «85 negocios locales seleccionados / para llevar su imagen y su web al siguiente nivel.» */
+.r4 .mp-txt .entrada.n-lema{font-size:18px;line-height:27px;font-weight:400;color:#3A4A60;letter-spacing:0;max-width:none}
+.n-lema-a,.n-lema-b{display:block}
+.n-lema-b{text-wrap:balance}
+@media (min-width:768px){.r4 .mp-txt .entrada.n-lema{font-size:21px;line-height:31px}}
+@media (min-width:1280px){.r4 .mp-txt .entrada.n-lema{font-size:24px;line-height:35px}}
