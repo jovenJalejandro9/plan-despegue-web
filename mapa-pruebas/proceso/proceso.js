@@ -10,20 +10,13 @@ const ALT = {
   plazo: 'Calendario con dos semanas marcadas junto a un despertador y un reloj de arena',
   siguiente: 'Mapa con un pueblo terminado y un camino de colores que lleva al siguiente municipio'
 };
-const P = [
-  { i: 'municipio', c: 'azul', t: 'Elegimos el municipio',
-    x: 'Seleccionamos el siguiente municipio según cuatro criterios:',
-    l: ['Más de 40.000 habitantes', 'Población y economía en crecimiento', 'Comercio de barrio activo', 'Negocios con poca presencia online'] },
-  { i: 'negocios', c: 'agua', t: 'Elegimos 85 negocios',
-    x: 'Solo entran negocios locales con buenas reseñas cuya web no esté a su altura.' },
-  { i: 'plazo', c: 'amar', t: 'Abrimos el plazo',
-    x: 'Dura entre 2 y 3 semanas, con fecha cerrada de inicio y fin.' },
-  { i: 'paquete', c: 'rosa', t: 'Lo preparamos todo',
-    x: 'Diseñamos su presencia digital a medida, sin reuniones ni deberes.' },
-  { i: 'presentar', c: 'azul', t: 'Se lo enseñamos hecho',
-    x: 'Tiene 7 días para probarlo y decidir. Si no le encaja, lo retiramos al momento.' },
-  { i: 'siguiente', c: 'marca', t: 'Cerramos y seguimos',
-    x: 'Al llegar la fecha de cierre, pasamos al siguiente municipio.' }
+const P = [   // copy cerrado con Alex (17-dic): título + una línea, lo mínimo
+  { i: 'municipio', c: 'azul', t: 'Elegimos un municipio', x: 'Uno nuevo cada mes.' },
+  { i: 'negocios', c: 'agua', t: 'Seleccionamos 85 negocios', x: 'Con potencial para llegar más lejos.' },
+  { i: 'plazo', c: 'amar', t: 'Abrimos el plazo', x: 'Un mes, con fecha de cierre.' },
+  { i: 'paquete', c: 'rosa', t: 'Lo preparamos todo', x: 'Sin reuniones ni deberes.' },
+  { i: 'presentar', c: 'azul', t: 'Te lo enseñamos hecho', x: 'Lo pruebas 7 días, sin compromiso. Decides tú.' },
+  { i: 'siguiente', c: 'marca', t: 'Pasamos al siguiente', x: 'Y otro municipio despega.' }
 ];
 const IMG = { municipio: 1, negocios: 2, paquete: 3, presentar: 4, plazo: 5, siguiente: 6 };
 const fig = (k) => { const n = IMG[k]; return `<figure class="proc-fig"><img src="${BASE}img/paso-${n}.webp" srcset="${BASE}img/paso-${n}.webp 1x, ${BASE}img/paso-${n}@2x.webp 2x" width="360" height="212" alt="${ALT[k]}" loading="lazy" decoding="async"></figure>`; };
