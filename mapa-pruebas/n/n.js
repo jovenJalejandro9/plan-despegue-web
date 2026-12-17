@@ -676,7 +676,10 @@ let quitaSalta = null, repetida = false;
 let NI = null, t0i = 0, fase = conIntro ? 'intro' : 'fin', listoMapa = false, ruedaRuta = false, logoListo = false, finLogo = 0;
 function montaIntro() {
   NI = document.createElement('div'); NI.className = 'ni'; NI.setAttribute('aria-hidden', 'true');
-  NI.innerHTML = `<div class="ni-c"><div class="ni-logo"></div><p class="ni-lema">${'La presencia digital de alto nivel de tu negocio'.split(' ').map((w, i) => `<span style="--i:${i}">${w}</span>`).join(' ')} <b>${'ya no es un lujo.'.split(' ').map((w, i) => `<span style="--i:${i + 9}">${w}</span>`).join(' ')}</b></p></div>`;
+  // Lema (Alex, 17-dic): «Diciembre: es el turno de Tres Cantos.» · mes y municipio salen de MP.ABIERTO
+  const lemaMes = (() => { const m = MP.ABIERTO ? new Date(MP.ABIERTO.desde).toLocaleDateString('es-ES', { month: 'long' }) : 'diciembre'; return m.charAt(0).toUpperCase() + m.slice(1); })();
+  const lemaA = `${lemaMes}: es el turno de`.split(' '), lemaB = `${(MP.ABIERTO && MP.ABIERTO.m) || 'Tres Cantos'}.`.split(' ');
+  NI.innerHTML = `<div class="ni-c"><div class="ni-logo"></div><p class="ni-lema">${lemaA.map((w, i) => `<span style="--i:${i}">${w}</span>`).join(' ')} <b>${lemaB.map((w, i) => `<span style="--i:${i + lemaA.length}">${w}</span>`).join(' ')}</b></p></div>`;
   sec.appendChild(NI);
   t0i = performance.now();
   // la fuente tiene que estar cargada antes de pintar la P y la D (si no, salen deformes): como mucho 2,5 s
