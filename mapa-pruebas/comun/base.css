@@ -166,7 +166,9 @@
 .zn-m li{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
 .zn-m b{font-weight:500;font-size:17px;line-height:24px}
 .zn-m span{color:var(--suave);font-size:14px;line-height:20px}
-.zn-p-ya .zn-pt{background:var(--c);box-shadow:0 0 0 4px var(--azul-t)}
+.zn-p-ya .zn-pt{background:var(--c);box-shadow:0 0 0 0 color-mix(in srgb,var(--azul) 55%,transparent);animation:zn-late-a 2s var(--ease) infinite}
+@keyframes zn-late-a{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.zn-p-ya .zn-pt{animation:none;box-shadow:0 0 0 4px var(--azul-t)}}
 .zn-p-ya em{color:#fff;background:var(--azul);padding:0 10px;border-radius:999px}
 .zn-despues{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;line-height:20px;color:var(--suave)}
 .zn-despues>span:first-child{margin-right:4px}

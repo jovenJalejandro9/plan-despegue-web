@@ -142,7 +142,7 @@ MP.zonas = el => {
   el.innerHTML = `<div class="env">
   <p class="antetitulo">Municipios</p>
   <h2 id="h-zonas">Dónde estamos ahora</h2>
-  <p class="zn-sub">Cada mes abrimos uno o dos municipios. Cuando uno cierra, pasamos al siguiente.</p>
+  <p class="zn-sub">Un municipio nuevo cada mes.</p>
   <div>
   <article class="zn-ahora">
     <div class="zn-ahora-t">
@@ -161,10 +161,6 @@ MP.zonas = el => {
   </ol>
   <p class="zn-despues"><span>Después, en estudio:</span> ${DESPUES.map(d => `<span class="zn-chip">${d}</span>`).join('')}</p>
   </div>
-  <aside class="ayto">
-    <p><b>Para ayuntamientos.</b> ¿Quiere que su municipio sea el siguiente? Le contamos cómo funciona.</p>
-    <a class="btn btn-borde btn-peq" href="${AYTO}">Proponer mi municipio</a>
-  </aside>
 </div>`;
   if (!MP.quieto) el.querySelectorAll('.zn-barra i').forEach(b => { b.style.width = '0'; const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(() => b.style.width = '', 60); } }); io.observe(b); });
 };
