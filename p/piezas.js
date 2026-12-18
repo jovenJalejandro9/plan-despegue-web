@@ -155,6 +155,7 @@ PIEZAS.cara = {
 const COL = ['#3A5BFF', '#FF2E88', '#03A08E', '#E0A200', '#7A4DFF', '#FF7A1A'];
 PIEZAS.aliados = {
   nombre: 'Mapa de aliados', formato: 'Mapa', color: 'agua',
+  subtitulo: 'Los negocios bien valorados de tu barrio que no compiten contigo: con ellos puedes colaborar.',
   icono: ico('<path d="M12 21s-6-5.5-6-11a6 6 0 1 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>'),
   fuente: d => `Negocios de Tres Cantos en Google · ${d.fecha} · distancias en línea recta`,
   leer: 'Negocios que no son de tu oficio, con 4★ o más y 10 reseñas o más. Elige hasta qué distancia y qué tipo de negocio; toca un punto para ver quién es.',
