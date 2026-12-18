@@ -227,3 +227,26 @@ body.og .al-barra{display:none}
 @keyframes al-late{0%{transform:scale(1);opacity:.55}100%{transform:scale(3.4);opacity:0}}
 @media (prefers-reduced-motion:reduce){.al-pulso{animation:none;opacity:.25;transform:scale(2)}.al-pulso2{display:none}}
 body.og .al-pulso{display:none}
+
+/* Iconos por tipo de negocio: filtros, lista y etiqueta del mapa */
+.al-ic{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.al-tipo.chip[aria-pressed=true] .al-ic{color:#fff!important}
+.al-f,.marca .al-f{grid-template-columns:30px minmax(0,1fr) auto}
+.al-ic-f{width:30px;height:30px;border-radius:9px}
+.al-f.on .al-ic-f{transform:scale(1.08)}
+.al-f i{display:none}
+
+/* Ficha del negocio tocado: hoja que sube desde abajo */
+.al-hoja{position:fixed;left:50%;bottom:0;width:min(100%,560px);transform:translate(-50%,110%);transition:transform .38s cubic-bezier(.2,.9,.3,1);background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(16,34,58,.18);padding:18px 18px calc(18px + env(safe-area-inset-bottom));z-index:20}
+.al-hoja.on{transform:translate(-50%,0)}
+.al-cerrar{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:var(--gris);font-size:22px;line-height:1;cursor:pointer;color:var(--suave)}
+.al-h-cab{display:flex;gap:12px;align-items:center;padding-right:40px}
+.al-h-cab .al-ic-f{width:42px;height:42px;border-radius:12px}
+.al-h-cab b{display:block;font-size:18px;font-weight:500;line-height:1.2}.al-h-cab small{color:var(--suave);font-size:14px}
+.al-h-datos{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 4px;font-size:14.5px;color:var(--suave)}
+.al-h-datos b{color:var(--tinta);font-weight:600}
+.al-h-dir{margin:4px 0 0;font-size:14px;color:var(--suave)}
+.al-h-bot{display:flex;gap:8px;margin-top:14px}
+.al-h-bot a{flex:1;text-align:center;padding:11px 8px;border-radius:12px;font-weight:500;font-size:15px;text-decoration:none;border:1px solid var(--linea);color:var(--tinta)}
+.al-h-bot a:first-child{background:var(--azul);border-color:var(--azul);color:#fff}
+body.og .al-hoja{display:none}

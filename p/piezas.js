@@ -161,6 +161,9 @@ const corta = p => {
   return q.length <= 18 ? q : q.split(' ')[0];
 };
 
+/* Icono reconocible de cada tipo de negocio (iconos.js, Lucide) */
+const icoOf = (of, t = 16) => `<svg class="ico" width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(window.ICONOS || {})[of] || (window.ICONOS || {})._ || ''}</svg>`;
+
 PIEZAS.aliados = {
   nombre: 'Mapa de aliados', formato: 'Mapa', color: 'agua',
   subtitulo: d => `Negocios bien valorados cerca de ti que atienden a tu mismo cliente: ${d.cliente}.`,
@@ -176,14 +179,15 @@ PIEZAS.aliados = {
     el.innerHTML = `<div class="al-barra"><label for="al-r">Hasta <b data-k="dist"></b></label><input type="range" id="al-r" min="${min}" max="${R}" step="${paso}" value="${R}" aria-label="Distancia máxima"></div>
       <div class="chips al-tipos" role="group" aria-label="Tipo de negocio" data-k="chips"></div>
       <div class="al-mapa"><svg viewBox="-176 -108 352 216" role="img" aria-label="Mapa de negocios aliados alrededor de tu puerta"><g data-k="svg"></g><g pointer-events="none" class="al-tu"><circle class="al-pulso" r="8" fill="#3A5BFF"/><circle class="al-pulso al-pulso2" r="8" fill="#3A5BFF"/><circle r="8" fill="#10223A" stroke="#fff" stroke-width="2.5"/><text y="-13" text-anchor="middle" font-size="12" font-weight="700" fill="#10223A" stroke="#fff" stroke-width="2.5" paint-order="stroke">Tú</text></g></svg></div>
-      <div class="al-l" data-k="lista"></div>`;
+      <div class="al-l" data-k="lista"></div>
+      <div class="al-hoja" data-k="hoja" role="dialog" aria-label="Ficha del negocio" hidden></div>`;
     const draw = () => {
       const cerca = d.aliados.filter(a => a.m <= dist);
       if (filtro && !cerca.some(a => a.of === filtro)) filtro = null;
       if (sel !== null && d.aliados[sel].m > dist) sel = null;
       el.querySelector('[data-k="dist"]').textContent = metros(dist);
       el.querySelector('[data-k="chips"]').innerHTML = `<button type="button" class="chip al-tipo" data-t="" aria-pressed="${!filtro}"><i style="background:#10223A"></i>Todos<small>${cerca.length}</small></button>` +
-        tipos.map(([k, p]) => { const n = cerca.filter(a => a.of === k).length; return `<button type="button" class="chip al-tipo" data-t="${esc(k)}" aria-pressed="${filtro === k}"${n ? '' : ' disabled'}><i style="background:${col[k]}"></i>${esc(corta(p))}<small>${n}</small></button>`; }).join('');
+        tipos.map(([k, p]) => { const n = cerca.filter(a => a.of === k).length; return `<button type="button" class="chip al-tipo" data-t="${esc(k)}" aria-pressed="${filtro === k}"${n ? '' : ' disabled'}><span class="al-ic" style="color:${col[k]}">${icoOf(k, 15)}</span>${esc(corta(p))}<small>${n}</small></button>`; }).join('');
       const vis = cerca.filter(a => !filtro || a.of === filtro); ultVis = vis;
       if ((sel === null || !vis.includes(d.aliados[sel])) && vis.length) sel = d.aliados.indexOf(vis.reduce((x, y) => y.m < x.m ? y : x));
       const k = 100 / dist, anillos = [dist / 4, dist / 2, dist].map(m => Math.round(m / 50) * 50 || 50);
@@ -197,22 +201,36 @@ etiqueta();
         L.querySelectorAll('.al-f').forEach(f => f.classList.toggle('on', +f.dataset.i === sel));
       } else {
         L.dataset.clave = clave;
-        L.innerHTML = vis.length ? vis.map(a => { const i = d.aliados.indexOf(a); return `<button type="button" class="al-f${sel === i ? ' on' : ''}" data-i="${i}"><i style="background:${col[a.of]}"></i><span class="t"><b>${esc(a.nombre)}</b><small>${esc(a.oficio)}</small></span><span class="n">${coma(a.nota)}★ <small>(${mil(a.resenas)})</small><em>${metros(a.m)}</em></span></button>`; }).join('') : '<p class="vacio">Ninguno tan cerca. Amplía la distancia.</p>';
+        L.innerHTML = vis.length ? vis.map(a => { const i = d.aliados.indexOf(a); return `<button type="button" class="al-f${sel === i ? ' on' : ''}" data-i="${i}"><span class="al-ic al-ic-f" style="color:${col[a.of]};background:${col[a.of]}1A">${icoOf(a.of, 16)}</span><span class="t"><b>${esc(a.nombre)}</b><small>${esc(a.oficio)}</small></span><span class="n">${coma(a.nota)}★ <small>(${mil(a.resenas)})</small><em>${metros(a.m)}</em></span></button>`; }).join('') : '<p class="vacio">Ninguno tan cerca. Amplía la distancia.</p>';
       }
+      hoja();
     };
+    function hoja() {  // ficha del negocio tocado: sube desde abajo
+      const H = el.querySelector('[data-k="hoja"]');
+      if (!fijo || sel === null) { H.classList.remove('on'); return; }
+      const a = d.aliados[sel], andando = Math.max(1, Math.round(a.m * 1.3 / 80));
+      H.innerHTML = `<button type="button" class="al-cerrar" data-cerrar aria-label="Cerrar">×</button>
+        <div class="al-h-cab"><span class="al-ic al-ic-f" style="color:${col[a.of]};background:${col[a.of]}1A">${icoOf(a.of, 20)}</span>
+        <div><b>${esc(a.nombre)}</b><small>${esc(a.oficio)}</small></div></div>
+        <div class="al-h-datos"><span><b>${coma(a.nota)}★</b> ${mil(a.resenas)} reseñas</span><span><b>${metros(a.m)}</b> · unos ${andando} min andando</span></div>
+        ${a.dir ? `<p class="al-h-dir">${esc(a.dir)}</p>` : ''}
+        <div class="al-h-bot"><a href="${esc(a.maps)}" target="_blank" rel="noopener">Cómo llegar</a>${a.tel ? `<a href="tel:${esc(a.tel.replace(/\s/g, ''))}">Llamar</a>` : ''}${a.web ? `<a href="${esc(a.web)}" target="_blank" rel="noopener">Web</a>` : ''}</div>`;
+      H.hidden = false; requestAnimationFrame(() => H.classList.add('on'));
+    }
     function etiqueta() {
       if (sel === null || document.body.classList.contains('og')) return '';
       const a = d.aliados[sel], k = 100 / dist, x = a.x * k, y = -a.y * k;
       const nom = a.nombre.length > 22 ? a.nombre.slice(0, 21) + '…' : a.nombre;
-      const w = nom.length * 6.4 + 16, lx = Math.max(-172, Math.min(172 - w, x - w / 2)), ly = (y < -80 || Math.hypot(x, y) < 30) ? y + 11 : y - 28;  // cerca del «Tú», la etiqueta va debajo para no taparlo
+      const w = nom.length * 6.4 + 34, lx = Math.max(-172, Math.min(172 - w, x - w / 2)), ly = (y < -80 || Math.hypot(x, y) < 30) ? y + 11 : y - 28;  // cerca del «Tú», la etiqueta va debajo para no taparlo
       return `<g pointer-events="none" class="al-burbuja" style="transform-origin:${x}px ${y}px"><line x1="${x}" y1="${y}" x2="${Math.max(lx + 6, Math.min(lx + w - 6, x))}" y2="${ly + ((y < -80 || Math.hypot(x, y) < 30) ? 0 : 18)}" stroke="#2440C9" stroke-width=".8"/>
         <rect x="${lx}" y="${ly}" width="${w}" height="18" rx="9" fill="#2440C9"/>
-        <text x="${lx + w / 2}" y="${ly + 12.8}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">${esc(nom)}</text>
+        <g transform="translate(${lx + 7} ${ly + 3}) scale(.5)" color="#fff">${(window.ICONOS || {})[a.of] ? `<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICONOS[a.of]}</g>` : ""}</g><text x="${lx + 21 + (w - 21) / 2}" y="${ly + 12.8}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">${esc(nom)}</text>
         <circle cx="${x}" cy="${y}" r="8" fill="${col[a.of]}" stroke="#2440C9" stroke-width="2.2"/></g>`;
     }
     el.querySelector('#al-r').addEventListener('input', e => { dist = +e.target.value; draw(); });
     el.addEventListener('click', e => {
-      const t = e.target.closest('[data-t]'); if (t) { filtro = t.dataset.t || null; sel = null; draw(); return; }
+      if (e.target.closest('[data-cerrar]')) { fijo = false; draw(); return; }
+      const t = e.target.closest('[data-t]'); if (t) { filtro = t.dataset.t || null; sel = null; fijo = false; draw(); return; }
       const p = e.target.closest('[data-i]'); if (p) { sel = +p.dataset.i; fijo = true; draw(); el.querySelector(`.al-f[data-i="${sel}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
     });
     draw();
