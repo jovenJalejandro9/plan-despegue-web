@@ -19,6 +19,11 @@ const sec = $('#portada') || $('.r4');
 const esc = $('.n-escena'), capa = $('.n-capa'), capaAv = $('.n-avisos'), cvH = $('.n-hilos');
 let xh = null;   // los pins se pintan en el lienzo de las estelas (un lienzo menos)
 if (cvH) cvH.style.display = 'none';
+/* negocio-local (18-dic): su hero es el plano de Tres Cantos (mapa-pruebas/plano-tc/). España en puntos solo sale en la entrada
+   del logo: la escena lleva data-n-solo-intro y vive en una capa .n-solo que se quita al acabar. Sin entrada (o sin .n-escena)
+   no se monta nada del mapa y sigue todo lo demás: titular, cifras vivas y cuenta atrás. */
+const SOLO = !!(esc && esc.hasAttribute('data-n-solo-intro')), capaSolo = SOLO ? esc.closest('.n-solo') || esc : null;
+const TC = [331, 242];   // Tres Cantos en la rejilla de España: en la salida, el mapa se acerca a ese punto y deja paso al plano
 const movil = () => esc.clientWidth < 900;
 const M = 16;   // margen de seguridad con los bordes de la escena
 
@@ -47,6 +52,8 @@ let vista = false; try { vista = sessionStorage.getItem('pd-intro-n') === '1'; }
 const SIN_INTRO = !!(sec && sec.dataset.nIntro === 'no');   // la web general (index) lleva el mapa sin la entrada del logo
 const conIntro = !quieto && !SIN_INTRO && (MP.q.has('intro') || !vista);
 if (!conIntro) body.classList.add('n-hecho'); else try { sessionStorage.setItem('pd-intro-n', '1'); } catch (e) {}
+const SIN_MAPA = !esc || (SOLO && !conIntro);
+if (SIN_MAPA && capaSolo) capaSolo.remove();
 
 /* ===== Reloj propio: solo avanza cuando el mapa corre (la pausa lo para todo a la vez) ===== */
 let vt = 0; const cola = [];
@@ -109,10 +116,17 @@ function coloca(W, H) {
   L1 = encaja(base1, Z.R);
   L0 = encaja({ c0x: 400, c0y: 310, D: 1100, th0: m ? .6 : DISP === 2 ? .75 : 1.06 }, m ? { x0: 10, x1: W - 10, y0: H * .14, y1: H - 24 } : { x0: W * .03, x1: W * .97, y0: hv * .02, y1: hv - 10 });
   { const v = LY, th = cam.th; LY = L1; cam.th = L1.th0; TOP1 = 1e9; for (const [x, y, c2] of PTS) if (!c2) TOP1 = Math.min(TOP1, proy(...mundo(x, y, c2))[1]); LY = v; cam.th = th; }
+  let sRef = L1.s;   // escala de referencia: de ella salen la separación y el tamaño de los puntos
+  if (SOLO) {   // solo entrada: España se ve como en la entrada de siempre y, al salir, la cámara se acerca a Tres Cantos
+    sRef = L0.s * (m ? 1 : .7);
+    L1 = { ...L0, s: L0.s * (m ? 3 : 2.6), cx: 0, cy: 0 };
+    const v = LY, th = cam.th, yaw = cam.yaw; LY = L1; cam.th = L1.th0; cam.yaw = 0; const [px, py] = proy(TC[0], TC[1]); LY = v; cam.th = th; cam.yaw = yaw;
+    L1.cx = (m ? W / 2 : (Math.min(Z.T.r + 70, W * .56) + W) / 2) - px; L1.cy = (m ? (Z.T.b + hv) / 2 - 20 : hv * .48) - py;   // el punto acaba donde va a estar el plano
+  }
   aplicaCam(); cam.th = LY.th0;
-  return { paso: +((m ? (DISP === 2 ? 7.6 : 6.4) : 7.4) / L1.s).toFixed(2),   // d2 en móvil: mapa a todo lo ancho, puntos algo más separados (menos trabajo)
+  return { paso: +((m ? (DISP === 2 || SOLO ? 7.6 : 6.4) : 7.4) / sRef).toFixed(2),   // d2 en móvil: mapa a todo lo ancho, puntos algo más separados (menos trabajo)
     radio: ESTILO === 4 ? (m ? 1.5 : 1.75) : (m ? 1.75 : 2.3), alto: m ? 10 : 15,
-    f: (x, y, c2) => { const [wx, wy] = mundo(x, y, c2); const [sx, sy, p] = proy(wx, wy); return [sx, sy, p * (LY.s / L1.s) ** .85 * (c2 ? .92 : 1)]; } };
+    f: (x, y, c2) => { const [wx, wy] = mundo(x, y, c2); const [sx, sy, p] = proy(wx, wy); return [sx, sy, p * (LY.s / sRef) ** .85 * (c2 ? .92 : 1)]; } };
 }
 
 /* ===== Negocios: cada uno con UN punto fijo en tierra, repartidos por la península, Baleares y Canarias =====
@@ -782,6 +796,8 @@ function sale(rapido) {
   fase = 'sale'; tauIni = performance.now(); tauDur = rapido ? 800 : 1300;
   sec.style.setProperty('--n-dur', tauDur + 'ms');
   body.classList.add('n-sale');
+  document.dispatchEvent(new CustomEvent('pd-intro-sale'));   // el plano de Tres Cantos empieza aquí
+  if (SOLO && P && LY && listoMapa) { const [x, y] = proy(TC[0], TC[1]); P.onda(x, y, C.azul, { R: Math.max(esc.clientWidth, esc.clientHeight) * .5, A: .8, vel: .55, deja: .5 }); }
   /* Coreografía: el logo sube primero; el texto (pastilla, H1, entrada, contador, botones) entra escalonado
      solo cuando el logo ya está por ENCIMA del bloque de texto. Nunca coinciden en el espacio. */
   const TX = [...sec.querySelectorAll('.mp-txt>*')];
@@ -844,7 +860,7 @@ function repite() {
   P.reinicia && P.reinicia();
   montaIntro();
 }
-if (body.classList.contains('maqueta') && !quieto && !SIN_INTRO) {
+if (body.classList.contains('maqueta') && !quieto && !SIN_INTRO && !SOLO) {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'n-otra'; b.setAttribute('aria-label', 'Ver la entrada otra vez'); b.title = 'Ver la entrada otra vez';
   b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 3.8v4.4h4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   b.addEventListener('click', repite);
@@ -856,6 +872,7 @@ function acaba() {
   body.classList.add('n-hecho', 'n-logo'); body.classList.remove('n-sale', 'n-coreo');
   sec.querySelectorAll('.mp-txt>*').forEach(e => e.style.opacity = '');
   NI && NI.remove(); NI = null;
+  if (SOLO) { P && P.corre(false); capaSolo.remove(); return; }   // España ya ha dado paso al plano
   arrancaRuta();
 }
 if (conIntro) montaIntro();
@@ -883,7 +900,8 @@ const alMedir = portada ? fn => {
   const listo = () => requestAnimationFrame(fn);
   document.fonts.load('500 40px "Google Sans Flex"').then(listo, listo);
 } : MP.despues;
-alMedir(() => MP.geo().then(G => {
+if (!SIN_MAPA) alMedir(() => MP.geo().then(G => {
+  if (SOLO && fase !== 'intro') return;   // la entrada ya pasó (alguien bajó enseguida): España no hace falta
   G.esp.forEach(r => r.p.forEach(([x, y], i) => { if (i % 2 === 0) PTS.push([x, y, r.can ? 1 : 0]); }));
 
   /* ===== 3 versiones sutiles partiendo del mapa original (sin olas, color con otro formato) ===== */
@@ -974,7 +992,7 @@ alMedir(() => MP.geo().then(G => {
 
   const o = { canvas: $('.n-puntos'), dprMax: 1.5, geo: G, coloca, quieto, vivo: true, entrada: conIntro ? 1100 : 900,
     olvido: 18000, retraso, sombra: [.45, 1], ...cfgEstilo(ESTILO),
-    alCambiar: () => { mideH(); E && E.monta(); BLOQ = null; if (quieto) requestAnimationFrame(composicionQuieta); else limpia(); dibuja(0); },
+    alCambiar: () => { if (SOLO && fase === 'fin') return; mideH(); E && E.monta(); BLOQ = null; if (quieto) requestAnimationFrame(composicionQuieta); else limpia(); dibuja(0); },
     cada: (now, dt) => {
       if (fase === 'sale') { tau = Math.min(1, (now - tauIni) / tauDur); aplicaCam(); }
       { const k = Math.min(1, dt / 1000); cam.vx = (cam.vx || 0) + ((cam.tmx - cam.mx) * 18 - (cam.vx || 0) * 7.5) * k; cam.vy = (cam.vy || 0) + ((cam.tmy - cam.my) * 18 - (cam.vy || 0) * 7.5) * k; cam.mx += cam.vx * k; cam.my += cam.vy * k; }   // muelle suave
@@ -1012,6 +1030,13 @@ alMedir(() => MP.geo().then(G => {
   E = ESTELAS.crea({ canvas: $('.n-estelas'), aplasta: .45, dprMax: 1.5 }); xh = E.ctx;
   mideH();
   const resto = () => {   // montar los puntos en otra tarea: el arranque no se queda en un solo bloque largo
+  if (SOLO) {   // solo entrada: corre hasta que acaba() la quita; ni negocios, ni ruta, ni pausa
+    if (fase === 'fin') return;
+    P.monta(); addEventListener('resize', () => { ZC = null; });
+    P.corre(true); listoMapa = true;
+    if (fase === 'intro' && logoListo && performance.now() - t0i > finLogo + 1500) tm(() => sale(), 700);
+    return;
+  }
   P.monta();
   addEventListener('resize', () => { ZC = null; BLOQ = null; });
   // los puntos de los negocios se calculan cuando el navegador está libre (la escena viva no empieza antes de 1 s)

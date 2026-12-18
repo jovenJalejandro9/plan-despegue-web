@@ -20,16 +20,17 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fuentes/google-sans-flex-latin-718756.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../fuentes/sans.css?v=1797599592">
-<link rel="stylesheet" href="../estilos.css?v=1797599592">
-<link rel="stylesheet" href="../mapa-pruebas/comun/base.css?v=1797599592">
-<link rel="stylesheet" href="../mapa-pruebas/comun/grande.css?v=1797599592">
-<link rel="stylesheet" href="../mapa-pruebas/comun/r4.css?v=1797599592">
-<link rel="stylesheet" href="../mapa-pruebas/n/n.css?v=1797599592">
-<link rel="stylesheet" href="../mapa-pruebas/proceso/proceso.css?v=1797599592">
-<link rel="stylesheet" href="../wa.css?v=1797599592">
+<link rel="stylesheet" href="../fuentes/sans.css?v=1797624700">
+<link rel="stylesheet" href="../estilos.css?v=1797624700">
+<link rel="stylesheet" href="../mapa-pruebas/comun/base.css?v=1797624700">
+<link rel="stylesheet" href="../mapa-pruebas/comun/grande.css?v=1797624700">
+<link rel="stylesheet" href="../mapa-pruebas/comun/r4.css?v=1797624700">
+<link rel="stylesheet" href="../mapa-pruebas/n/n.css?v=1797624700">
+<link rel="stylesheet" href="../mapa-pruebas/plano-tc/plano-tc.css?v=1797624700">
+<link rel="stylesheet" href="../mapa-pruebas/proceso/proceso.css?v=1797624700">
+<link rel="stylesheet" href="../wa.css?v=1797624700">
 <style>@media (max-width:639px){.tira .estrecho-m{display:none}}</style>
-<script src="/medir.js?v=1797599592" defer></script>
+<script src="/medir.js?v=1797624700" defer></script>
 </head>
 <body class="op-n ">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -49,7 +50,13 @@
   </div>
 </header>
 <main id="contenido">
-<section class="mp mg r4" id="portada" data-n-disp="2" aria-labelledby="h-portada">
+<!-- HERO: el plano de Tres Cantos (mapa-pruebas/plano-tc/). España en puntos solo sale en la entrada del logo (capa .n-solo, la lleva n.js) -->
+<section class="mp mg r4 n-plano" id="portada" data-n-disp="1" aria-labelledby="h-portada">
+  <div class="pt-mapa" id="mapa">
+    <p class="sr">Plano de Tres Cantos con sus <span data-pt-sr="n">1.504</span> negocios locales y sus <span data-pt-sr="r">214.424</span> reseñas. Vamos repasando sus calles una a una: cada calle repasada queda pintada con los colores de la marca, se encienden sus negocios con su nombre y su nota, y las estrellas de sus reseñas vuelan a la tarjeta «Repasando ahora».</p>
+    <canvas class="pt-lienzo" aria-hidden="true"></canvas>
+    <div class="pt-velo" aria-hidden="true"></div>
+  </div>
   <div class="mp-in">
     <div class="mp-txt">
       <p class="antetitulo ante-plan"><a href="#zonas"><span class="ante-d ante-dl" data-logo="d" aria-hidden="true"></span><span><b>Despegue Negocio Local</b></span></a></p>
@@ -68,18 +75,21 @@
         <a class="btn btn-borde" href="#zonas">Ver municipios</a>
       </div>
     </div>
-    <div class="mp-mapa" id="mapa">
-      <p class="sr">Mapa de España en puntos con relieve, tumbado en perspectiva. Sobre el punto de un negocio, marcado con un pin, aparecen sus piezas (su ficha, su web en el móvil, su atril con QR y la marca de Floristería Brisa) y una estela recorre el camino de un cliente: le encuentran, visita su web, pide o reserva y deja una reseña.</p>
-      <div class="mp-vis" aria-hidden="true">
-<div class="mg-escena n-escena">
-          <canvas class="r4-lienzo n-puntos"></canvas>
-          <canvas class="r4-lienzo n-hilos"></canvas>
-          <canvas class="r4-lienzo n-estelas"></canvas>
-          <div class="pz-capa n-capa"></div>
-          <div class="av-capa n-avisos"></div>
-        </div>
+  </div>
+  <div class="pt-abajo">
+    <button class="mp-pausa" type="button" aria-pressed="false"><span class="sr">Parar el movimiento</span></button>
+    <div class="pt-tarjeta" aria-hidden="true">
+      <div class="pt-ta"><span class="pt-eti"><i></i>Repasando ahora</span><span class="pt-cif"><b data-pt-n>1.504</b><span class="pt-w"> negocios</span> · <b data-pt-r>214.424</b><span class="pt-lg"> reseñas</span> <span class="pt-est">★</span></span></div>
+      <div class="pt-tb"><span class="pt-calle">Tres Cantos, Madrid</span><span class="pt-prog"></span></div>
+    </div>
+  </div>
+  <canvas class="pt-estrellas" aria-hidden="true"></canvas>
+  <div class="mp-mapa n-solo" aria-hidden="true">
+    <div class="mp-vis">
+      <div class="mg-escena n-escena" data-n-solo-intro>
+        <canvas class="r4-lienzo n-puntos"></canvas>
+        <canvas class="r4-lienzo n-estelas"></canvas>
       </div>
-      <button class="mp-pausa" type="button" aria-pressed="false"><span class="sr">Parar el movimiento</span></button>
     </div>
   </div>
   <a class="r4-baja" href="#proceso"><span>Desliza</span><i aria-hidden="true"></i></a>
@@ -137,13 +147,15 @@
   </div>
 </footer>
 <script>window.MP_RAIZ = "../mapa-pruebas/";</script>
-<script src="../letras.js?v=1797599592"></script>
-<script src="../mapa-pruebas/comun/base.js?v=1797599592"></script>
-<script src="../mapa-pruebas/comun/piezas.js?v=1797599592"></script>
-<script src="../mapa-pruebas/comun/r4.js?v=1797599592"></script>
-<script src="../mapa-pruebas/comun/olas.js?v=1797599592" defer></script>
-<script src="../mapa-pruebas/comun/estelas.js?v=1797599592" defer></script>
-<script src="../mapa-pruebas/n/n.js?v=1797599592" defer></script>
-<script src="../mapa-pruebas/proceso/proceso.js?v=1797599592" defer></script>
+<script src="../letras.js?v=1797624700"></script>
+<script src="../mapa-pruebas/comun/base.js?v=1797624700"></script>
+<script src="../mapa-pruebas/comun/piezas.js?v=1797624700"></script>
+<script src="../mapa-pruebas/comun/r4.js?v=1797624700"></script>
+<script src="../mapa-pruebas/comun/olas.js?v=1797624700" defer></script>
+<script src="../mapa-pruebas/comun/estelas.js?v=1797624700" defer></script>
+<script src="../mapa-pruebas/n/n.js?v=1797624700" defer></script>
+<script src="../mapa-pruebas/plano-tc/plano.js?v=1797624700" defer></script>
+<script src="../mapa-pruebas/plano-tc/inicio.js?v=1797624700" defer></script>
+<script src="../mapa-pruebas/proceso/proceso.js?v=1797624700" defer></script>
 </body>
 </html>
