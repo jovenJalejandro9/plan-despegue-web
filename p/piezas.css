@@ -250,3 +250,4 @@ body.og .al-pulso{display:none}
 .al-h-bot a{flex:1;text-align:center;padding:11px 8px;border-radius:12px;font-weight:500;font-size:15px;text-decoration:none;border:1px solid var(--linea);color:var(--tinta)}
 .al-h-bot a:first-child{background:var(--azul);border-color:var(--azul);color:#fff}
 body.og .al-hoja{display:none}
+.al-h-con{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;font-size:14.5px}.al-h-con a{color:var(--azul-o);text-decoration:none;font-weight:500}

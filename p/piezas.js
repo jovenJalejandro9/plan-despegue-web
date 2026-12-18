@@ -153,6 +153,8 @@ PIEZAS.cara = {
 
 /* ---------------------------------------------------------------- 5. Mapa de aliados */
 const COL = ['#3A5BFF', '#FF2E88', '#03A08E', '#E0A200', '#7A4DFF', '#FF7A1A'];
+const anchoTexto = (() => { let c; return t => { c = c || document.createElement('canvas').getContext('2d'); c.font = '600 10.5px "Google Sans Flex", system-ui, sans-serif'; return c.measureText(t).width; }; })();
+const COL_O = { '#3A5BFF': '#2440C9', '#FF2E88': '#C4106A', '#03A08E': '#03685C', '#E0A200': '#855800', '#7A4DFF': '#5B2FD6', '#FF7A1A': '#B04500' };  // mismo tono, oscuro: texto blanco legible
 /* Etiqueta corta de un oficio: se quita la palabra genérica y queda la que lo distingue
    («escuelas de artes marciales» → «artes marciales», «tiendas de ropa de hombre» → «ropa de hombre») */
 const corta = p => {
@@ -214,18 +216,22 @@ etiqueta();
         <div><b>${esc(a.nombre)}</b><small>${esc(a.oficio)}</small></div></div>
         <div class="al-h-datos"><span><b>${coma(a.nota)}★</b> ${mil(a.resenas)} reseñas</span><span><b>${metros(a.m)}</b> · unos ${andando} min andando</span></div>
         ${a.dir ? `<p class="al-h-dir">${esc(a.dir)}</p>` : ''}
-        <div class="al-h-bot"><a href="${esc(a.maps)}" target="_blank" rel="noopener">Cómo llegar</a>${a.tel ? `<a href="tel:${esc(a.tel.replace(/\s/g, ''))}">Llamar</a>` : ''}${a.web ? `<a href="${esc(a.web)}" target="_blank" rel="noopener">Web</a>` : ''}</div>`;
+        ${a.tel || a.mail ? `<p class="al-h-con">${a.tel ? `<a href="tel:${esc(a.tel.replace(/\s/g, ''))}">${esc(a.tel.replace(/^\+34\s?/, '').replace(/(\d{3})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4'))}</a>` : ''}${a.mail ? `<a href="mailto:${esc(a.mail)}">${esc(a.mail)}</a>` : ''}</p>` : ''}
+        <div class="al-h-bot">${a.web ? `<a href="${esc(a.web)}" target="_blank" rel="noopener">Su web</a>` : ''}<a href="${esc(a.maps)}" target="_blank" rel="noopener">Ficha en Google</a></div>`;
       H.hidden = false; requestAnimationFrame(() => H.classList.add('on'));
     }
     function etiqueta() {
       if (sel === null || document.body.classList.contains('og')) return '';
       const a = d.aliados[sel], k = 100 / dist, x = a.x * k, y = -a.y * k;
       const nom = a.nombre.length > 22 ? a.nombre.slice(0, 21) + '…' : a.nombre;
-      const w = nom.length * 6.4 + 34, lx = Math.max(-172, Math.min(172 - w, x - w / 2)), ly = (y < -80 || Math.hypot(x, y) < 30) ? y + 11 : y - 28;  // cerca del «Tú», la etiqueta va debajo para no taparlo
-      return `<g pointer-events="none" class="al-burbuja" style="transform-origin:${x}px ${y}px"><line x1="${x}" y1="${y}" x2="${Math.max(lx + 6, Math.min(lx + w - 6, x))}" y2="${ly + ((y < -80 || Math.hypot(x, y) < 30) ? 0 : 18)}" stroke="#2440C9" stroke-width=".8"/>
-        <rect x="${lx}" y="${ly}" width="${w}" height="18" rx="9" fill="#2440C9"/>
-        <g transform="translate(${lx + 7} ${ly + 3}) scale(.5)" color="#fff">${(window.ICONOS || {})[a.of] ? `<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICONOS[a.of]}</g>` : ""}</g><text x="${lx + 21 + (w - 21) / 2}" y="${ly + 12.8}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">${esc(nom)}</text>
-        <circle cx="${x}" cy="${y}" r="8" fill="${col[a.of]}" stroke="#2440C9" stroke-width="2.2"/></g>`;
+      const tw = anchoTexto(nom), w = tw + 32, lx = Math.max(-172, Math.min(172 - w, x - w / 2));
+      let abajo = y > 0 ? y + 11 <= 88 : y - 28 < -106, ly = abajo ? y + 11 : y - 28;
+      // el «Tú» (punto y palabra) ocupa x∈[-22,22], y∈[-28,10]: si la etiqueta lo pisa, se aparta hacia fuera
+      if (lx < 22 && lx + w > -22 && ly < 10 && ly + 18 > -28) ly = abajo ? 13 : -49;  // la etiqueta va hacia fuera (lejos del «Tú»), salvo que se salga del mapa
+      return `<g pointer-events="none" class="al-burbuja" style="transform-origin:${x}px ${y}px"><line x1="${x}" y1="${y}" x2="${Math.max(lx + 6, Math.min(lx + w - 6, x))}" y2="${ly + (abajo ? 0 : 18)}" stroke="${COL_O[col[a.of]] || col[a.of]}" stroke-width="1.2"/>
+        <rect x="${lx}" y="${ly}" width="${w}" height="18" rx="9" fill="${COL_O[col[a.of]] || col[a.of]}"/>
+        <g transform="translate(${lx + 7} ${ly + 3}) scale(.5)" color="#fff">${(window.ICONOS || {})[a.of] ? `<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICONOS[a.of]}</g>` : ""}</g><text x="${lx + 24}" y="${ly + 12.8}" text-anchor="start" font-size="10.5" font-weight="600" fill="#fff">${esc(nom)}</text>
+        <circle cx="${x}" cy="${y}" r="8.5" fill="${col[a.of]}" stroke="#fff" stroke-width="2.5"/></g>`;
     }
     el.querySelector('#al-r').addEventListener('input', e => { dist = +e.target.value; draw(); });
     el.addEventListener('click', e => {
