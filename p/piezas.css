@@ -135,3 +135,14 @@ h1{font-size:clamp(23px,6.2vw,30px);line-height:1.15;letter-spacing:-.01em;margi
 .marca .al-f.on{border-color:var(--azul);box-shadow:0 0 0 1px var(--azul)}
 .marca .al-f .d{color:var(--azul-o);font-weight:500}
 .marca .leer{font-size:15px;line-height:22px}
+
+/* Lista compacta: una línea por negocio (el tipo lo dice el color del punto) */
+.al-l{gap:0;border:1px solid var(--linea);border-radius:16px;overflow:auto;max-height:340px}
+.al-f,.marca .al-f{grid-template-columns:10px minmax(0,1fr) auto 52px;gap:10px;border:0;border-bottom:1px solid var(--linea);border-radius:0;padding:9px 12px;min-height:40px;box-shadow:none}
+.al-f:last-child{border-bottom:0}
+.al-f i{width:10px;height:10px}
+.al-f b,.marca .al-f b{font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;letter-spacing:-.1px}
+.al-f .n{font-size:13.5px;color:var(--tinta);white-space:nowrap}.al-f .n small{color:var(--suave);font-size:12px}
+.al-f .d{font-size:13.5px}
+.al-f.on,.marca .al-f.on{background:var(--azul-t);box-shadow:none}
+.al-l .vacio{padding:12px;margin:0}
