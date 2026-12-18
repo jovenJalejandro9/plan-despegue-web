@@ -157,7 +157,7 @@ PIEZAS.aliados = {
   nombre: 'Mapa de aliados', formato: 'Mapa', color: 'agua',
   icono: ico('<path d="M12 21s-6-5.5-6-11a6 6 0 1 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>'),
   fuente: d => `Negocios de Tres Cantos en Google · ${d.fecha} · distancias en línea recta`,
-  leer: 'Negocios que no son de tu oficio, con 4,5★ o más y 10 reseñas o más. Elige primero hasta qué distancia, luego el tipo de negocio, y toca un punto.',
+  leer: 'Negocios que no son de tu oficio, con 4★ o más y 10 reseñas o más. Elige hasta qué distancia y qué tipo de negocio; toca un punto para ver quién es.',
   pinta(el, d) {
     const tipos = d.afines.filter(([k]) => d.aliados.some(a => a.of === k));
     const col = Object.fromEntries(tipos.map(([k], i) => [k, COL[i % COL.length]]));
@@ -176,13 +176,24 @@ PIEZAS.aliados = {
       el.querySelector('[data-k="chips"]').innerHTML = `<button type="button" class="chip" data-t="" aria-pressed="${!filtro}">Todos<small>${cerca.length}</small></button>` +
         tipos.map(([k, p]) => { const n = cerca.filter(a => a.of === k).length; return `<button type="button" class="chip" data-t="${esc(k)}" aria-pressed="${filtro === k}"${n ? '' : ' disabled'}><span style="color:${col[k]}">●</span> ${esc(p)}<small>${n}</small></button>`; }).join('');
       const vis = cerca.filter(a => !filtro || a.of === filtro);
+      if ((sel === null || !vis.includes(d.aliados[sel])) && vis.length) sel = d.aliados.indexOf(vis.reduce((x, y) => y.m < x.m ? y : x));
       const k = 100 / dist, anillos = [dist / 4, dist / 2, dist].map(m => Math.round(m / 50) * 50 || 50);
       el.querySelector('[data-k="svg"]').innerHTML =
         anillos.map(m => `<g pointer-events="none"><circle r="${m * k}" fill="none" stroke="#C9D3DE" stroke-dasharray="2 3" stroke-width=".6"/><text x="${m * k * .71 + 2}" y="${-m * k * .71 - 2}" font-size="7" fill="#556579">${metros(m)}</text></g>`).join('') +
         `<g pointer-events="none"><circle r="6.5" fill="#10223A" stroke="#fff" stroke-width="2"/><text y="-11" text-anchor="middle" font-size="8" font-weight="600" fill="#10223A">Tú</text></g>` +
-        vis.map(a => { const i = d.aliados.indexOf(a); return `<circle data-i="${i}" cx="${a.x * k}" cy="${-a.y * k}" r="${sel === i ? 6 : 4}" fill="${col[a.of]}" stroke="${sel === i ? '#10223A' : '#fff'}" stroke-width="1.4" style="cursor:pointer"><title>${esc(a.nombre)}</title></circle>`; }).join('');
+        vis.map(a => { const i = d.aliados.indexOf(a); return `<circle data-i="${i}" cx="${a.x * k}" cy="${-a.y * k}" r="${sel === i ? 6 : 4}" fill="${col[a.of]}" stroke="${sel === i ? '#10223A' : '#fff'}" stroke-width="1.4" style="cursor:pointer"><title>${esc(a.nombre)}</title></circle>`; }).join('') + etiqueta();
       el.querySelector('[data-k="lista"]').innerHTML = vis.length ? vis.map(a => { const i = d.aliados.indexOf(a); return `<button type="button" class="al-f${sel === i ? ' on' : ''}" data-i="${i}"><i style="background:${col[a.of]}"></i><span><b>${esc(a.nombre)}</b><small>${esc(a.oficio)} · ${coma(a.nota)}★ · ${mil(a.resenas)} reseñas</small></span><span class="d">${metros(a.m)}</span></button>`; }).join('') : '<p class="vacio">Ninguno tan cerca. Amplía la distancia.</p>';
     };
+    function etiqueta() {
+      if (sel === null) return '';
+      const a = d.aliados[sel], k = 100 / dist, x = a.x * k, y = -a.y * k;
+      const nom = a.nombre.length > 26 ? a.nombre.slice(0, 25) + '…' : a.nombre;
+      const w = nom.length * 4.6 + 14, lx = Math.max(-106, Math.min(106 - w, x - w / 2)), ly = y < -80 ? y + 9 : y - 22;
+      return `<g pointer-events="none"><line x1="${x}" y1="${y}" x2="${Math.max(lx + 6, Math.min(lx + w - 6, x))}" y2="${ly + (y < -80 ? 0 : 13)}" stroke="#10223A" stroke-width=".8"/>
+        <rect x="${lx}" y="${ly}" width="${w}" height="13" rx="6.5" fill="#10223A"/>
+        <text x="${lx + w / 2}" y="${ly + 9.2}" text-anchor="middle" font-size="7.6" font-weight="600" fill="#fff">${esc(nom)}</text>
+        <circle cx="${x}" cy="${y}" r="6" fill="${col[a.of]}" stroke="#10223A" stroke-width="1.6"/></g>`;
+    }
     el.querySelector('#al-r').addEventListener('input', e => { dist = +e.target.value; draw(); });
     el.addEventListener('click', e => {
       const t = e.target.closest('[data-t]'); if (t) { filtro = t.dataset.t || null; sel = null; draw(); return; }
