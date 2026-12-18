@@ -49,17 +49,19 @@ h1{font-size:clamp(23px,6.2vw,30px);line-height:1.15;letter-spacing:-.01em;margi
 /* Imagen de vista previa (1200×630): título a la izquierda, mapa a la derecha */
 body.og{width:600px;height:315px;overflow:hidden;background:#fff}
 body.og .cab,body.og .pie,body.og .leer,body.og .sub{display:none}
-body.og main.env{width:600px;height:315px;margin:0;display:grid;grid-template-columns:1fr 270px;align-items:center;gap:18px;padding:0 22px 0 34px}
-body.og .hero{padding:0}
-body.og h1{font-size:44px;line-height:46px;margin:10px 0 0}
-body.og .ceja{font-size:12px}
-body.og .caja{margin:0;padding:0;border:0}
-body.og .hero .logo{display:block;font-size:22px;margin-top:22px}
 /* Todo en la primera pantalla del móvil: distancia en una fila, mapa y tipos lado a lado, lista debajo */
 .marca .hero{padding:16px 0 0}
 .marca h1{font-size:30px;line-height:34px;letter-spacing:-.8px;margin:4px 0 6px}
 .marca .sub{font-size:15px;line-height:21px}
 .marca .caja{padding:12px;margin-top:12px}
+/* Vista previa de WhatsApp (600×315 → JPG 1200×630). Todo lo importante en el centro: WhatsApp a veces la recorta en cuadrado.
+   El visual a sangre; arriba el logo de Plan Despegue; abajo, en una pastilla, el nombre de la MiniApp y el negocio. */
+body.og main.env{position:relative;width:600px;height:315px;margin:0;padding:0}
+body.og .caja{position:absolute;inset:0;margin:0;padding:0;border:0;border-radius:0;background:none}
+body.og .hero{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;padding:9px 20px 10px;background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(16,34,58,.14);text-align:center;white-space:nowrap}
+body.og .hero h1{font-size:27px;line-height:30px;letter-spacing:-.6px;margin:3px 0 0}
+body.og .hero .ceja{font-size:10.5px;letter-spacing:.12em}
+body.og .og-logo{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:3;background:#fff;border-radius:99px;padding:6px 16px 7px;font-size:21px;box-shadow:0 4px 18px rgba(16,34,58,.12)}
 /* MiniApp «Mapa de aliados» */
 /* Mapa de aliados */
 .al-mapa{position:relative;width:100%;aspect-ratio:1;border-radius:16px;background:radial-gradient(circle at 50% 50%,#fff 0,var(--agua-t) 100%);overflow:hidden;border:1px solid var(--linea)}
@@ -113,7 +115,6 @@ body.og .hero .logo{display:block;font-size:22px;margin-top:22px}
 .al-f .n{text-align:right;line-height:1.25;font-size:13.5px}
 .al-f .n em{display:block;font-style:normal;color:var(--azul-o);font-weight:500;font-size:12.5px}
 body.og .al-dist,body.og .al-chips,body.og .al-l{display:none}
-body.og .al-mapa{width:270px}
 .al-dist,.marca .al-dist{display:flex;align-items:center;gap:4px;background:none;padding:0;margin:0 0 10px}
 .al-dist span{font-size:13.5px;color:var(--suave);margin-right:4px}
 .al-dist button{flex:1;min-height:34px;border-radius:99px;border:1px solid var(--linea);background:#fff;font-size:13.5px;font-weight:500;cursor:pointer;padding:0 4px}
@@ -137,7 +138,6 @@ body.og .al-medio{display:block}
 .al-tipo.chip[aria-pressed=true] small{color:#fff;opacity:.85}
 .al-tipo.chip i{width:8px;height:8px}
 .marca .al-mapa,.al-mapa{aspect-ratio:352/216;width:100%;border-radius:16px}
-body.og .al-mapa{aspect-ratio:1}
 .al-tipos.chips{margin:0 0 8px;padding:0 0 2px}
 /* Distancia: la barra (Alex la prefiere), en una línea */
 .al-barra{display:flex;align-items:center;gap:12px;background:var(--azul-t);border-radius:12px;padding:6px 12px;margin-bottom:8px}
@@ -188,3 +188,4 @@ body.og .al-hoja{display:none}
 .al-h-con a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .al-h-bot a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px}
 .al-h-bot a .ico{flex:none}
+body.og .al-mapa{position:absolute;inset:0;width:600px;height:315px;aspect-ratio:auto;border:0;border-radius:0}

@@ -22,8 +22,8 @@
 <base href="/p/">
 <script>window.MINIAPP_FIJA = "aliados-tc-pg5uj";</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2310223A'/></svg>">
-<link rel="stylesheet" href="miniapps.css?v=1797599316">
-<script src="/medir.js?v=1797599316" defer></script>
+<link rel="stylesheet" href="miniapps.css?v=1797599592">
+<script src="/medir.js?v=1797599592" defer></script>
 </head>
 <body class="marca">
 <header class="cab"><div class="cab-in">
@@ -42,15 +42,15 @@
   <a href="https://plandespegue.com/negocio-local/" target="_top" aria-label="Plan Despegue"><span class="logo" data-logo>Plan Despegue</span></a>
   <p id="fuente"></p>
 </div></footer>
-<script src="assets/letras.js?v=1797599316"></script>
+<script src="assets/letras.js?v=1797599592"></script>
 <script>
 /* Qué MiniApp y de qué negocio: window.MINIAPP_FIJA (en /p/<código>/<miniapp>/) o el #<miniapp>-<código>.
    Cada enlace carga SOLO los datos de su negocio: d/<miniapp>/<código>.js */
 window.MINIAPP_ID = (() => { const m = (window.MINIAPP_FIJA || location.hash.slice(1)).match(/^([a-z]+)-(tc-[a-z0-9]+)$/); return m ? { app: m[1], codigo: m[2] } : null; })();
-if (MINIAPP_ID) document.write(`<script src="d/${MINIAPP_ID.app}/${MINIAPP_ID.codigo}.js?v=1797599316"><\/script>`);
+if (MINIAPP_ID) document.write(`<script src="d/${MINIAPP_ID.app}/${MINIAPP_ID.codigo}.js?v=1797599592"><\/script>`);
 </script>
-<script src="iconos.js?v=1797599316"></script>
-<script src="miniapps.js?v=1797599316"></script>
+<script src="iconos.js?v=1797599592"></script>
+<script src="miniapps.js?v=1797599592"></script>
 <script>
 {
   const { esc, logo } = MINI;
@@ -68,7 +68,7 @@ if (MINIAPP_ID) document.write(`<script src="d/${MINIAPP_ID.app}/${MINIAPP_ID.co
     if (/[?&]og=1/.test(location.search)) {  // la imagen de la vista previa de WhatsApp
       document.body.classList.add('og');
       if (/[?&]anonimo=1/.test(location.search)) document.getElementById('ceja').textContent = 'Tu barrio · Tres Cantos';
-      document.querySelector('.hero').insertAdjacentHTML('beforeend', '<span class="logo" data-logo>Plan Despegue</span>');
+      document.body.insertAdjacentHTML('beforeend', '<span class="logo og-logo" data-logo>Plan Despegue</span>');
     }
     pz.pinta(document.getElementById('caja'), d, neg);
   };

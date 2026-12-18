@@ -78,7 +78,7 @@ MINIAPPS.aliados = {
        · raíz cuadrada: separa los de cerca, junta los de lejos; nadie pisa el «Tú» (r0);
        · óvalo: usa todo el ancho (RX) y el alto (RY). La dirección es la real y cada anillo marca su distancia real. */
     const og = document.body.classList.contains('og');
-    const RX = og ? 98 : 166, RY = og ? 98 : 98, r0 = .16;
+    const RX = og ? 196 : 166, RY = og ? 66 : 98, r0 = .16;  // en la vista previa: mapa a lo ancho, libre arriba (logo) y abajo (título)
     let M = R;
     const escala = v => { M = Math.max(100, Math.max(...v.map(a => a.m), 0) * 1.04); };
     // anillos en distancias redondas: la mayor que cabe, y las que quedan cerca de su mitad y su cuarto
@@ -105,9 +105,9 @@ MINIAPPS.aliados = {
       if ((sel === null || !vis.includes(d.aliados[sel])) && vis.length) sel = d.aliados.indexOf(vis.reduce((x, y) => y.m < x.m ? y : x));
       escala(vis);
       const anillos = anillosDe(), [sx, sy] = rincon(vis);
-      if (document.body.classList.contains('og')) el.querySelector('svg').setAttribute('viewBox', '-110 -110 220 220');
+      if (og) el.querySelector('svg').setAttribute('viewBox', '-206 -108 412 216');
       el.querySelector('[data-k="svg"]').innerHTML =
-        anillos.map(m => { const f = rad(m); return `<g pointer-events="none"><ellipse rx="${f * RX}" ry="${f * RY}" fill="none" stroke="#C9D3DE" stroke-dasharray="2 3" stroke-width=".6"/><text x="${sx * (f * RX * .71 + 2)}" y="${sy * (f * RY * .71 + 2) + (sy > 0 ? 9 : 0)}" text-anchor="${sx > 0 ? 'start' : 'end'}" font-size="11" fill="#556579" stroke="#fff" stroke-width="3" paint-order="stroke">${metros(m)}</text></g>`; }).join('') +
+        anillos.map(m => { const f = rad(m); return `<g pointer-events="none"><ellipse rx="${f * RX}" ry="${f * RY}" fill="none" stroke="#C9D3DE" stroke-dasharray="2 3" stroke-width=".6"/>${og ? '' : `<text x="${sx * (f * RX * .71 + 2)}" y="${sy * (f * RY * .71 + 2) + (sy > 0 ? 9 : 0)}" text-anchor="${sx > 0 ? 'start' : 'end'}" font-size="11" fill="#556579" stroke="#fff" stroke-width="3" paint-order="stroke">${metros(m)}</text>`}</g>`; }).join('') +
         vis.map(a => { const i = d.aliados.indexOf(a); return `<circle data-i="${i}" data-evento="${esc('ficha:' + a.nombre)}" cx="${pos(a)[0]}" cy="${pos(a)[1]}" r="${sel === i ? 8 : 6}" fill="${col[a.of]}" stroke="${sel === i ? '#10223A' : '#fff'}" stroke-width="1.4" style="cursor:pointer"><title>${esc(a.nombre)}</title></circle>`; }).join('') +
 etiqueta();
       const clave = vis.map(a => d.aliados.indexOf(a)).join(','), L = el.querySelector('[data-k="lista"]');
