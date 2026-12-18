@@ -171,7 +171,7 @@ PIEZAS.aliados = {
     const tipos = d.afines.filter(([k]) => d.aliados.some(a => a.of === k));
     const col = Object.fromEntries(tipos.map(([k], i) => [k, COL[i % COL.length]]));
     const R = d.radio, paso = R > 1000 ? 100 : 50, min = Math.min(R, 200);
-    let filtro = null, sel = null, dist = R;
+    let filtro = null, sel = null, dist = R, fijo = false, ultVis = [];
     const pasos = [R / 4, R / 2, R * 3 / 4, R];
     el.innerHTML = `<div class="al-barra"><label for="al-r">Hasta <b data-k="dist"></b></label><input type="range" id="al-r" min="${min}" max="${R}" step="${paso}" value="${R}" aria-label="Distancia máxima"></div>
       <div class="chips al-tipos" role="group" aria-label="Tipo de negocio" data-k="chips"></div>
@@ -184,7 +184,7 @@ PIEZAS.aliados = {
       el.querySelector('[data-k="dist"]').textContent = metros(dist);
       el.querySelector('[data-k="chips"]').innerHTML = `<button type="button" class="chip al-tipo" data-t="" aria-pressed="${!filtro}"><i style="background:#10223A"></i>Todos<small>${cerca.length}</small></button>` +
         tipos.map(([k, p]) => { const n = cerca.filter(a => a.of === k).length; return `<button type="button" class="chip al-tipo" data-t="${esc(k)}" aria-pressed="${filtro === k}"${n ? '' : ' disabled'}><i style="background:${col[k]}"></i>${esc(corta(p))}<small>${n}</small></button>`; }).join('');
-      const vis = cerca.filter(a => !filtro || a.of === filtro);
+      const vis = cerca.filter(a => !filtro || a.of === filtro); ultVis = vis;
       if ((sel === null || !vis.includes(d.aliados[sel])) && vis.length) sel = d.aliados.indexOf(vis.reduce((x, y) => y.m < x.m ? y : x));
       const k = 100 / dist, anillos = [dist / 4, dist / 2, dist].map(m => Math.round(m / 50) * 50 || 50);
       if (document.body.classList.contains('og')) el.querySelector('[data-k="svg"]').setAttribute('viewBox', '-110 -110 220 220');
@@ -208,9 +208,16 @@ etiqueta() +
     el.querySelector('#al-r').addEventListener('input', e => { dist = +e.target.value; draw(); });
     el.addEventListener('click', e => {
       const t = e.target.closest('[data-t]'); if (t) { filtro = t.dataset.t || null; sel = null; draw(); return; }
-      const p = e.target.closest('[data-i]'); if (p) { sel = +p.dataset.i; draw(); el.querySelector(`.al-f[data-i="${sel}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      const p = e.target.closest('[data-i]'); if (p) { sel = +p.dataset.i; fijo = true; draw(); el.querySelector(`.al-f[data-i="${sel}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
     });
     draw();
+    // El mapa se mueve solo: cada 2 s marca otro negocio al azar; al tocar uno, se queda fijo
+    if (!document.body.classList.contains('og') && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      setInterval(() => {
+        if (fijo || document.hidden || ultVis.length < 2) return;
+        const otros = ultVis.filter(a => d.aliados.indexOf(a) !== sel);
+        sel = d.aliados.indexOf(otros[Math.floor(Math.random() * otros.length)]); draw();
+      }, 2000);
   }
 };
 
