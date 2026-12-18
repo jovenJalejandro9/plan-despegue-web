@@ -201,7 +201,7 @@ etiqueta();
         L.querySelectorAll('.al-f').forEach(f => f.classList.toggle('on', +f.dataset.i === sel));
       } else {
         L.dataset.clave = clave;
-        L.innerHTML = vis.length ? vis.map(a => { const i = d.aliados.indexOf(a); return `<button type="button" class="al-f${sel === i ? ' on' : ''}" data-i="${i}"><span class="al-ic al-ic-f" style="color:${col[a.of]};background:${col[a.of]}1A">${icoOf(a.of, 16)}</span><span class="t"><b>${esc(a.nombre)}</b><small>${esc(a.oficio)}</small></span><span class="n">${coma(a.nota)}★ <small>(${mil(a.resenas)})</small><em>${metros(a.m)}</em></span></button>`; }).join('') : '<p class="vacio">Ninguno tan cerca. Amplía la distancia.</p>';
+        L.innerHTML = vis.length ? vis.map(a => { const i = d.aliados.indexOf(a); return `<button type="button" class="al-f${sel === i ? ' on' : ''}" data-i="${i}"><span class="al-ic al-ic-f" style="color:${col[a.of]};background:${col[a.of]}1A">${icoOf(a.of, 16)}</span><span class="t"><b>${esc(a.nombre)}</b><small>${esc(a.oficio)}</small></span><span class="n">${coma(a.nota)}★<em>${metros(a.m)}</em></span></button>`; }).join('') : '<p class="vacio">Ninguno tan cerca. Amplía la distancia.</p>';
       }
       hoja();
     };
