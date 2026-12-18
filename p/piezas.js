@@ -169,7 +169,7 @@ PIEZAS.aliados = {
   subtitulo: d => `Negocios bien valorados cerca de ti que atienden a tu mismo cliente: ${d.cliente}.`,
   icono: ico('<path d="M12 21s-6-5.5-6-11a6 6 0 1 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>'),
   fuente: d => `Negocios de Tres Cantos en Google · ${d.fecha} · distancias en línea recta`,
-  leer: 'Negocios que no son de tu oficio, con 4★ o más y 10 reseñas o más. Elige la distancia y el tipo de negocio; toca un punto para ver quién es.',
+  leer: 'Solo salen negocios con 4★ o más en Google.',
   pinta(el, d) {
     const tipos = d.afines.filter(([k]) => d.aliados.some(a => a.of === k));
     const col = Object.fromEntries(tipos.map(([k], i) => [k, COL[i % COL.length]]));
