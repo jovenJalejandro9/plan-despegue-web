@@ -3,7 +3,7 @@
    cada 10 s y al irse, su ruta, de dónde llegó, el tiempo leyendo de verdad, hasta dónde baja, los segundos por sección
    y qué pulsa. La Torre junta las páginas de una misma visita y no cuenta a Alex ni a los robots.
    ?c=<código> (el código del negocio, el de su brújula) une la visita a ese negocio: se quita de la barra y viaja en
-   los enlaces internos. ?vista=alex: no cuenta. No mide la brújula (/b/, ya medida) ni lo que va dentro de un iframe. */
+   los enlaces internos. En /p/ (piezas «ya lo teníamos») la ruta lleva también #pieza-código. ?vista=alex: no cuenta. No mide la brújula (/b/, ya medida) ni lo que va dentro de un iframe. */
 (() => {
   if (window.top !== window || /^\/(b|w)\//.test(location.pathname)) return;
   const U = window.PD_MEDIR || 'https://torre.plandespegue.com/torre/medir/web';
@@ -71,7 +71,7 @@
 
   const env = (fin) => {
     if (!cam && !fin) return; cam = false;
-    const b = JSON.stringify({ s: S, u: location.pathname, c: C, r: ref, a: act, p: Math.max(p, prof()), sec, k: cl, t: R, w: innerWidth + 'x' + innerHeight });
+    const b = JSON.stringify({ s: S, u: location.pathname + (/^\/p\//.test(location.pathname) ? location.hash.slice(0, 40) : ''), c: C, r: ref, a: act, p: Math.max(p, prof()), sec, k: cl, t: R, w: innerWidth + 'x' + innerHeight });
     try {
       if (navigator.sendBeacon && navigator.sendBeacon(U, new Blob([b], { type: 'text/plain' }))) return;
       fetch(U, { method: 'POST', body: b, keepalive: true, mode: 'no-cors', credentials: 'include' });
