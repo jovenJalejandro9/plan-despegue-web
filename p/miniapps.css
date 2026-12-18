@@ -1,0 +1,190 @@
+/* Generado por nucleo/construir.py: no editar aquí */
+/* Núcleo de las MiniApps: fuente, colores de Plan Despegue, página, chips, estilo de marca y modo vista previa (body.og) */
+@font-face{font-family:'Google Sans Flex';font-weight:400 700;font-display:swap;src:url(assets/fonts/google-sans-flex-latin-718756.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Google Sans Flex';font-weight:400 700;font-display:swap;src:url(assets/fonts/google-sans-flex-latin-ext-80b246.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+:root{--agua:#31D2BE;--agua-o:#03685C;--agua-t:#E6FAF6;--rosa:#FF2E88;--rosa-o:#B0105A;--rosa-t:#FFF0F5;--amar:#FFC21A;--amar-o:#6B4E00;--amar-t:#FFF7E0;--azul:#3A5BFF;--azul-o:#2440C9;--azul-t:#EEF2FF;--tinta:#10223A;--suave:#556579;--linea:#E3E8EF;--gris:#F6F7F9;--ac:var(--azul);--ac-o:var(--azul-o);--ac-t:var(--azul-t)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--tinta);font:16px/1.5 'Google Sans Flex',system-ui,-apple-system,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+.logo{font-weight:500;letter-spacing:-.01em;white-space:nowrap;font-variation-settings:"opsz" 144}
+.cab{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linea)}
+.cab-in,.env{width:min(100% - 32px,560px);margin:auto}
+.cab-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px}
+.cab .logo{font-size:20px}
+.cab a{text-decoration:none;color:var(--tinta)}
+.para{font-size:13px;color:var(--suave);text-align:right;line-height:1.2}
+.hero{padding:22px 0 6px}
+.pieza-nombre{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ac-o);background:var(--ac-t);border-radius:99px;padding:5px 12px 5px 8px}
+.pieza-nombre svg{width:18px;height:18px}
+h1{font-size:clamp(23px,6.2vw,30px);line-height:1.15;letter-spacing:-.01em;margin:12px 0 6px;font-weight:600;text-wrap:balance}
+.sub{color:var(--suave);font-size:15px;margin:0}
+.caja{margin:18px 0;border:1px solid var(--linea);border-radius:18px;padding:16px;background:#fff}
+.leer{font-size:14px;color:var(--suave);margin:8px 2px 0}
+.pie{background:var(--gris);border-top:1px solid var(--linea);margin-top:28px;padding:22px 0 30px;font-size:13px;color:var(--suave)}
+.pie .logo{font-size:19px;color:var(--tinta)}
+.pie a{text-decoration:none}
+.pie p{margin:6px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--linea);background:#fff;cursor:pointer;font-weight:600;font-size:20px}
+.btn:active{transform:scale(.96)}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;min-height:40px;border-radius:99px;border:1px solid var(--linea);background:#fff;padding:7px 14px;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.chip small{opacity:.7;margin-left:4px}
+.num{font-variant-numeric:tabular-nums}
+.vacio{color:var(--suave);font-size:14px;padding:10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.chip[disabled]{opacity:.4;cursor:default}
+/* Estilo Plan Despegue (el de la brújula): ceja azul, título fino, tarjetas de 20 px */
+.ceja{display:block;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--azul-o);line-height:1.4}
+.marca .hero{padding:26px 0 4px}
+.marca h1{font-size:38px;line-height:42px;letter-spacing:-1.1px;font-weight:400;margin:8px 0 10px}
+.marca .sub{font-size:17px;line-height:25px;color:var(--suave)}
+.marca .caja{border-radius:20px;padding:20px 18px;margin-top:22px}
+.marca .chip{border-radius:99px;font-weight:500;min-height:38px;padding:6px 14px}
+.marca .chip[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.marca .leer{font-size:15px;line-height:22px}
+/* Imagen de vista previa (1200×630): título a la izquierda, mapa a la derecha */
+body.og{width:600px;height:315px;overflow:hidden;background:#fff}
+body.og .cab,body.og .pie,body.og .leer,body.og .sub{display:none}
+body.og main.env{width:600px;height:315px;margin:0;display:grid;grid-template-columns:1fr 270px;align-items:center;gap:18px;padding:0 22px 0 34px}
+body.og .hero{padding:0}
+body.og h1{font-size:44px;line-height:46px;margin:10px 0 0}
+body.og .ceja{font-size:12px}
+body.og .caja{margin:0;padding:0;border:0}
+body.og .hero .logo{display:block;font-size:22px;margin-top:22px}
+/* Todo en la primera pantalla del móvil: distancia en una fila, mapa y tipos lado a lado, lista debajo */
+.marca .hero{padding:16px 0 0}
+.marca h1{font-size:30px;line-height:34px;letter-spacing:-.8px;margin:4px 0 6px}
+.marca .sub{font-size:15px;line-height:21px}
+.marca .caja{padding:12px;margin-top:12px}
+/* MiniApp «Mapa de aliados» */
+/* Mapa de aliados */
+.al-mapa{position:relative;width:100%;aspect-ratio:1;border-radius:16px;background:radial-gradient(circle at 50% 50%,#fff 0,var(--agua-t) 100%);overflow:hidden;border:1px solid var(--linea)}
+.al-mapa svg{width:100%;height:100%;display:block}
+.al-l{display:grid;gap:6px;margin-top:12px;max-height:330px;overflow:auto}
+.al-f{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;border:1px solid var(--linea);background:#fff;text-align:left;cursor:pointer;width:100%}
+.al-f i{width:12px;height:12px;border-radius:50%}
+.al-f b{font-weight:600;font-size:14.5px;display:block;line-height:1.2}
+.al-f small{color:var(--suave);font-size:12.5px}
+.al-f .d{font-size:13px;color:var(--suave);text-align:right;white-space:nowrap}
+.al-f.on{border-color:var(--tinta);box-shadow:0 0 0 1px var(--tinta)}
+.al-dist{background:var(--agua-t);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.al-dist label{display:block;font-size:15px;color:var(--tinta);margin-bottom:6px}
+.al-dist input{width:100%;accent-color:var(--agua-o,#0f9e8c)}
+.al-chips{flex-wrap:wrap;overflow:visible;padding-bottom:0;margin-bottom:12px}
+.al-chips .chip{flex:0 0 auto}
+.marca .al-dist{background:var(--azul-t);border-radius:16px}
+.marca .al-dist label{font-weight:400}
+.marca .al-dist b{font-weight:600;color:var(--azul-o)}
+.marca .al-dist input{accent-color:var(--azul)}
+.marca .al-mapa{background:radial-gradient(circle at 50% 50%,#fff 0,var(--azul-t) 100%);border-radius:18px}
+.marca .al-f{border-radius:16px;padding:12px 14px}
+.marca .al-f b{font-weight:500;font-size:16px;letter-spacing:-.2px}
+.marca .al-f.on{border-color:var(--azul);box-shadow:0 0 0 1px var(--azul)}
+.marca .al-f .d{color:var(--azul-o);font-weight:500}
+/* Lista compacta: una línea por negocio (el tipo lo dice el color del punto) */
+.al-l{gap:0;border:1px solid var(--linea);border-radius:16px;overflow:auto;max-height:340px}
+.al-f,.marca .al-f{grid-template-columns:10px minmax(0,1fr) auto 52px;gap:10px;border:0;border-bottom:1px solid var(--linea);border-radius:0;padding:9px 12px;min-height:40px;box-shadow:none}
+.al-f:last-child{border-bottom:0}
+.al-f i{width:10px;height:10px}
+.al-f b,.marca .al-f b{font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;letter-spacing:-.1px}
+.al-f .n{font-size:13.5px;color:var(--tinta);white-space:nowrap}
+.al-f .n small{color:var(--suave);font-size:12px}
+.al-f .d{font-size:13.5px}
+.al-f.on,.marca .al-f.on{background:var(--azul-t);box-shadow:none}
+.al-l .vacio{padding:12px;margin:0}
+/* Sectores compactos */
+.al-chips{gap:6px;margin-bottom:12px}
+.al-chips .chip,.marca .al-chips .chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 11px;font-size:14px;font-weight:500;color:var(--tinta)}
+.al-chips .chip i{width:8px;height:8px;border-radius:50%;flex:none}
+.al-chips .chip small{margin-left:0;color:var(--suave);opacity:1;font-weight:500}
+.al-chips .chip[aria-pressed=true] small{color:#fff;opacity:.85}
+.al-chips .chip[aria-pressed=true],.marca .al-chips .chip[aria-pressed=true]{color:#fff}
+.al-dist,.marca .al-dist{padding:9px 14px 6px;margin-bottom:10px}
+.al-dist label{margin-bottom:2px;font-size:14.5px}
+/* Fila de dos líneas apretadas: nombre/tipo · nota/distancia */
+.al-f,.marca .al-f{grid-template-columns:10px minmax(0,1fr) auto;padding:7px 12px;gap:10px}
+.al-f .t{display:block;line-height:1.2;min-width:0}
+.al-f .t b,.marca .al-f .t b{line-height:1.25}
+.al-f .t small{display:block;font-size:12.5px;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.al-f .n{text-align:right;line-height:1.25;font-size:13.5px}
+.al-f .n em{display:block;font-style:normal;color:var(--azul-o);font-weight:500;font-size:12.5px}
+body.og .al-dist,body.og .al-chips,body.og .al-l{display:none}
+body.og .al-mapa{width:270px}
+.al-dist,.marca .al-dist{display:flex;align-items:center;gap:4px;background:none;padding:0;margin:0 0 10px}
+.al-dist span{font-size:13.5px;color:var(--suave);margin-right:4px}
+.al-dist button{flex:1;min-height:34px;border-radius:99px;border:1px solid var(--linea);background:#fff;font-size:13.5px;font-weight:500;cursor:pointer;padding:0 4px}
+.al-dist button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.al-medio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:10px;align-items:start}
+.al-medio .al-mapa{width:100%}
+.al-tipos{display:flex;flex-direction:column;gap:2px}
+.al-tipo{display:grid;grid-template-columns:8px 1fr auto;align-items:center;gap:7px;min-height:30px;padding:3px 8px;border:0;border-radius:9px;background:none;text-align:left;font-size:13.5px;font-weight:500;cursor:pointer;line-height:1.15}
+.al-tipo i{width:8px;height:8px;border-radius:50%}
+.al-tipo small{color:var(--suave);font-weight:500}
+.al-tipo[aria-pressed=true]{background:var(--azul-t);color:var(--azul-o)}
+.al-tipo[disabled]{opacity:.35;cursor:default}
+.al-l{margin-top:10px;max-height:none}
+.al-f,.marca .al-f{padding:6px 12px}
+body.og .al-tipos{display:none}
+body.og .al-medio{display:block}
+/* Tipos: una sola fila con scroll lateral (Alex). Mapa apaisado a todo el ancho */
+.al-tipos.chips{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 -12px 8px;padding:0 12px 2px}
+.al-tipo.chip{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:32px;padding:4px 11px;border:1px solid var(--linea);border-radius:99px;background:#fff;font-size:14px;font-weight:500;white-space:nowrap}
+.al-tipo.chip[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.al-tipo.chip[aria-pressed=true] small{color:#fff;opacity:.85}
+.al-tipo.chip i{width:8px;height:8px}
+.marca .al-mapa,.al-mapa{aspect-ratio:352/216;width:100%;border-radius:16px}
+body.og .al-mapa{aspect-ratio:1}
+.al-tipos.chips{margin:0 0 8px;padding:0 0 2px}
+/* Distancia: la barra (Alex la prefiere), en una línea */
+.al-barra{display:flex;align-items:center;gap:12px;background:var(--azul-t);border-radius:12px;padding:6px 12px;margin-bottom:8px}
+.al-barra label{font-size:14.5px;white-space:nowrap;min-width:84px}
+.al-barra b{font-weight:600;color:var(--azul-o)}
+.al-barra input{flex:1;accent-color:var(--azul)}
+body.og .al-barra{display:none}
+/* El negocio marcado aparece como una burbuja nueva: crece desde su punto con un pequeño rebote */
+.al-burbuja{transform-box:view-box;animation:al-burbuja .45s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes al-burbuja{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.al-f{transition:background-color .35s ease}
+@media (prefers-reduced-motion:reduce){.al-burbuja{animation:none}}
+.al-f,.marca .al-f{transition:background-color .45s ease,box-shadow .45s ease}
+.al-f i{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.al-f.on i{transform:scale(1.4)}
+/* Tu negocio late: capa fija (no se repinta) y animación CSS */
+.al-pulso{transform-box:fill-box;transform-origin:center;opacity:0;animation:al-late 1.8s ease-out infinite}
+.al-pulso2{animation-delay:.9s}
+@keyframes al-late{0%{transform:scale(1);opacity:.55}100%{transform:scale(3.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.al-pulso{animation:none;opacity:.25;transform:scale(2)}.al-pulso2{display:none}}
+body.og .al-pulso{display:none}
+/* Iconos por tipo de negocio: filtros, lista y etiqueta del mapa */
+.al-ic{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.al-tipo.chip[aria-pressed=true] .al-ic{color:#fff!important}
+.al-f,.marca .al-f{grid-template-columns:30px minmax(0,1fr) auto}
+.al-ic-f{width:30px;height:30px;border-radius:9px}
+.al-f.on .al-ic-f{transform:scale(1.08)}
+.al-f i{display:none}
+/* Ficha del negocio tocado: hoja que sube desde abajo */
+.al-hoja{position:fixed;left:50%;bottom:0;width:min(100%,560px);transform:translate(-50%,110%);transition:transform .38s cubic-bezier(.2,.9,.3,1);background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(16,34,58,.18);padding:18px 18px calc(18px + env(safe-area-inset-bottom));z-index:20}
+.al-hoja.on{transform:translate(-50%,0)}
+.al-cerrar{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:var(--gris);font-size:22px;line-height:1;cursor:pointer;color:var(--suave)}
+.al-h-cab{display:flex;gap:12px;align-items:center;padding-right:40px}
+.al-h-cab .al-ic-f{width:42px;height:42px;border-radius:12px}
+.al-h-cab b{display:block;font-size:18px;font-weight:500;line-height:1.2}
+.al-h-cab small{color:var(--suave);font-size:14px}
+.al-h-datos{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 4px;font-size:14.5px;color:var(--suave)}
+.al-h-datos b{color:var(--tinta);font-weight:600}
+.al-h-dir{margin:4px 0 0;font-size:14px;color:var(--suave)}
+.al-h-bot{display:flex;gap:8px;margin-top:14px}
+.al-h-bot a{flex:1;text-align:center;padding:11px 8px;border-radius:12px;font-weight:500;font-size:15px;text-decoration:none;border:1px solid var(--linea);color:var(--tinta)}
+.al-h-bot a:first-child{background:var(--azul);border-color:var(--azul);color:#fff}
+body.og .al-hoja{display:none}
+/* Ficha: contacto en filas con icono (dirección → Maps, teléfono, correo) y botones con icono alineado */
+.al-h-con{display:grid;gap:2px;margin:8px 0 0}
+.al-h-con a{display:flex;align-items:center;gap:10px;min-height:36px;color:var(--azul-o);text-decoration:none;font-size:14.5px;font-weight:500;line-height:1.3}
+.al-h-con a .ico{flex:none;color:var(--azul)}
+.al-h-con a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.al-h-bot a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px}
+.al-h-bot a .ico{flex:none}

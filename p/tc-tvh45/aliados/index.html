@@ -5,10 +5,9 @@
 <script id="pd-barra-doble">if(/\/\//.test(location.pathname))location.replace(location.pathname.replace(/\/{2,}/g,"/")+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mapa de aliados · INÓ TATTOO STUDIO</title>
-<meta name="claude:search" content="Una pieza interactiva de una sola pantalla para un pequeño negocio: un simulador, una rejilla, una calculadora, un comparador o un mapa hechos con datos públicos de Google. Se toca y los datos cambian.">
+<meta name="claude:search" content="Una MiniApp de Plan Despegue: una pieza interactiva de una sola pantalla para un pequeño negocio: un simulador, una rejilla, una calculadora, un comparador o un mapa hechos con datos públicos de Google. Se toca y los datos cambian.">
 <meta name="robots" content="noindex">
 <!--og-propio-->
-<base href="/p/">
 <meta name="description" content="Los negocios bien valorados de tu barrio que no compiten contigo.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Plan Despegue">
@@ -20,19 +19,19 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script>window.PIEZA_FIJA = "aliados-tc-tvh45";</script>
+<base href="/p/">
+<script>window.MINIAPP_FIJA = "aliados-tc-tvh45";</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2310223A'/></svg>">
-<link rel="stylesheet" href="piezas.css?v=1797597872">
-<script src="/medir.js?v=1797597872" defer></script>
+<link rel="stylesheet" href="miniapps.css?v=1797599316">
+<script src="/medir.js?v=1797599316" defer></script>
 </head>
-<body>
+<body class="marca">
 <header class="cab"><div class="cab-in">
   <a href="https://plandespegue.com/negocio-local/" target="_top" aria-label="Plan Despegue"><span class="logo" data-logo>Plan Despegue</span></a>
-  <span class="para" id="para"></span>
 </div></header>
 <main class="env">
   <section class="hero">
-    <span class="pieza-nombre" id="pnom"></span>
+    <span class="ceja" id="ceja"></span>
     <h1 id="tit">Cargando…</h1>
     <p class="sub" id="sub"></p>
   </section>
@@ -43,36 +42,34 @@
   <a href="https://plandespegue.com/negocio-local/" target="_top" aria-label="Plan Despegue"><span class="logo" data-logo>Plan Despegue</span></a>
   <p id="fuente"></p>
 </div></footer>
-<script src="assets/letras.js?v=1797597872"></script>
+<script src="assets/letras.js?v=1797599316"></script>
 <script>
-/* Cada enlace carga solo los datos de su negocio: d/<código>.js (el código va en el #pieza-código) */
-(() => { const c = ((window.PIEZA_FIJA || location.hash).match(/-(tc-[a-z0-9]+)$/) || [])[1]; document.write(`<script src="${c ? 'd/' + c + '.js' : 'datos.js'}"><\/script>`); })();
+/* Qué MiniApp y de qué negocio: window.MINIAPP_FIJA (en /p/<código>/<miniapp>/) o el #<miniapp>-<código>.
+   Cada enlace carga SOLO los datos de su negocio: d/<miniapp>/<código>.js */
+window.MINIAPP_ID = (() => { const m = (window.MINIAPP_FIJA || location.hash.slice(1)).match(/^([a-z]+)-(tc-[a-z0-9]+)$/); return m ? { app: m[1], codigo: m[2] } : null; })();
+if (MINIAPP_ID) document.write(`<script src="d/${MINIAPP_ID.app}/${MINIAPP_ID.codigo}.js?v=1797599316"><\/script>`);
 </script>
-<script src="iconos.js?v=1797597872"></script>
-<script src="piezas.js?v=1797597872"></script>
+<script src="iconos.js?v=1797599316"></script>
+<script src="miniapps.js?v=1797599316"></script>
 <script>
 {
-  const { esc, logo } = PIEZAS_UTIL;
+  const { esc, logo } = MINI;
   const mostrar = () => {
-    const [clave, ...resto] = (window.PIEZA_FIJA || location.hash.slice(1) || '').split('-');
-    const codigo = resto.join('-');
-    const neg = PIEZAS_DATOS.negocios.find(n => n.codigo === codigo) || PIEZAS_DATOS.negocios[0];
-    const P = PIEZAS[clave] && neg.piezas[clave] ? clave : Object.keys(neg.piezas)[0];
-    const d = neg.piezas[P], pz = PIEZAS[P];
-    document.documentElement.style.setProperty('--ac', `var(--${pz.color === 'amar' ? 'amar-o' : pz.color})`);
-    document.documentElement.style.setProperty('--ac-o', `var(--${pz.color}-o)`);
-    document.documentElement.style.setProperty('--ac-t', `var(--${pz.color}-t)`);
+    const D = window.MINIAPP_DATOS, pz = D && MINIAPPS[MINIAPP_ID.app];
+    if (!pz) { document.getElementById('tit').textContent = 'Esta MiniApp no existe'; return; }
+    const neg = D.negocio, d = D.datos;
     document.title = `${pz.nombre} · ${neg.nombre}`;
-    const simple = !!pz.subtitulo;  // título = nombre de la pieza + una frase; las cifras, dentro
-    document.getElementById('pnom').innerHTML = simple ? esc(`${neg.nombre} · Tres Cantos`) : pz.icono + esc(pz.nombre);
-    document.getElementById('pnom').className = simple ? 'ceja' : 'pieza-nombre';
-    document.body.classList.toggle('marca', simple);
-    document.getElementById('tit').textContent = simple ? pz.nombre : d.titular;
-    document.getElementById('sub').textContent = simple ? (typeof pz.subtitulo === 'function' ? pz.subtitulo(d) : pz.subtitulo) : `${neg.nombre} · Tres Cantos`;
-    document.getElementById('para').textContent = '';
-    document.getElementById('leer').textContent = pz.leer;
+    // Título = nombre de la MiniApp + una frase; la ceja dice para quién es
+    document.getElementById('ceja').textContent = `${neg.nombre} · Tres Cantos`;
+    document.getElementById('tit').textContent = pz.nombre;
+    document.getElementById('sub').textContent = typeof pz.subtitulo === 'function' ? pz.subtitulo(d) : pz.subtitulo;
+    document.getElementById('leer').textContent = pz.leer || '';
     document.getElementById('fuente').textContent = pz.fuente(d);
-    if (/[?&]og=1/.test(location.search)) { document.body.classList.add('og'); if (/[?&]anonimo=1/.test(location.search)) document.getElementById('pnom').textContent = 'Tu barrio · Tres Cantos'; document.querySelector('.hero').insertAdjacentHTML('beforeend', '<span class="logo" data-logo>Plan Despegue</span>'); }  // la imagen de la vista previa de WhatsApp
+    if (/[?&]og=1/.test(location.search)) {  // la imagen de la vista previa de WhatsApp
+      document.body.classList.add('og');
+      if (/[?&]anonimo=1/.test(location.search)) document.getElementById('ceja').textContent = 'Tu barrio · Tres Cantos';
+      document.querySelector('.hero').insertAdjacentHTML('beforeend', '<span class="logo" data-logo>Plan Despegue</span>');
+    }
     pz.pinta(document.getElementById('caja'), d, neg);
   };
   addEventListener('hashchange', () => location.reload());

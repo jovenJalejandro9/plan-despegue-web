@@ -3,7 +3,7 @@
    cada 10 s y al irse, su ruta, de dónde llegó, el tiempo leyendo de verdad, hasta dónde baja, los segundos por sección
    y qué pulsa. La Torre junta las páginas de una misma visita y no cuenta a Alex ni a los robots.
    ?c=<código> (el código del negocio, el de su brújula) une la visita a ese negocio: se quita de la barra y viaja en
-   los enlaces internos. En /p/ (piezas «ya lo teníamos») la ruta lleva también #pieza-código. ?vista=alex: no cuenta. No mide la brújula (/b/, ya medida) ni lo que va dentro de un iframe. */
+   los enlaces internos. En /p/ (MiniApps) la ruta lleva también #pieza-código. ?vista=alex: no cuenta. No mide la brújula (/b/, ya medida) ni lo que va dentro de un iframe. */
 (() => {
   if (window.top !== window || /^\/(b|w)\//.test(location.pathname)) return;
   const U = window.PD_MEDIR || 'https://torre.plandespegue.com/torre/medir/web';
@@ -46,6 +46,7 @@
 
   // qué pulsa: lo que importa con su nombre (WhatsApp, Aplicar, Suscribirse…); el resto, su texto
   const nombre = (a) => {
+    if (a.dataset && a.dataset.evento) return a.dataset.evento.slice(0, 50);   // MiniApps: el evento con su nombre (filtro:…, ficha:…)
     const h = a.getAttribute('href') || '';
     if (/wa\.me|whatsapp\.com/i.test(h)) return 'WhatsApp';
     if (/^tel:/i.test(h)) return 'Llamar';
@@ -55,7 +56,7 @@
     return ((a.getAttribute('aria-label') || a.textContent || '').replace(/\s+/g, ' ').trim() || a.id || '?').slice(0, 50);
   };
   document.addEventListener('click', (e) => {
-    const a = e.target.closest('a,button,summary'); if (!a) return; mov();
+    const a = e.target.closest('[data-evento],a,button,summary'); if (!a) return; mov();
     const n = nombre(a);
     if (!cl.includes(n) && cl.length < 30) cl.push(n);
     ev('c', n);
@@ -64,6 +65,8 @@
       const u = new URL(a.href); u.searchParams.set('c', C); a.href = u.toString();
     }
   }, true);
+  // MiniApps: lo que no es un clic (mover una barra…) se apunta con pdEvento('distancia:500 m')
+  window.pdEvento = (n) => { n = String(n).slice(0, 50); mov(); if (!cl.includes(n) && cl.length < 30) cl.push(n); ev('c', n); };
   document.addEventListener('submit', (e) => {
     const n = e.target.closest('[data-nl]') || /correo|email/i.test(e.target.innerHTML) ? 'Suscribirse' : 'Envía un formulario';
     if (!cl.includes(n)) cl.push(n); ev('c', n);
