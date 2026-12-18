@@ -175,3 +175,24 @@ body.og .ceja{font-size:12px}
 body.og .caja{margin:0;padding:0;border:0}
 body.og .al-mapa{width:270px}
 body.og .hero .logo{display:block;font-size:22px;margin-top:22px}
+
+/* Todo en la primera pantalla del móvil: distancia en una fila, mapa y tipos lado a lado, lista debajo */
+.marca .hero{padding:16px 0 0}
+.marca h1{font-size:30px;line-height:34px;letter-spacing:-.8px;margin:4px 0 6px}
+.marca .sub{font-size:15px;line-height:21px}
+.marca .caja{padding:12px;margin-top:12px}
+.al-dist,.marca .al-dist{display:flex;align-items:center;gap:4px;background:none;padding:0;margin:0 0 10px}
+.al-dist span{font-size:13.5px;color:var(--suave);margin-right:4px}
+.al-dist button{flex:1;min-height:34px;border-radius:99px;border:1px solid var(--linea);background:#fff;font-size:13.5px;font-weight:500;cursor:pointer;padding:0 4px}
+.al-dist button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.al-medio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:10px;align-items:start}
+.al-medio .al-mapa{width:100%}
+.al-tipos{display:flex;flex-direction:column;gap:2px}
+.al-tipo{display:grid;grid-template-columns:8px 1fr auto;align-items:center;gap:7px;min-height:30px;padding:3px 8px;border:0;border-radius:9px;background:none;text-align:left;font-size:13.5px;font-weight:500;cursor:pointer;line-height:1.15}
+.al-tipo i{width:8px;height:8px;border-radius:50%}
+.al-tipo small{color:var(--suave);font-weight:500}
+.al-tipo[aria-pressed=true]{background:var(--azul-t);color:var(--azul-o)}
+.al-tipo[disabled]{opacity:.35;cursor:default}
+.al-l{margin-top:10px;max-height:none}
+.al-f,.marca .al-f{padding:6px 12px}
+body.og .al-tipos{display:none}body.og .al-medio{display:block}
