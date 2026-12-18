@@ -190,10 +190,10 @@ PIEZAS.aliados = {
       const a = d.aliados[sel], k = 100 / dist, x = a.x * k, y = -a.y * k;
       const nom = a.nombre.length > 26 ? a.nombre.slice(0, 25) + '…' : a.nombre;
       const w = nom.length * 4.6 + 14, lx = Math.max(-106, Math.min(106 - w, x - w / 2)), ly = y < -80 ? y + 9 : y - 22;
-      return `<g pointer-events="none"><line x1="${x}" y1="${y}" x2="${Math.max(lx + 6, Math.min(lx + w - 6, x))}" y2="${ly + (y < -80 ? 0 : 13)}" stroke="#10223A" stroke-width=".8"/>
-        <rect x="${lx}" y="${ly}" width="${w}" height="13" rx="6.5" fill="#10223A"/>
+      return `<g pointer-events="none"><line x1="${x}" y1="${y}" x2="${Math.max(lx + 6, Math.min(lx + w - 6, x))}" y2="${ly + (y < -80 ? 0 : 13)}" stroke="#2440C9" stroke-width=".8"/>
+        <rect x="${lx}" y="${ly}" width="${w}" height="13" rx="6.5" fill="#2440C9"/>
         <text x="${lx + w / 2}" y="${ly + 9.2}" text-anchor="middle" font-size="7.6" font-weight="600" fill="#fff">${esc(nom)}</text>
-        <circle cx="${x}" cy="${y}" r="6" fill="${col[a.of]}" stroke="#10223A" stroke-width="1.6"/></g>`;
+        <circle cx="${x}" cy="${y}" r="6" fill="${col[a.of]}" stroke="#2440C9" stroke-width="1.8"/></g>`;
     }
     el.querySelector('#al-r').addEventListener('input', e => { dist = +e.target.value; draw(); });
     el.addEventListener('click', e => {

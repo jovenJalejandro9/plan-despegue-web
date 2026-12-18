@@ -117,3 +117,21 @@ h1{font-size:clamp(23px,6.2vw,30px);line-height:1.15;letter-spacing:-.01em;margi
 .chip[disabled]{opacity:.4;cursor:default}
 .al-chips{flex-wrap:wrap;overflow:visible;padding-bottom:0;margin-bottom:12px}
 .al-chips .chip{flex:0 0 auto}
+
+/* Estilo Plan Despegue (el de la brújula): ceja azul, título fino, tarjetas de 20 px */
+.ceja{display:block;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--azul-o);line-height:1.4}
+.marca .hero{padding:26px 0 4px}
+.marca h1{font-size:38px;line-height:42px;letter-spacing:-1.1px;font-weight:400;margin:8px 0 10px}
+.marca .sub{font-size:17px;line-height:25px;color:var(--suave)}
+.marca .caja{border-radius:20px;padding:20px 18px;margin-top:22px}
+.marca .chip{border-radius:99px;font-weight:500;min-height:38px;padding:6px 14px}
+.marca .chip[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.marca .al-dist{background:var(--azul-t);border-radius:16px}
+.marca .al-dist label{font-weight:400}.marca .al-dist b{font-weight:600;color:var(--azul-o)}
+.marca .al-dist input{accent-color:var(--azul)}
+.marca .al-mapa{background:radial-gradient(circle at 50% 50%,#fff 0,var(--azul-t) 100%);border-radius:18px}
+.marca .al-f{border-radius:16px;padding:12px 14px}
+.marca .al-f b{font-weight:500;font-size:16px;letter-spacing:-.2px}
+.marca .al-f.on{border-color:var(--azul);box-shadow:0 0 0 1px var(--azul)}
+.marca .al-f .d{color:var(--azul-o);font-weight:500}
+.marca .leer{font-size:15px;line-height:22px}

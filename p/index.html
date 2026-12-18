@@ -8,8 +8,8 @@
 <meta name="claude:search" content="Una pieza interactiva de una sola pantalla para un pequeño negocio: un simulador, una rejilla, una calculadora, un comparador o un mapa hechos con datos públicos de Google. Se toca y los datos cambian.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2310223A'/></svg>">
-<link rel="stylesheet" href="piezas.css?v=1797592225">
-<script src="/medir.js?v=1797592225" defer></script>
+<link rel="stylesheet" href="piezas.css?v=1797592305">
+<script src="/medir.js?v=1797592305" defer></script>
 </head>
 <body>
 <header class="cab"><div class="cab-in">
@@ -29,9 +29,9 @@
   <a href="https://plandespegue.com/negocio-local/" target="_top" aria-label="Plan Despegue"><span class="logo" data-logo>Plan Despegue</span></a>
   <p id="fuente"></p>
 </div></footer>
-<script src="assets/letras.js?v=1797592225"></script>
-<script src="datos.js?v=1797592225"></script>
-<script src="piezas.js?v=1797592225"></script>
+<script src="assets/letras.js?v=1797592305"></script>
+<script src="datos.js?v=1797592305"></script>
+<script src="piezas.js?v=1797592305"></script>
 <script>
 {
   const { esc, logo } = PIEZAS_UTIL;
@@ -46,11 +46,12 @@
     document.documentElement.style.setProperty('--ac-t', `var(--${pz.color}-t)`);
     document.title = `${pz.nombre} · ${neg.nombre}`;
     const simple = !!pz.subtitulo;  // título = nombre de la pieza + una frase; las cifras, dentro
-    document.getElementById('pnom').innerHTML = simple ? '' : pz.icono + esc(pz.nombre);
-    document.getElementById('pnom').style.display = simple ? 'none' : '';
+    document.getElementById('pnom').innerHTML = simple ? esc(`${neg.nombre} · Tres Cantos`) : pz.icono + esc(pz.nombre);
+    document.getElementById('pnom').className = simple ? 'ceja' : 'pieza-nombre';
+    document.body.classList.toggle('marca', simple);
     document.getElementById('tit').textContent = simple ? pz.nombre : d.titular;
     document.getElementById('sub').textContent = simple ? pz.subtitulo : `${neg.nombre} · Tres Cantos`;
-    document.getElementById('para').textContent = simple ? neg.nombre : '';
+    document.getElementById('para').textContent = '';
     document.getElementById('leer').textContent = pz.leer;
     document.getElementById('fuente').textContent = pz.fuente(d);
     pz.pinta(document.getElementById('caja'), d, neg);
