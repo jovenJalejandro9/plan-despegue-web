@@ -174,19 +174,20 @@ PIEZAS.aliados = {
     let filtro = null, sel = null, dist = R;
     const pasos = [R / 4, R / 2, R * 3 / 4, R];
     el.innerHTML = `<div class="al-dist" role="group" aria-label="Distancia máxima"><span>Hasta</span>${pasos.map(m => `<button type="button" data-r="${m}">${metros(m)}</button>`).join('')}</div>
-      <div class="al-medio"><div class="al-mapa"><svg viewBox="-110 -110 220 220" role="img" aria-label="Mapa de negocios aliados alrededor de tu puerta" data-k="svg"></svg></div>
-      <div class="al-tipos" role="group" aria-label="Tipo de negocio" data-k="chips"></div></div>
+      <div class="chips al-tipos" role="group" aria-label="Tipo de negocio" data-k="chips"></div>
+      <div class="al-mapa"><svg viewBox="-176 -108 352 216" role="img" aria-label="Mapa de negocios aliados alrededor de tu puerta" data-k="svg"></svg></div>
       <div class="al-l" data-k="lista"></div>`;
     const draw = () => {
       const cerca = d.aliados.filter(a => a.m <= dist);
       if (filtro && !cerca.some(a => a.of === filtro)) filtro = null;
       if (sel !== null && d.aliados[sel].m > dist) sel = null;
       el.querySelectorAll('[data-r]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.r === dist));
-      el.querySelector('[data-k="chips"]').innerHTML = `<button type="button" class="al-tipo" data-t="" aria-pressed="${!filtro}"><i style="background:#10223A"></i>Todos<small>${cerca.length}</small></button>` +
-        tipos.map(([k, p]) => { const n = cerca.filter(a => a.of === k).length; return `<button type="button" class="al-tipo" data-t="${esc(k)}" aria-pressed="${filtro === k}"${n ? '' : ' disabled'}><i style="background:${col[k]}"></i>${esc(corta(p))}<small>${n}</small></button>`; }).join('');
+      el.querySelector('[data-k="chips"]').innerHTML = `<button type="button" class="chip al-tipo" data-t="" aria-pressed="${!filtro}"><i style="background:#10223A"></i>Todos<small>${cerca.length}</small></button>` +
+        tipos.map(([k, p]) => { const n = cerca.filter(a => a.of === k).length; return `<button type="button" class="chip al-tipo" data-t="${esc(k)}" aria-pressed="${filtro === k}"${n ? '' : ' disabled'}><i style="background:${col[k]}"></i>${esc(corta(p))}<small>${n}</small></button>`; }).join('');
       const vis = cerca.filter(a => !filtro || a.of === filtro);
       if ((sel === null || !vis.includes(d.aliados[sel])) && vis.length) sel = d.aliados.indexOf(vis.reduce((x, y) => y.m < x.m ? y : x));
       const k = 100 / dist, anillos = [dist / 4, dist / 2, dist].map(m => Math.round(m / 50) * 50 || 50);
+      if (document.body.classList.contains('og')) el.querySelector('[data-k="svg"]').setAttribute('viewBox', '-110 -110 220 220');
       el.querySelector('[data-k="svg"]').innerHTML =
         anillos.map(m => `<g pointer-events="none"><circle r="${m * k}" fill="none" stroke="#C9D3DE" stroke-dasharray="2 3" stroke-width=".6"/><text x="${m * k * .71 + 2}" y="${-m * k * .71 - 2}" font-size="11" fill="#556579">${metros(m)}</text></g>`).join('') +
         vis.map(a => { const i = d.aliados.indexOf(a); return `<circle data-i="${i}" cx="${a.x * k}" cy="${-a.y * k}" r="${sel === i ? 8 : 6}" fill="${col[a.of]}" stroke="${sel === i ? '#10223A' : '#fff'}" stroke-width="1.4" style="cursor:pointer"><title>${esc(a.nombre)}</title></circle>`; }).join('') +
@@ -197,7 +198,7 @@ PIEZAS.aliados = {
       if (sel === null || document.body.classList.contains('og')) return '';
       const a = d.aliados[sel], k = 100 / dist, x = a.x * k, y = -a.y * k;
       const nom = a.nombre.length > 22 ? a.nombre.slice(0, 21) + '…' : a.nombre;
-      const w = nom.length * 6.4 + 16, lx = Math.max(-106, Math.min(106 - w, x - w / 2)), ly = (y < -80 || Math.hypot(x, y) < 30) ? y + 11 : y - 28;  // cerca del «Tú», la etiqueta va debajo para no taparlo
+      const w = nom.length * 6.4 + 16, lx = Math.max(-172, Math.min(172 - w, x - w / 2)), ly = (y < -80 || Math.hypot(x, y) < 30) ? y + 11 : y - 28;  // cerca del «Tú», la etiqueta va debajo para no taparlo
       return `<g pointer-events="none"><line x1="${x}" y1="${y}" x2="${Math.max(lx + 6, Math.min(lx + w - 6, x))}" y2="${ly + ((y < -80 || Math.hypot(x, y) < 30) ? 0 : 18)}" stroke="#2440C9" stroke-width=".8"/>
         <rect x="${lx}" y="${ly}" width="${w}" height="18" rx="9" fill="#2440C9"/>
         <text x="${lx + w / 2}" y="${ly + 12.8}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">${esc(nom)}</text>

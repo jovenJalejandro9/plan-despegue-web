@@ -196,3 +196,13 @@ body.og .hero .logo{display:block;font-size:22px;margin-top:22px}
 .al-l{margin-top:10px;max-height:none}
 .al-f,.marca .al-f{padding:6px 12px}
 body.og .al-tipos{display:none}body.og .al-medio{display:block}
+
+/* Tipos: una sola fila con scroll lateral (Alex). Mapa apaisado a todo el ancho */
+.al-tipos.chips{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 -12px 8px;padding:0 12px 2px}
+.al-tipo.chip{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:32px;padding:4px 11px;border:1px solid var(--linea);border-radius:99px;background:#fff;font-size:14px;font-weight:500;white-space:nowrap}
+.al-tipo.chip[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.al-tipo.chip[aria-pressed=true] small{color:#fff;opacity:.85}
+.al-tipo.chip i{width:8px;height:8px}
+.marca .al-mapa,.al-mapa{aspect-ratio:352/216;width:100%;border-radius:16px}
+body.og .al-mapa{aspect-ratio:1}
+.al-tipos.chips{margin:0 0 8px;padding:0 0 2px}
