@@ -165,7 +165,7 @@ PIEZAS.aliados = {
     let filtro = null, sel = null, dist = R;
     el.innerHTML = `<div class="al-dist"><label for="al-r">Hasta <b data-k="dist"></b> de tu puerta</label>
         <input type="range" id="al-r" min="${min}" max="${R}" step="${paso}" value="${R}" aria-label="Distancia máxima"></div>
-      <div class="chips" role="group" aria-label="Tipo de negocio" data-k="chips"></div>
+      <div class="chips al-chips" role="group" aria-label="Tipo de negocio" data-k="chips"></div>
       <div class="al-mapa"><svg viewBox="-110 -110 220 220" role="img" aria-label="Mapa de negocios aliados alrededor de tu puerta" data-k="svg"></svg></div>
       <div class="al-l" data-k="lista"></div>`;
     const draw = () => {
