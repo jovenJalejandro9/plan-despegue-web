@@ -212,4 +212,18 @@ body.og .al-mapa{aspect-ratio:1}
 .al-barra label{font-size:14.5px;white-space:nowrap;min-width:84px}.al-barra b{font-weight:600;color:var(--azul-o)}
 .al-barra input{flex:1;accent-color:var(--azul)}
 body.og .al-barra{display:none}
-@media (prefers-reduced-motion:reduce){.al-pulso{display:none}}
+
+/* El negocio marcado aparece como una burbuja nueva: crece desde su punto con un pequeño rebote */
+.al-burbuja{transform-box:view-box;animation:al-burbuja .45s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes al-burbuja{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.al-f{transition:background-color .35s ease}
+@media (prefers-reduced-motion:reduce){.al-burbuja{animation:none}}
+.al-f,.marca .al-f{transition:background-color .45s ease,box-shadow .45s ease}
+.al-f i{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}.al-f.on i{transform:scale(1.4)}
+
+/* Tu negocio late: capa fija (no se repinta) y animación CSS */
+.al-pulso{transform-box:fill-box;transform-origin:center;opacity:0;animation:al-late 1.8s ease-out infinite}
+.al-pulso2{animation-delay:.9s}
+@keyframes al-late{0%{transform:scale(1);opacity:.55}100%{transform:scale(3.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.al-pulso{animation:none;opacity:.25;transform:scale(2)}.al-pulso2{display:none}}
+body.og .al-pulso{display:none}
