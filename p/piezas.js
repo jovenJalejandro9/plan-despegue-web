@@ -153,9 +153,17 @@ PIEZAS.cara = {
 
 /* ---------------------------------------------------------------- 5. Mapa de aliados */
 const COL = ['#3A5BFF', '#FF2E88', '#03A08E', '#E0A200', '#7A4DFF', '#FF7A1A'];
+/* Etiqueta corta de un oficio: se quita la palabra genérica y queda la que lo distingue
+   («escuelas de artes marciales» → «artes marciales», «tiendas de ropa de hombre» → «ropa de hombre») */
+const corta = p => {
+  if (p.length <= 16) return p;
+  const q = p.replace(/^(tiendas?|escuelas?|centros?|estudios?|clínicas?|academias?|salones?) de /i, '');
+  return q.length <= 18 ? q : q.split(' ')[0];
+};
+
 PIEZAS.aliados = {
   nombre: 'Mapa de aliados', formato: 'Mapa', color: 'agua',
-  subtitulo: 'Los negocios bien valorados de tu barrio que no compiten contigo: con ellos puedes colaborar.',
+  subtitulo: d => `Negocios bien valorados cerca de ti que atienden a tu mismo cliente: ${d.cliente}.`,
   icono: ico('<path d="M12 21s-6-5.5-6-11a6 6 0 1 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>'),
   fuente: d => `Negocios de Tres Cantos en Google · ${d.fecha} · distancias en línea recta`,
   leer: 'Negocios que no son de tu oficio, con 4★ o más y 10 reseñas o más. Elige hasta qué distancia y qué tipo de negocio; toca un punto para ver quién es.',
@@ -175,7 +183,7 @@ PIEZAS.aliados = {
       if (sel !== null && d.aliados[sel].m > dist) sel = null;
       el.querySelector('[data-k="dist"]').textContent = metros(dist);
       el.querySelector('[data-k="chips"]').innerHTML = `<button type="button" class="chip" data-t="" aria-pressed="${!filtro}">Todos<small>${cerca.length}</small></button>` +
-        tipos.map(([k, p]) => { const n = cerca.filter(a => a.of === k).length; return `<button type="button" class="chip" data-t="${esc(k)}" aria-pressed="${filtro === k}"${n ? '' : ' disabled'}><i style="background:${col[k]}"></i>${esc(p.length > 16 ? p.split(' ')[0] : p)}<small>${n}</small></button>`; }).join('');
+        tipos.map(([k, p]) => { const n = cerca.filter(a => a.of === k).length; return `<button type="button" class="chip" data-t="${esc(k)}" aria-pressed="${filtro === k}"${n ? '' : ' disabled'}><i style="background:${col[k]}"></i>${esc(corta(p))}<small>${n}</small></button>`; }).join('');
       const vis = cerca.filter(a => !filtro || a.of === filtro);
       if ((sel === null || !vis.includes(d.aliados[sel])) && vis.length) sel = d.aliados.indexOf(vis.reduce((x, y) => y.m < x.m ? y : x));
       const k = 100 / dist, anillos = [dist / 4, dist / 2, dist].map(m => Math.round(m / 50) * 50 || 50);
@@ -189,8 +197,8 @@ PIEZAS.aliados = {
       if (sel === null || document.body.classList.contains('og')) return '';
       const a = d.aliados[sel], k = 100 / dist, x = a.x * k, y = -a.y * k;
       const nom = a.nombre.length > 26 ? a.nombre.slice(0, 25) + '…' : a.nombre;
-      const w = nom.length * 4.6 + 14, lx = Math.max(-106, Math.min(106 - w, x - w / 2)), ly = y < -80 ? y + 9 : y - 22;
-      return `<g pointer-events="none"><line x1="${x}" y1="${y}" x2="${Math.max(lx + 6, Math.min(lx + w - 6, x))}" y2="${ly + (y < -80 ? 0 : 13)}" stroke="#2440C9" stroke-width=".8"/>
+      const w = nom.length * 4.6 + 14, lx = Math.max(-106, Math.min(106 - w, x - w / 2)), ly = (y < -80 || Math.hypot(x, y) < 30) ? y + 9 : y - 22;  // cerca del «Tú», la etiqueta va debajo para no taparlo
+      return `<g pointer-events="none"><line x1="${x}" y1="${y}" x2="${Math.max(lx + 6, Math.min(lx + w - 6, x))}" y2="${ly + ((y < -80 || Math.hypot(x, y) < 30) ? 0 : 13)}" stroke="#2440C9" stroke-width=".8"/>
         <rect x="${lx}" y="${ly}" width="${w}" height="13" rx="6.5" fill="#2440C9"/>
         <text x="${lx + w / 2}" y="${ly + 9.2}" text-anchor="middle" font-size="7.6" font-weight="600" fill="#fff">${esc(nom)}</text>
         <circle cx="${x}" cy="${y}" r="6" fill="${col[a.of]}" stroke="#2440C9" stroke-width="1.8"/></g>`;
