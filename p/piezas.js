@@ -181,12 +181,12 @@ PIEZAS.aliados = {
       const k = 100 / dist, anillos = [dist / 4, dist / 2, dist].map(m => Math.round(m / 50) * 50 || 50);
       el.querySelector('[data-k="svg"]').innerHTML =
         anillos.map(m => `<g pointer-events="none"><circle r="${m * k}" fill="none" stroke="#C9D3DE" stroke-dasharray="2 3" stroke-width=".6"/><text x="${m * k * .71 + 2}" y="${-m * k * .71 - 2}" font-size="7" fill="#556579">${metros(m)}</text></g>`).join('') +
-        `<g pointer-events="none"><circle r="6.5" fill="#10223A" stroke="#fff" stroke-width="2"/><text y="-11" text-anchor="middle" font-size="8" font-weight="600" fill="#10223A">Tú</text></g>` +
-        vis.map(a => { const i = d.aliados.indexOf(a); return `<circle data-i="${i}" cx="${a.x * k}" cy="${-a.y * k}" r="${sel === i ? 6 : 4}" fill="${col[a.of]}" stroke="${sel === i ? '#10223A' : '#fff'}" stroke-width="1.4" style="cursor:pointer"><title>${esc(a.nombre)}</title></circle>`; }).join('') + etiqueta();
+        vis.map(a => { const i = d.aliados.indexOf(a); return `<circle data-i="${i}" cx="${a.x * k}" cy="${-a.y * k}" r="${sel === i ? 6 : 4}" fill="${col[a.of]}" stroke="${sel === i ? '#10223A' : '#fff'}" stroke-width="1.4" style="cursor:pointer"><title>${esc(a.nombre)}</title></circle>`; }).join('') +
+        `<g pointer-events="none"><circle r="6.5" fill="#10223A" stroke="#fff" stroke-width="2"/><text y="-11" text-anchor="middle" font-size="8" font-weight="700" fill="#10223A" stroke="#fff" stroke-width="2.5" paint-order="stroke">Tú</text></g>` + etiqueta();
       el.querySelector('[data-k="lista"]').innerHTML = vis.length ? vis.map(a => { const i = d.aliados.indexOf(a); return `<button type="button" class="al-f${sel === i ? ' on' : ''}" data-i="${i}"><i style="background:${col[a.of]}"></i><span class="t"><b>${esc(a.nombre)}</b><small>${esc(a.oficio)}</small></span><span class="n">${coma(a.nota)}★ <small>(${mil(a.resenas)})</small><em>${metros(a.m)}</em></span></button>`; }).join('') : '<p class="vacio">Ninguno tan cerca. Amplía la distancia.</p>';
     };
     function etiqueta() {
-      if (sel === null) return '';
+      if (sel === null || document.body.classList.contains('og')) return '';
       const a = d.aliados[sel], k = 100 / dist, x = a.x * k, y = -a.y * k;
       const nom = a.nombre.length > 26 ? a.nombre.slice(0, 25) + '…' : a.nombre;
       const w = nom.length * 4.6 + 14, lx = Math.max(-106, Math.min(106 - w, x - w / 2)), ly = y < -80 ? y + 9 : y - 22;
