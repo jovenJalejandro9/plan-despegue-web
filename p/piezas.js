@@ -175,7 +175,7 @@ PIEZAS.aliados = {
       if (sel !== null && d.aliados[sel].m > dist) sel = null;
       el.querySelector('[data-k="dist"]').textContent = metros(dist);
       el.querySelector('[data-k="chips"]').innerHTML = `<button type="button" class="chip" data-t="" aria-pressed="${!filtro}">Todos<small>${cerca.length}</small></button>` +
-        tipos.map(([k, p]) => { const n = cerca.filter(a => a.of === k).length; return `<button type="button" class="chip" data-t="${esc(k)}" aria-pressed="${filtro === k}"${n ? '' : ' disabled'}><span style="color:${col[k]}">●</span> ${esc(p)}<small>${n}</small></button>`; }).join('');
+        tipos.map(([k, p]) => { const n = cerca.filter(a => a.of === k).length; return `<button type="button" class="chip" data-t="${esc(k)}" aria-pressed="${filtro === k}"${n ? '' : ' disabled'}><i style="background:${col[k]}"></i>${esc(p.length > 16 ? p.split(' ')[0] : p)}<small>${n}</small></button>`; }).join('');
       const vis = cerca.filter(a => !filtro || a.of === filtro);
       if ((sel === null || !vis.includes(d.aliados[sel])) && vis.length) sel = d.aliados.indexOf(vis.reduce((x, y) => y.m < x.m ? y : x));
       const k = 100 / dist, anillos = [dist / 4, dist / 2, dist].map(m => Math.round(m / 50) * 50 || 50);
