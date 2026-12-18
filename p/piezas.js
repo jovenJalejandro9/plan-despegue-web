@@ -1,0 +1,197 @@
+/* Las 5 piezas «ya lo teníamos». Cada una pinta su componente con los datos de web/datos.js.
+   PIEZAS[clave] = {nombre, formato, color, icono, fuente(d), pinta(el, d, negocio)} */
+(() => {
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const coma = (x, d = 1) => x.toFixed(d).replace('.', ',');
+const mil = x => String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const metros = m => m >= 1000 ? `${(m / 1000).toFixed(1).replace('.', ',')} km` : `${Math.round(m)} m`;
+const g1 = m => Math.floor(m * 10 + 0.5 + 1e-9) / 10;  // así redondea Google (41 de 41 fichas)
+const DIAS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+const DIAS_L = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+const ico = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+
+const PIEZAS = {};
+
+/* ---------------------------------------------------------------- 1. Escudo de estrellas */
+PIEZAS.escudo = {
+  nombre: 'Escudo de estrellas', formato: 'Simulador', color: 'amar',
+  icono: ico('<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M12 8l1.2 2.5 2.8.4-2 1.9.5 2.7L12 14.2 9.5 15.5l.5-2.7-2-1.9 2.8-.4z"/>'),
+  fuente: d => `Reparto de estrellas de tu ficha de Google · ${d.fecha.split('-').reverse().join('/')}`,
+  leer: 'Toca + y − para ver cómo cambiaría la nota que enseña Google. Google redondea la media a un decimal.',
+  pinta(el, d) {
+    const st = { cinco: 0, uno: 0 };
+    el.innerHTML = `
+      <div class="esc-top"><div class="esc-nota num" data-k="nota"></div>
+        <div><div class="esc-est" data-k="est"></div><div class="esc-n num" data-k="n"></div></div>
+        <span class="esc-cambio" data-k="cambio"></span></div>
+      <div class="esc-barras" data-k="barras"></div>
+      <div class="esc-ctl">
+        <div class="esc-fila"><strong>Reseñas nuevas de 5★</strong><button class="btn" data-a="cinco" data-s="-1" aria-label="Quitar una reseña de 5 estrellas">−</button><span class="cuenta num" data-k="cinco">0</span><button class="btn" data-a="cinco" data-s="1" aria-label="Añadir una reseña de 5 estrellas">+</button></div>
+        <div class="esc-fila"><strong>Reseñas nuevas de 1★</strong><button class="btn" data-a="uno" data-s="-1" aria-label="Quitar una reseña de 1 estrella">−</button><span class="cuenta num" data-k="uno">0</span><button class="btn" data-a="uno" data-s="1" aria-label="Añadir una reseña de 1 estrella">+</button></div>
+      </div>
+      <p class="esc-exacta num" data-k="exacta"></p>
+      <div class="esc-datos">${d.nota < 5
+        ? `<div><b class="num">${d.faltan}</b>reseñas de 5★ para que Google enseñe un ${coma(d.siguiente)}</div>
+           <div class="r"><b class="num">${d.aguanta}</b>reseñas de 1★ aguanta hoy tu ${coma(d.nota)} sin bajar</div>`
+        : `<div class="r"><b class="num">${d.aguanta + 1}</b>reseña${d.aguanta ? 's' : ''} de 1★ ${d.aguanta ? 'bastan' : 'basta'} para que tu ${coma(d.nota)} baje a ${coma(d.baja)}</div>
+           <div><b class="num">${d.recuperar}</b>reseñas de 5★ harían falta después para volver al ${coma(d.nota)}</div>`}</div>`;
+    const $ = k => el.querySelector(`[data-k="${k}"]`);
+    const draw = () => {
+      const rd = { ...d.reparto }; rd[5] += st.cinco; rd[1] += st.uno;
+      const n = d.n + st.cinco + st.uno, s = d.suma + 5 * st.cinco + st.uno, m = s / n, v = g1(m);
+      $('nota').textContent = coma(v);
+      $('est').innerHTML = [1, 2, 3, 4, 5].map(i => v >= i - .25 ? '★' : '<i>★</i>').join('');
+      $('n').textContent = `${mil(n)} reseñas`;
+      const c = $('cambio'); c.className = 'esc-cambio' + (v > d.nota ? ' sube' : v < d.nota ? ' baja' : '');
+      c.textContent = v > d.nota ? `Sube de ${coma(d.nota)}` : v < d.nota ? `Baja de ${coma(d.nota)}` : '';
+      const mx = Math.max(...Object.values(rd));
+      $('barras').innerHTML = [5, 4, 3, 2, 1].map(i => `<div class="esc-b${i === 1 ? ' uno' : ''}"><span style="all:unset">${i}★</span><span><b style="width:${Math.max(rd[i] ? 1.5 : 0, 100 * rd[i] / mx)}%"></b></span><span class="num" style="all:unset;text-align:right">${mil(rd[i])}</span></div>`).join('');
+      $('cinco').textContent = st.cinco; $('uno').textContent = st.uno;
+      $('exacta').textContent = `Media exacta: ${m.toFixed(3).replace('.', ',')} → Google enseña ${coma(v)}`;
+    };
+    el.addEventListener('click', e => {
+      const b = e.target.closest('[data-a]'); if (!b) return;
+      st[b.dataset.a] = Math.max(0, Math.min(500, st[b.dataset.a] + +b.dataset.s)); draw();
+    });
+    draw();
+  }
+};
+
+/* ---------------------------------------------------------------- 2. Reloj del oficio */
+PIEZAS.reloj = {
+  nombre: 'Reloj del oficio', formato: 'Rejilla semanal', color: 'azul',
+  icono: ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  fuente: d => `Horarios publicados en Google · ${d.fecha}`,
+  leer: 'Toca un día. Cada barra dice cuántos negocios de tu oficio en Tres Cantos con horario en Google tienen abierto a esa hora; el borde rosa, las horas que abres tú.',
+  pinta(el, d, neg) {
+    const dest = d.destacar;
+    let dia = dest ? dest.dia : 5;
+    el.innerHTML = `<div class="rel-dias" role="group" aria-label="Día de la semana">${DIAS.map((x, i) => `<button type="button" data-d="${i}" aria-label="${DIAS_L[i]}" class="${dest && dest.dia === i ? 'marca' : ''}">${x}</button>`).join('')}</div>
+      <p class="rel-ley"><span><i style="background:var(--azul)"></i>De tu oficio, abiertos</span><span><i style="box-shadow:inset 0 0 0 2px var(--rosa);background:var(--gris)"></i>Abres tú</span></p>
+      <div data-k="horas"></div><div class="rel-res" data-k="res"></div>`;
+    const draw = () => {
+      el.querySelectorAll('[data-d]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.d === dia));
+      const filas = [];
+      for (let i = 0; i < d.h1 - d.h0; i++) {
+        const h = d.h0 + i, c = d.cuenta[dia][i], yo = d.mia[dia][i];
+        const enDest = dest && dest.dia === dia && h >= dest.desde && h < dest.hasta;
+        filas.push(`<div class="rel-h${yo ? ' yo' : ''}${enDest ? ' dest' : ''}"><span class="h">${h}:00</span><span class="t"><b style="width:${100 * c / d.rivales}%"></b></span><span class="c">${c}/${d.rivales}</span></div>`);
+      }
+      el.querySelector('[data-k="horas"]').innerHTML = filas.join('');
+      const abiertas = d.mia[dia].reduce((a, b) => a + b, 0);
+      const solo = d.mia[dia].filter((y, i) => y && d.cuenta[dia][i] <= Math.floor(d.rivales / 4)).length;
+      el.querySelector('[data-k="res"]').innerHTML = !abiertas
+        ? `El ${DIAS_L[dia]} cierras. Abren en algún momento <b>${d.abre_dia[dia].reduce((a, b) => a + b, 0)} de ${d.rivales}</b> ${esc(neg.oficio_plural)}.`
+        : solo ? `El ${DIAS_L[dia]} hay <b>${solo} hora${solo > 1 ? 's' : ''}</b> en las que atiendes tú y ${Math.floor(d.rivales / 4) ? `como mucho ${Math.floor(d.rivales / 4)} de ${d.rivales} ${esc(neg.oficio_plural)} con horario en Google` : 'ningún otro negocio de tu oficio que publique horario en Google'}.`
+        : `El ${DIAS_L[dia]} abres ${abiertas} horas, a la vez que buena parte de tu oficio.`;
+    };
+    el.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) { dia = +b.dataset.d; draw(); } });
+    draw();
+  }
+};
+
+/* ---------------------------------------------------------------- 3. Tasador de búsquedas */
+PIEZAS.tasador = {
+  nombre: 'Tasador de búsquedas', formato: 'Calculadora', color: 'agua',
+  icono: ico('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M16 15v2"/>'),
+  fuente: d => `Búsquedas al mes en Tres Cantos y precio por clic de Google Ads · dic. 2026`,
+  leer: 'Vienen marcadas las búsquedas con «Tres Cantos» o «cerca de mí»; las generales las escribe también quien busca en otro sitio. Marca o desmarca las que quieras. El precio por clic es la estimación de Google Ads para Tres Cantos.',
+  pinta(el, d) {
+    const on = d.filas.map(f => f.local);
+    el.innerHTML = `<div class="tas-total"><b class="num" data-k="eu"></b><span data-k="txt"></span></div>
+      <div class="tas-l">${d.filas.map((f, i) => `<label class="tas-f"><input type="checkbox" ${f.local ? "checked" : ""} data-i="${i}" id="tas-${i}"><span class="kw">«${esc(f.kw)}»<small class="num">${mil(f.vol)} búsquedas al mes · ${coma(f.cpc, 2)} € el clic</small></span><span class="eu num">${mil(f.vol * f.cpc)} €</span></label>`).join('')}</div>
+      <div class="tas-pres"><label for="tas-pres"><span>Tu presupuesto en anuncios</span><span class="num" data-k="pv"></span></label>
+      <input type="range" id="tas-pres" min="10" max="300" step="10" value="50"><p data-k="clics"></p></div>`;
+    const pres = el.querySelector('#tas-pres');
+    const draw = () => {
+      const sel = d.filas.filter((f, i) => on[i]);
+      const vol = sel.reduce((a, f) => a + f.vol, 0), eu = sel.reduce((a, f) => a + f.vol * f.cpc, 0);
+      el.querySelector('[data-k="eu"]').textContent = `${mil(eu)} €`;
+      el.querySelector('[data-k="txt"]').textContent = `al mes, pagando en Google Ads un clic de cada una de estas ${mil(vol)} búsquedas`;
+      const medio = vol ? eu / vol : 0, p = +pres.value;
+      el.querySelector('[data-k="pv"]').textContent = `${p} €/mes`;
+      el.querySelector('[data-k="clics"]').innerHTML = vol
+        ? `A <b>${coma(medio, 2)} €</b> el clic de media, te llegarían unas <b class="num">${mil(p / medio)} visitas</b> al mes de gente que busca tu oficio.`
+        : 'Marca alguna búsqueda.';
+    };
+    el.addEventListener('change', e => { if (e.target.dataset.i != null) { on[+e.target.dataset.i] = e.target.checked; draw(); } });
+    pres.addEventListener('input', draw);
+    draw();
+  }
+};
+
+/* ---------------------------------------------------------------- 4. Cara a cara */
+PIEZAS.cara = {
+  nombre: 'Cara a cara', formato: 'Comparador', color: 'rosa',
+  icono: ico('<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M11 20c0-3 2.5-5 5-5s5 2 5 5"/>'),
+  fuente: d => `Fichas de Google · ${d.fecha} · Top 3 buscando desde el centro de Tres Cantos · ${d.fecha_top3}`,
+  leer: 'Elige con quién te comparas. En rosa, lo que tiene mejor cada uno.',
+  pinta(el, d, neg) {
+    let r = 0;
+    const fmt = (k, v) => v == null ? '—' : k === 'nota' ? coma(v) : (k === 'p5' || k === 'p12') ? v + ' %' : k === 'top3' ? `${v} de ${d.consultas.length}` : mil(v);
+    el.innerHTML = `<div class="chips" role="group" aria-label="Elige un negocio">${d.rivales.map((x, i) => `<button type="button" class="chip" data-r="${i}">${esc(x.corto)}<small>${x.m < 25 ? 'al lado' : metros(x.m)}</small></button>`).join('')}</div>
+      <div data-k="tab"></div><div class="cc-res" data-k="res"></div>`;
+    const draw = () => {
+      const x = d.rivales[r];
+      el.querySelectorAll('[data-r]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.r === r));
+      let gana = 0, pierde = 0; const tuyas = [];
+      const filas = d.filas.map(([k, t, s, corto]) => {
+        const a = d.yo[k], b = x[k];
+        const ga = a != null && b != null && (a - b) * s > 0, gb = a != null && b != null && (b - a) * s > 0;
+        if (ga) { gana++; tuyas.push(corto); } if (gb) pierde++;
+        return `<div class="l">${esc(t)}</div><div class="v${ga ? ' gana' : ''}">${fmt(k, a)}</div><div class="v${gb ? ' gana' : ''}">${fmt(k, b)}</div>`;
+      }).join('');
+      el.querySelector('[data-k="tab"]').innerHTML = `<div class="cc-tab"><div class="cab-c"></div><div class="cab-c" style="justify-content:flex-end">Tú</div><div class="cab-c" style="justify-content:flex-end;text-align:right">${esc(x.corto)}</div>${filas}</div>
+        <p class="cc-dist">${x.m < 25 ? 'Justo al lado de tu puerta' : `A ${metros(x.m)} de tu puerta, en línea recta`}.</p>`;
+      el.querySelector('[data-k="res"]').innerHTML = gana + pierde === 0 ? 'Empatáis en todo lo que Google enseña.'
+        : `Le ganas en <b>${gana} de ${gana + pierde}</b>${gana ? `: ${esc(tuyas.slice(0, 3).join(', '))}${tuyas.length > 3 ? '…' : ''}` : ''}.`;
+    };
+    el.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { r = +b.dataset.r; draw(); } });
+    draw();
+  }
+};
+
+/* ---------------------------------------------------------------- 5. Mapa de aliados */
+const COL = ['#3A5BFF', '#FF2E88', '#03A08E', '#E0A200', '#7A4DFF', '#FF7A1A'];
+PIEZAS.aliados = {
+  nombre: 'Mapa de aliados', formato: 'Mapa', color: 'agua',
+  icono: ico('<path d="M12 21s-6-5.5-6-11a6 6 0 1 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>'),
+  fuente: d => `Negocios de Tres Cantos en Google · ${d.fecha} · distancias en línea recta`,
+  leer: 'Negocios que no son de tu oficio, con 4,5★ o más y 10 reseñas o más. Toca un tipo de negocio o un punto.',
+  pinta(el, d) {
+    const tipos = d.afines.filter(([k]) => d.aliados.some(a => a.of === k));
+    const col = Object.fromEntries(tipos.map(([k], i) => [k, COL[i % COL.length]]));
+    let filtro = null, sel = null; const R = d.radio;
+    el.innerHTML = `<div class="chips" role="group" aria-label="Tipo de negocio"><button type="button" class="chip" data-t="">Todos<small>${d.aliados.length}</small></button>${tipos.map(([k, p]) => `<button type="button" class="chip" data-t="${esc(k)}"><span style="color:${col[k]}">●</span> ${esc(p)}<small>${d.aliados.filter(a => a.of === k).length}</small></button>`).join('')}</div>
+      <div class="al-mapa"><svg viewBox="-110 -110 220 220" role="img" aria-label="Mapa de negocios aliados alrededor de tu puerta" data-k="svg"></svg></div>
+      <div class="al-l" data-k="lista"></div>`;
+    const draw = () => {
+      el.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.t || null) === filtro));
+      const vis = d.aliados.filter(a => !filtro || a.of === filtro);
+      const k = 100 / R, anillos = R === 1000 ? [250, 500, 1000] : [500, 1000, 2000];
+      el.querySelector('[data-k="svg"]').innerHTML =
+        anillos.map(m => `<g pointer-events="none"><circle r="${m * k}" fill="none" stroke="#C9D3DE" stroke-dasharray="2 3" stroke-width=".6"/><text x="${m * k * .71 + 2}" y="${-m * k * .71 - 2}" font-size="7" fill="#556579">${m >= 1000 ? m / 1000 + ' km' : m + ' m'}</text></g>`).join('') +
+        `<g pointer-events="none"><circle r="6.5" fill="#10223A" stroke="#fff" stroke-width="2"/><text y="-11" text-anchor="middle" font-size="8" font-weight="600" fill="#10223A">Tú</text></g>` +
+        vis.map(a => { const i = d.aliados.indexOf(a); return `<circle data-i="${i}" cx="${a.x * k}" cy="${-a.y * k}" r="${sel === i ? 6 : 4}" fill="${col[a.of]}" stroke="${sel === i ? '#10223A' : '#fff'}" stroke-width="1.4" style="cursor:pointer"><title>${esc(a.nombre)}</title></circle>`; }).join('');
+      el.querySelector('[data-k="lista"]').innerHTML = vis.length ? vis.map(a => { const i = d.aliados.indexOf(a); return `<button type="button" class="al-f${sel === i ? ' on' : ''}" data-i="${i}"><i style="background:${col[a.of]}"></i><span><b>${esc(a.nombre)}</b><small>${esc(a.oficio)} · ${coma(a.nota)}★ · ${mil(a.resenas)} reseñas</small></span><span class="d">${metros(a.m)}</span></button>`; }).join('') : '<p class="vacio">Ninguno de este tipo.</p>';
+    };
+    el.addEventListener('click', e => {
+      const t = e.target.closest('[data-t]'); if (t) { filtro = t.dataset.t || null; sel = null; draw(); return; }
+      const p = e.target.closest('[data-i]'); if (p) { sel = +p.dataset.i; draw(); el.querySelector(`.al-f[data-i="${sel}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    });
+    draw();
+  }
+};
+
+/* Logo de Plan Despegue con la P y la D de colores (mismo código que la brújula) */
+function logo() {
+  if (!window.LETRAS) return;
+  const C = ['#31D2BE', '#FF2E88', '#FFC21A', '#3A5BFF'], F = 'Google Sans Flex', W = 500;
+  const pinta = () => document.querySelectorAll('[data-logo]').forEach(el => {
+    el.innerHTML = `${LETRAS.paint('P', F, W, { stem: C[0], top: C[1], curve: C[2], bottom: C[2], tail: C[3], a1: 95, tailY: -1.1 })}lan ${LETRAS.Dp(F, W, { c: C, top: 'no', ang: 70, chip: 'palo' })}espegue`;
+  });
+  document.fonts.load(`${W} 100px '${F}'`).then(pinta).catch(() => {});
+}
+
+window.PIEZAS = PIEZAS; window.PIEZAS_UTIL = { esc, logo };
+})();
