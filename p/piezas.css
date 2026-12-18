@@ -206,3 +206,10 @@ body.og .al-tipos{display:none}body.og .al-medio{display:block}
 .marca .al-mapa,.al-mapa{aspect-ratio:352/216;width:100%;border-radius:16px}
 body.og .al-mapa{aspect-ratio:1}
 .al-tipos.chips{margin:0 0 8px;padding:0 0 2px}
+
+/* Distancia: la barra (Alex la prefiere), en una línea */
+.al-barra{display:flex;align-items:center;gap:12px;background:var(--azul-t);border-radius:12px;padding:6px 12px;margin-bottom:8px}
+.al-barra label{font-size:14.5px;white-space:nowrap;min-width:84px}.al-barra b{font-weight:600;color:var(--azul-o)}
+.al-barra input{flex:1;accent-color:var(--azul)}
+body.og .al-barra{display:none}
+@media (prefers-reduced-motion:reduce){.al-pulso{display:none}}
