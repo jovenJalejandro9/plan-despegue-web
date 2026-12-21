@@ -5,7 +5,7 @@ const BASE = new URL('.', document.currentScript && document.currentScript.src |
 const ALT = {
   municipio: 'Mapa de España con municipios candidatos en gris y uno destacado con un marcador rosa y una ficha de población, renta y comercio',
   negocios: 'Calle de seis tiendas de barrio en la que tres se iluminan marcadas como elegidas',
-  paquete: 'Caja abierta de la que salen un móvil con su web, una tarjeta, un cartel con QR, una publicación, su ficha en el mapa y su paleta de marca',
+  paquete: 'Caja abierta de la que sale su web, en el móvil y en el ordenador',
   presentar: 'El dueño de una tienda, en la puerta, enseña en su móvil su web ya terminada',
   plazo: 'Calendario con dos semanas marcadas junto a un despertador y un reloj de arena',
   siguiente: 'Mapa con un pueblo terminado y un camino de colores que lleva al siguiente municipio'
@@ -13,8 +13,8 @@ const ALT = {
 const P = [   // copy cerrado con Alex (17-dic): título + una línea, lo mínimo
   { i: 'municipio', c: 'azul', t: 'Elegimos un municipio', x: 'Uno nuevo cada mes.' },
   { i: 'negocios', c: 'agua', t: 'Seleccionamos 85 negocios', x: 'Con potencial para llegar más lejos.' },
-  { i: 'plazo', c: 'amar', t: 'Abrimos el plazo', x: 'Un mes, con fecha de cierre.' },
-  { i: 'paquete', c: 'rosa', t: 'Lo preparamos todo', x: 'Sin reuniones ni deberes.' },
+  { i: 'plazo', c: 'amar', t: 'Abrimos el plazo', x: 'Con fecha de cierre.' },   // sin «Un mes»: Tres Cantos va del 1-dic al 15-ene (21-dic)
+  { i: 'paquete', c: 'rosa', t: 'Te hacemos la web', x: 'Sin reuniones ni deberes.' },   // Negocio Local es solo su web (Alex, 21-dic)
   { i: 'presentar', c: 'azul', t: 'Te lo enseñamos hecho', x: 'Lo pruebas 7 días, sin compromiso. Decides tú.' },
   { i: 'siguiente', c: 'marca', t: 'Pasamos al siguiente', x: 'Y otro municipio despega.' }
 ];

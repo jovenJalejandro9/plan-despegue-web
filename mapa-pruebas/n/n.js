@@ -690,9 +690,10 @@ let quitaSalta = null, repetida = false;
 let NI = null, t0i = 0, fase = conIntro ? 'intro' : 'fin', listoMapa = false, ruedaRuta = false, logoListo = false, finLogo = 0;
 function montaIntro() {
   NI = document.createElement('div'); NI.className = 'ni'; NI.setAttribute('aria-hidden', 'true');
-  // Lema (Alex, 17-dic): «Diciembre: es el turno de Tres Cantos.» · mes y municipio salen de MP.ABIERTO
-  const lemaMes = (() => { const m = MP.ABIERTO ? new Date(MP.ABIERTO.desde).toLocaleDateString('es-ES', { month: 'long' }) : 'diciembre'; return m.charAt(0).toUpperCase() + m.slice(1); })();
-  const lemaA = `${lemaMes}: es el turno de`.split(' '), lemaB = `${(MP.ABIERTO && MP.ABIERTO.m) || 'Tres Cantos'}.`.split(' ');
+  // Lema (Alex, 17-dic): «Diciembre: es el turno de Tres Cantos.» → desde el 21-dic, con el plazo alargado: «Hasta el 15 de enero, es el turno de Tres Cantos.»
+  // La fecha sale de MP.CIERRE (contenido.js → accion.cierreISO) y el municipio de MP.ABIERTO
+  const lemaHasta = new Date(MP.CIERRE || '2027-01-15T23:59:59+01:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', timeZone: 'Europe/Madrid' });
+  const lemaA = `Hasta el ${lemaHasta}, es el turno de`.split(' '), lemaB = `${(MP.ABIERTO && MP.ABIERTO.m) || 'Tres Cantos'}.`.split(' ');
   NI.innerHTML = `<div class="ni-c"><div class="ni-logo"></div><p class="ni-lema">${lemaA.map((w, i) => `<span style="--i:${i}">${w}</span>`).join(' ')} <b>${lemaB.map((w, i) => `<span style="--i:${i + lemaA.length}">${w}</span>`).join(' ')}</b></p></div>`;
   sec.appendChild(NI);
   t0i = performance.now();
@@ -758,7 +759,7 @@ if (MP.ABIERTO) {   // el titular lleva el mes y el municipio del dato (el HTML 
   if (dias) { const pon = () => { const v = /^1 /.test(dias.textContent.trim()) ? 'queda' : 'quedan'; if (queda.textContent !== v) queda.textContent = v; }; pon(); new MutationObserver(pon).observe(dias, { childList: true, characterData: true, subtree: true }); }   // «queda 1 día»
   const PL = document.querySelector('.n-plazo');
   if (PL) {   // cuenta atrás en su propia sección, bajo el hero: fecha de MP.CIERRE (base.js); el literal, solo de respaldo
-    const fin = new Date(MP.CIERRE || '2026-12-31T23:59:59+01:00').getTime();
+    const fin = new Date(MP.CIERRE || '2027-01-15T23:59:59+01:00').getTime();
     PL.querySelectorAll('[data-municipio]').forEach(e => { if (e.textContent !== MP.ABIERTO.m) e.textContent = MP.ABIERTO.m; });
     const fe = PL.querySelector('[data-cd="fecha"]'); if (fe) fe.textContent = new Date(fin).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', timeZone: 'Europe/Madrid' });
     const cel = k => PL.querySelector(`[data-cd="${k}"]`), dd = cel('d'), hh = cel('h'), mm = cel('m'), ss = cel('s'), sr = cel('sr'), p2 = n => String(n).padStart(2, '0');

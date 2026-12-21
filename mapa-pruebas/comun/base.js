@@ -80,11 +80,11 @@ MP.aviso = (a, cls = '') => `<div class="aviso-n ${cls}" style="--c:${a.c}"><spa
 
 /* Zonas: RELLENO de prueba. El cierre del municipio abierto, de la misma fuente que la tira
    (contenido.js → accion.cierreISO) cuando esto entre en la web. */
-const CIERRE = (window.D && D.accion && D.accion.cierreISO) || '2026-12-31T23:59:59+01:00';
+const CIERRE = (window.PD && PD.accion && PD.accion.cierreISO) || '2027-01-15T23:59:59+01:00';   // antes leía window.D, que no existe, y siempre salía el literal
 /* Negocios dentro: previsión de Alex (13-dic): 32 el 14-dic y casi el 70 % (59 de 85) en Nochebuena.
    Sube por horas, solo de 9 a 21 (hora de Madrid) y a ritmo irregular pero igual para todos: depende solo de la hora.
    Para corregir con la cifra real, añadir o cambiar un punto de TRAMOS. */
-const TRAMOS = [['2026-12-14T09:00:00+01:00', 32], ['2026-12-24T21:00:00+01:00', 59]];
+const TRAMOS = [['2026-12-14T09:00:00+01:00', 32], ['2026-12-24T21:00:00+01:00', 59], ['2027-01-15T21:00:00+01:00', 78]];   // 78 el 15-ene: PROPUESTA (21-dic, al alargar el plazo), pendiente de Alex
 MP.hechosA = (t = Date.now()) => {
   const P = TRAMOS.map(([f, v]) => [Date.parse(f), v]);
   if (t <= P[0][0]) return P[0][1];
@@ -102,6 +102,8 @@ MP.hechosA = (t = Date.now()) => {
 };
 const ABIERTO = { m: 'Tres Cantos', ca: 'Comunidad de Madrid', prov: 'Madrid', n: 85, hechos: MP.hechosA(), desde: '2026-12-01T00:00:00+01:00' };
 MP.ABIERTO = ABIERTO; MP.CIERRE = CIERRE;
+/* «Hasta el 15 de enero, le toca a…»: el día sale de la misma fecha de cierre (el HTML ya trae el actual) */
+document.querySelectorAll('[data-hasta]').forEach(e => { const v = new Date(CIERRE).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', timeZone: 'Europe/Madrid' }); if (e.textContent !== v) e.textContent = v; });
 /* Bloque de Despegue Negocio Local en la web general (index, #despegue.nl): mes, municipio y cifras del dato.
    El HTML ya trae los actuales: si no cambian, no se toca nada (CLS 0) */
 { const nl = $('.nl, #despegue'); if (nl) {
@@ -122,12 +124,12 @@ MP.cuenta = (el, hasta, ms = 1600, quedan = null, total = 0) => {
 };
 /* el orden: dos municipios por mes (municipio, provincia) */
 const RUTA = [
-  ['Enero 2027', 'rosa', [['Triana', 'Sevilla'], ['Ruzafa', 'Valencia']]],
-  ['Febrero 2027', 'amar', [['Getxo', 'Bizkaia'], ['Granollers', 'Barcelona']]],
-  ['Marzo 2027', 'agua', [['Vegueta', 'Las Palmas'], ['Ciudad Vieja', 'A Coruña']]],
-  ['Abril 2027', 'azul', [['Alcobendas', 'Madrid'], ['Dos Hermanas', 'Sevilla']]],
-  ['Mayo 2027', 'rosa', [['Pozuelo de Alarcón', 'Madrid'], ['Marbella', 'Málaga']]],
-  ['Junio 2027', 'amar', [['Sant Cugat', 'Barcelona'], ['Torrevieja', 'Alicante']]]
+  ['Febrero 2027', 'rosa', [['Triana', 'Sevilla'], ['Ruzafa', 'Valencia']]],   // todo un mes más tarde: Tres Cantos sigue hasta el 15 de enero (Alex, 21-dic)
+  ['Marzo 2027', 'amar', [['Getxo', 'Bizkaia'], ['Granollers', 'Barcelona']]],
+  ['Abril 2027', 'agua', [['Vegueta', 'Las Palmas'], ['Ciudad Vieja', 'A Coruña']]],
+  ['Mayo 2027', 'azul', [['Alcobendas', 'Madrid'], ['Dos Hermanas', 'Sevilla']]],
+  ['Junio 2027', 'rosa', [['Pozuelo de Alarcón', 'Madrid'], ['Marbella', 'Málaga']]],
+  ['Julio 2027', 'amar', [['Sant Cugat', 'Barcelona'], ['Torrevieja', 'Alicante']]]
 ];
 const DESPUES = ['Aragón', 'Castilla y León', 'Región de Murcia', 'Asturias', 'Islas Baleares'];
 const FECHA = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long' });

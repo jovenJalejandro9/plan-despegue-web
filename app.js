@@ -119,57 +119,11 @@ $('#frentes').innerHTML = `
 <article class="bc bc-3 bc-estudio" id="f-estudio" style="--c:var(--tinta);--t:var(--gris)">
   ${bcTxt('estudio', `<a class="btn-texto" href="estudio-muestra/">Ver un estudio de muestra <span aria-hidden="true">→</span></a>`, 'Tu estudio')}
   <div class="bc-vis">
-    <div class="em-hoja" data-em>
-      <div class="em-tabs" role="tablist" aria-label="Vistas del estudio">
-        <button type="button" role="tab" aria-selected="true" data-em-t="0"><i>01</i> Mercado</button>
-        <button type="button" role="tab" aria-selected="false" data-em-t="1"><i>02</i> Competencia</button>
-        <button type="button" role="tab" aria-selected="false" data-em-t="2"><i>03</i> Diseño</button>
-      </div>
-      <div class="em-panes">
-        <div class="em-pane es" data-em-p="0">
-          <div class="em-g">
-            <div class="em-t"><p class="em-et">Búsquedas al mes</p><p class="em-n">${EM.total}</p>
-              <ul class="em-b">${EM.terminos.map(([t, v], i) => `<li style="--d:${[0, 60, 110, 150, 180][i]}ms"><span>«${t}»</span><b>${miles(v)}</b><i><s style="--v:${(v / maxT).toFixed(3)}"></s></i></li>`).join('')}</ul></div>
-            <div class="em-t em-tm"><p class="em-et">Picos de demanda</p>
-              <div class="em-m">${EM.meses.map((v, i) => `<span class="${EM.picos[i] ? 'pico' : ''}" style="--h:${(v / maxM).toFixed(3)};--d:${Math.round(240 + 420 * Math.sqrt(i / 11))}ms"><i></i><small>${MES[i]}</small>${EM.picos[i] ? `<b>${EM.picos[i]}</b>` : ''}</span>`).join('')}</div></div>
-          </div>
-        </div>
-        <div class="em-pane" data-em-p="1">
-          <div class="em-comp">
-            <div class="em-comp-top"><p class="em-et">En tu zona</p><p class="em-n">${EM.competencia.total}</p></div>
-            <ul class="em-rk">${EM.competencia.lista.map(([nom, nota, res, tu]) => `<li class="${tu ? 'tu' : ''}"><span><b>${nom}</b>${tu ? '<em>Tú</em>' : ''}</span><span class="em-rk-m">★ ${nota} · ${res}</span><i><s style="--v:${(res / 212).toFixed(3)}"></s></i></li>`).join('')}</ul>
-            <p class="em-gap"><span>Oportunidad</span>${EM.competencia.brecha}</p>
-          </div>
-        </div>
-        <div class="em-pane" data-em-p="2">
-          <div class="em-g em-dis">
-            <div class="em-t"><p class="em-et">Colores sacados de tu local</p>
-              <ul class="em-col">${EM.diseno.paleta.map(([nom, hex, de, img]) => `<li><span class="em-col-f"><img src="img/olivo/color-${img}.webp" alt="" width="88" height="88" loading="lazy" decoding="async"><i style="background:${hex}"></i></span><b>${nom}</b><small>${de}</small></li>`).join('')}</ul>
-              <figure class="em-web"><img src="img/olivo/web-pc-poster.webp" alt="La portada de la web de ${esc(n.n)} con esos colores y esas letras" width="768" height="480" loading="lazy" decoding="async"><figcaption>Así quedan en tu web</figcaption></figure></div>
-            <div class="em-t"><p class="em-et">Letras con un porqué</p>
-              <ul class="em-let">${EM.diseno.letras.map(([fam, cls, muestra, por]) => `<li><p class="${cls}">${muestra}</p><small><b>${fam}</b> · ${por}</small></li>`).join('')}</ul></div>
-          </div>
-        </div>
-      </div>
-    </div>
+    ${pintaEstudio(D)}
   </div>
 </article>`;
-/* Estudio: alterna suavemente entre Mercado, Competencia y Diseño cuando está en pantalla (y responde a clic) */
-{ const em = $('[data-em]');
-  if (em) {
-    const tbs = [...em.querySelectorAll('[data-em-t]')], pns = [...em.querySelectorAll('[data-em-p]')];
-    let k = 0, t = 0, tocado = false;
-    const pon = i => {
-      k = i % tbs.length;
-      tbs.forEach((b, j) => b.setAttribute('aria-selected', j === k));
-      pns.forEach((p, j) => p.classList.toggle('es', j === k));
-    };
-    tbs.forEach((b, i) => b.addEventListener('click', () => { tocado = true; clearInterval(t); t = 0; pon(i); }));
-    const on = () => { if (!tocado && !t) t = setInterval(() => { if (!document.hidden) pon(k + 1); }, 4800); };
-    const off = () => { clearInterval(t); t = 0; };
-    if (!quieto && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? on() : off()), { threshold: .35 }).observe(em);
-  }
-}
+/* Estudio: alterna suavemente entre Mercado, Competencia y Diseño (estudio-vivo.js) */
+animaEstudio($('[data-em]'));
 /* Lo que se mueve solo corre mientras se ve (y nunca con reduced-motion) */
 const enVista = (el, on, off) => { if (!el || quieto || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? on() : off()), { threshold: .25 }).observe(el); };
@@ -353,12 +307,7 @@ if ($('#nav-tel')) $('#nav-tel').innerHTML = '';
 /* 7 · Quién hay detrás y la cita */
 const E = D.equipo, Ct = D.cita;
 const c300 = E.cifras[0];
-$('#detras-in').innerHTML = `<div class="detras-txt"><p class="antetitulo">Quién hay detrás</p><h2 id="h-detras">Un equipo de agencia, para negocios de barrio.</h2>
-  <p class="detras-p">${E.texto}</p></div>
-  <figure class="detras-arte" aria-hidden="true"><picture>
-    <source srcset="img/detras/detras-quieto.svg" media="(prefers-reduced-motion: reduce)">
-    <img src="img/detras/detras.svg" width="600" height="470" alt="" loading="lazy" decoding="async">
-  </picture></figure>`;
+$('#detras-in').innerHTML = pintaDetras(E, '');
 /* La banda de la cita solo sale con una cita real, con negocio, barrio y permiso */
 if (Ct.real) $('#detras').insertAdjacentHTML('afterend', `<section class="sec sec-noche cita-banda" id="cita" aria-label="Lo que dice un cliente"><div class="env"><figure class="cita"><blockquote><p>«${Ct.t}»</p></blockquote><figcaption>${Ct.a}</figcaption></figure></div></section>`);
 
@@ -380,7 +329,7 @@ $('#contacto-in').innerHTML = `<h2 id="h-cont">¿Alguna duda?</h2><p class="quie
 const L = D.legal;
 $('#pie-in').innerHTML = `<div class="pie-a"><span class="logo pie-logo" data-logo="nombre">Plan Despegue</span>
   <p class="pie-frase">${D.marca.frase}</p><p class="copy">© 2026 Plan Despegue</p></div>
-  <nav class="pie-nav" aria-label="Pie"><p class="pie-t">La página</p><ul><li><a href="negocio-local/">Despegue Negocio Local</a></li><li><a href="#plan">Qué incluye</a></li><li><a href="#precios">Precios</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="apuntes/">Apuntes del Plan</a></li><li><a href="aplicar/">Despegue 50 %</a></li><li><a href="#contacto">Hablar con nosotros</a></li></ul></nav>
+  <nav class="pie-nav" aria-label="Pie"><p class="pie-t">La página</p><ul><li><a href="negocio-local/">Despegue Negocio Local</a></li><li><a href="#plan">Qué incluye</a></li><li><a href="#detras">Equipo</a></li><li><a href="#precios">Precios</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="apuntes/">Apuntes del Plan</a></li><li><a href="aplicar/">Despegue 50 %</a></li><li><a href="#contacto">Hablar con nosotros</a></li></ul></nav>
   <div class="pie-nav"><p class="pie-t">Datos y condiciones</p><ul>${L.enlaces.map(e => e.href ? `<li><a href="${e.href}">${e.t}</a></li>` : `<li><span class="enlace-hueco"${H(e.hueco)}>${e.t}</span></li>`).join('')}</ul></div>`;
 
 /* Logo pintado con la letra real: la P y la D de colores */
@@ -412,7 +361,7 @@ const cierra = () => { mb.setAttribute('aria-expanded', 'false'); document.body.
 mb.addEventListener('click', () => { const ab = mb.getAttribute('aria-expanded') !== 'true'; mb.setAttribute('aria-expanded', ab); document.body.classList.toggle('menu-abierto', ab); });
 nav.addEventListener('click', e => { if (e.target.closest('a')) cierra(); });
 /* sección activa en la barra al hacer scroll */
-const navSecs = ['plan', 'precios', 'preguntas'].map(id => [id, $('#' + id), nav.querySelector(`a[href="#${id}"]`)]).filter(x => x[1] && x[2]);
+const navSecs = ['plan', 'detras', 'precios', 'preguntas'].map(id => [id, $('#' + id), nav.querySelector(`a[href="#${id}"]`)]).filter(x => x[1] && x[2]);
 if (navSecs.length) {
   const act = () => {
     const y = scrollY + 140;

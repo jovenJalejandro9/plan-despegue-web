@@ -5,7 +5,7 @@
    Los dos se pintan en rosa, numerados, y bloquean ?limpio. */
 window.PD = {
   /* El nombre de la acción vive en una sola constante (DIRECCION §2: se valida en el panel) */
-  accion: { corto: 'Despegue Negocio Local', largo: 'Despegue Negocio Local', cierreISO: '2026-12-31T23:59:59+01:00' },
+  accion: { corto: 'Despegue Negocio Local', largo: 'Despegue Negocio Local', cierreISO: '2027-01-15T23:59:59+01:00' },
 
   /* La suscripción, junto a los niveles (nota 13 de Alex: el plan de soporte para que nunca te quedes atrás) */
   suscripcion: { nombre: 'Crecemos contigo', precio: '19,90', unidad: '€/mes', para: 'Tu presencia digital siempre al día.',
@@ -35,13 +35,13 @@ window.PD = {
     rellenoBarrios: 'Número real de barrios y municipios; tiene que cuadrar con los ejemplos del bloque 5',
     criterios: ['Es un negocio de aquí, no una cadena ni una franquicia.', 'Su web no está a su altura, o aún no tiene.', 'Trabajan menos de 10 personas.'],
     criteriosRelleno: 'Criterios reales de la Selección, con la nota y el número mínimo de reseñas (Alex; estudio de Aplicar al 50 %)',
-    cierre: '31 de diciembre de 2026',
-    cierreHueco: 'Fecha de cierre de la Selección (31-dic-2026; ninguna propuesta vence después) (PENDIENTES 18)',
+    cierre: '15 de enero de 2027',  /* Alex, 21-dic: Tres Cantos se alarga del 31 de diciembre al 15 de enero */
+    cierreHueco: 'Fecha de cierre de la Selección (15-ene-2027; ninguna propuesta vence después) (PENDIENTES 18)',
     condicionesHueco: '',
     /* Quien ya tiene su propuesta pero no llega desde ella (sin ?desde=propuesta) */
     yaTengo: 'Ábrela desde el enlace o el código QR que venía con ella. Si no lo encuentras, escríbenos por WhatsApp o correo y te la volvemos a enviar.',
     /* Qué es «tu propuesta» y cómo se eligió: dos líneas cada uno, en una lista (ronda 3) */
-    propuesta: 'Lo del plan Pista, ya hecho: tu estudio, tu imagen puesta a punto y tu web. Con su precio y su fecha por escrito.',
+    propuesta: 'Tu web de primer nivel, ya hecha. Con su precio y su fecha por escrito.',   /* Negocio Local es solo su web (Alex, 21-dic) */
     propuestaHueco: '',
     elegidos: 'Los hemos elegido nosotros, según unos requisitos: son negocios de aquí, su web no está a su altura y trabajan menos de 10 personas.',
     /* Bajo «Si te ha llegado tu propuesta…»: que la página no parezca un anzuelo para venderle un nivel */
@@ -197,8 +197,19 @@ window.PD = {
   },
 
   /* 7 · Quién hay detrás */
+  /* «Qué recibes» en Negocio Local (Alex, 21-dic): todo es para su web; estos son los trabajos que hay detrás de ella */
+  /* «Qué recibes» en Negocio Local (Alex, 21-dic): todo es para su web; los trabajos que hay detrás, con el ejemplo de Peine de Olivo. Mínimo texto: solo títulos */
+  recibes: {
+    titulo: 'Qué recibes',
+    texto: 'Una web de primer nivel. Para hacerla, antes trabajamos tu negocio como lo haría una gran agencia.',
+    items: [
+      { id: 'estudio', c: 'agua', t: 'Estudio de clientes y competencia', vivo: true },   /* la ficha viva de la portada (estudio-vivo.js) */
+      { id: 'manual', c: 'amar', t: 'Manual de diseño', img: [['img/olivo/marca-olivo.webp', 'Lámina de marca de Peine de Olivo: logotipo, colores, letras y el rótulo de la fachada']] },
+      { id: 'material', c: 'rosa', t: 'Tu material, mejorado', img: [['estudio-muestra/img/ad/fachada-antes.webp', 'La foto de la fachada de Peine de Olivo, antes'], ['estudio-muestra/img/ad/fachada-despues.webp', 'La misma foto, mejorada: sin los objetos que sobraban']] },
+      { id: 'web', c: 'azul', t: 'Tu web', web: true },   /* la web de ejemplo con sus vídeos: la misma pieza que la portada (piezasImg.web) */
+    ] },
   equipo: {
-    texto: 'Mucha experiencia en grandes proyectos para grandes marcas. Ahora nos dedicamos a que los negocios de barrio estén a su altura.',
+    texto: '',  /* 21-dic, Alex: fuera «Mucha experiencia en grandes proyectos…». Pendiente de elegir el texto nuevo */
     oficio: 'Hemos hecho webs, fichas, carteles y campañas para [tipo de marcas o sectores, con ejemplos que se puedan comprobar].',
     oficioHueco: 'Para quién se ha trabajado: tipo de marcas o sectores, sin caras pero comprobable (Alex; va con la firma, PENDIENTES 22)',
     firma: '— [Nombre de pila], [papel en Plan Despegue]',
@@ -212,6 +223,9 @@ window.PD = {
       { n: '[N]', t: 'negocios preparados cada mes', hueco: 'Ritmo real: cuántos negocios preparamos al mes (PENDIENTES 22)' },
       { n: 'Tres Cantos', t: 'desde donde trabajamos' },
     ],
+    /* Las caras del equipo (21-dic, elegidas por Alex en negocio/marca/carmen/elegir). Son retratos generados: la nota lo dice. Marta es la cara del WhatsApp */
+    personas: ['Marta', 'Pablo', 'Silvia', 'Paco', 'Natalia', 'Pilar', 'Alex', 'Sara'],  /* orden mezclado: chicos y chicas, y una persona mayor en cada fila de 4 (Alex, 21-dic) */  /* Alex: la foto que era «Raúl» (Alex, 21-dic: uno de los chicos se llama Alex) */
+    personasNota: '',  /* 21-dic, Alex: fuera la nota de debajo */
     legal: 'Plan Despegue · Tres Cantos (Madrid).',
     legalHueco: '',
   },
@@ -232,7 +246,7 @@ window.PD = {
   /* 9 · Contacto (WhatsApp o correo; nunca llamadas telefónicas) */
   contacto: {
     whatsapp: '34747004805', telefono: '', telVisible: '',
-    quien: 'Te contesta al momento nuestro asistente automático y, cuando hace falta, una persona del equipo.',
+    quien: 'Escríbenos por WhatsApp o por correo.',   /* sin prometer respuesta al momento: no es cierto (Alex, 21-dic) */
     quienHueco: '',
     waHueco: '', correo: 'equipo@plandespegue.com',
     telHueco: '',

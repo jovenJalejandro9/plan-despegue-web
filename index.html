@@ -25,20 +25,20 @@
 <script>/* el invitado se reconoce antes de pintar, para que nada salte */
 (function(){var q=new URLSearchParams(location.search);if(q.get('desde')==='propuesta'||/\/propuesta\//.test(document.referrer))document.documentElement.className+=' invitado';})();</script>
 <link rel="preload" href="fuentes/google-sans-flex-latin-718756.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fuentes/sans.css?v=1797624700">
-<link rel="stylesheet" href="estilos.css?v=1797624700">
-<link rel="stylesheet" href="mapa-pruebas/comun/base.css?v=1797624700">
-<link rel="stylesheet" href="mapa-pruebas/comun/grande.css?v=1797624700">
-<link rel="stylesheet" href="mapa-pruebas/comun/r4.css?v=1797624700">
-<link rel="stylesheet" href="mapa-pruebas/n/n.css?v=1797624700">
-<link rel="stylesheet" href="sub.css?v=1797624700">
-<link rel="stylesheet" href="apuntes/apuntes.css?v=1797624700">
-<link rel="stylesheet" href="wa.css?v=1797624700">
-<link rel="stylesheet" href="nl.css?v=1797624700">
-<link rel="stylesheet" href="como.css?v=1797624700">
-<link rel="stylesheet" href="proceso.css?v=1797624700">
-<link rel="stylesheet" href="recorrido.css?v=1797624700">
-<script src="/medir.js?v=1797624700" defer></script>
+<link rel="stylesheet" href="fuentes/sans.css?v=1797873778">
+<link rel="stylesheet" href="estilos.css?v=1797873778">
+<link rel="stylesheet" href="mapa-pruebas/comun/base.css?v=1797873778">
+<link rel="stylesheet" href="mapa-pruebas/comun/grande.css?v=1797873778">
+<link rel="stylesheet" href="mapa-pruebas/comun/r4.css?v=1797873778">
+<link rel="stylesheet" href="mapa-pruebas/n/n.css?v=1797873778">
+<link rel="stylesheet" href="sub.css?v=1797873778">
+<link rel="stylesheet" href="apuntes/apuntes.css?v=1797873778">
+<link rel="stylesheet" href="wa.css?v=1797873778">
+<link rel="stylesheet" href="nl.css?v=1797873778">
+<link rel="stylesheet" href="como.css?v=1797873778">
+<link rel="stylesheet" href="proceso.css?v=1797873778">
+<link rel="stylesheet" href="recorrido.css?v=1797873778">
+<script src="/medir.js?v=1797873778" defer></script>
 </head>
 <body class="op-n n-hecho n-logo">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -52,6 +52,7 @@
     <a href="#contenido" class="marca" aria-label="Plan Despegue, inicio"><span class="logo" data-logo="nombre">Plan Despegue</span></a>
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#plan">Qué incluye</a>
+      <a href="#detras">Equipo</a>
       <a href="#precios">Precios</a>
       <a href="#preguntas">Preguntas</a>
       <a href="apuntes/">Apuntes</a>
@@ -101,8 +102,8 @@
 <section class="sec nlb" id="despegue" aria-labelledby="h-sel">
   <div class="env nl-in">
     <p class="antetitulo ante-plan nl-pas"><a href="negocio-local/"><span class="ante-d ante-dl" data-logo="d" aria-hidden="true"></span><span><b>Despegue Negocio Local</b></span></a></p>
-    <h2 id="h-sel">En <span data-mes>diciembre</span>, le toca a <span class="grad-mun" data-municipio>Tres Cantos</span>.</h2>
-    <p class="nl-sub">Cada mes elegimos los negocios con más potencial de uno o dos municipios. Imagen y web de gran agencia, a <strong>precio de coste</strong>.</p>
+    <h2 id="h-sel">Hasta el <span data-hasta>15 de enero</span>, le toca a <span class="grad-mun" data-municipio>Tres Cantos</span>.</h2>
+    <p class="nl-sub">Cada mes elegimos los negocios con más potencial de uno o dos municipios. Una web de primer nivel, a <strong>precio de coste</strong>.</p>
     <div class="nl-vivo">
       <div class="nl-vivo-cab">
         <p class="nl-c"><i class="nl-dot" aria-hidden="true"></i><span><b><span data-hechos>32</span> de <span data-total>85</span></b> negocios de <span data-municipio>Tres Cantos</span></span></p>
@@ -308,6 +309,12 @@
   </div>
 </section>
 
+<!-- 7 · Quién hay detrás: antes de los precios (Alex, 21-dic) -->
+<section class="sec" id="detras" aria-labelledby="h-detras">
+  <div class="env detras detras-fila" id="detras-in"></div>
+</section>
+<!-- La banda de la cita solo sale con una cita real (PENDIENTES 11 y 25): app.js la crea -->
+
 <!-- 6 · Precios -->
 <section class="sec sec-gris" id="precios" aria-labelledby="h-precios">
   <div class="env">
@@ -371,11 +378,6 @@
   </div>
 </section>
 
-<!-- 7 · Quién hay detrás -->
-<section class="sec" id="detras" aria-labelledby="h-detras">
-  <div class="env detras con-arte" id="detras-in"></div>
-</section>
-<!-- La banda de la cita solo sale con una cita real (PENDIENTES 11 y 25): app.js la crea -->
 
 <!-- 7b · Apuntes del Plan -->
 <section class="sec sec-gris apuntes-landing" id="apuntes" aria-labelledby="h-apuntes">
@@ -424,18 +426,20 @@
 
 <a class="fijo solo-i" id="fijo-i" href="#portada" data-volver>Volver a mi web</a>
 
-<script src="contenido.js?v=1797624700"></script>
-<script src="letras.js?v=1797624700"></script>
-<script src="app.js?v=1797624700"></script>
-<script src="proceso.js?v=1797624700" defer></script>
-<script src="recorrido.js?v=1797624700" defer></script>
+<script src="contenido.js?v=1797873778"></script>
+<script src="equipo.js?v=1797873778"></script>
+<script src="estudio-vivo.js?v=1797873778"></script>
+<script src="letras.js?v=1797873778"></script>
+<script src="app.js?v=1797873778"></script>
+<script src="proceso.js?v=1797873778" defer></script>
+<script src="recorrido.js?v=1797873778" defer></script>
 <script>window.MP_RAIZ = "mapa-pruebas/"; window.MP_EN_WEB = true;</script>
-<script src="mapa-pruebas/comun/base.js?v=1797624700"></script>
-<script src="mapa-pruebas/comun/piezas.js?v=1797624700"></script>
-<script src="mapa-pruebas/comun/r4.js?v=1797624700"></script>
-<script src="mapa-pruebas/comun/olas.js?v=1797624700" defer></script>
-<script src="mapa-pruebas/comun/estelas.js?v=1797624700" defer></script>
-<script src="mapa-pruebas/n/n.js?v=1797624700" defer></script>
-<script src="nl.js?v=1797624700" defer></script>
+<script src="mapa-pruebas/comun/base.js?v=1797873778"></script>
+<script src="mapa-pruebas/comun/piezas.js?v=1797873778"></script>
+<script src="mapa-pruebas/comun/r4.js?v=1797873778"></script>
+<script src="mapa-pruebas/comun/olas.js?v=1797873778" defer></script>
+<script src="mapa-pruebas/comun/estelas.js?v=1797873778" defer></script>
+<script src="mapa-pruebas/n/n.js?v=1797873778" defer></script>
+<script src="nl.js?v=1797873778" defer></script>
 </body>
 </html>

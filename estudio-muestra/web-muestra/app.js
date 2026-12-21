@@ -53,18 +53,32 @@
       while (pista.scrollLeft <= 0) pista.scrollLeft += ancho;
       while (pista.scrollLeft >= ancho * 2) pista.scrollLeft -= ancho;
     };
-    let raf = 0, ultimo = 0, encima = false, enfocado = false, tocando = false, temporizador = null;
-    const para = () => { if (raf) cancelAnimationFrame(raf); raf = 0; ultimo = 0; pista.classList.remove('auto'); };
+    let raf = 0, ultimo = 0, pos = null, encima = false, enfocado = false, tocando = false, temporizador = null, encaja = 0;
+    /* Al pararse, primero se desliza hasta la foto más cercana y solo entonces vuelve el encaje (scroll-snap):
+       si el encaje vuelve con el carrusel a medias, el navegador recoloca las fotos de golpe, en un fotograma (21-dic) */
+    const cercana = () => { const L = pista.getBoundingClientRect().left; let d = 0, m = 1e9;
+      pista.querySelectorAll('.look').forEach(c => { const x = c.getBoundingClientRect().left - L; if (Math.abs(x) < m) { m = Math.abs(x); d = x; } }); return d; };
+    const para = (alinea = true) => {
+      if (raf) cancelAnimationFrame(raf); raf = 0; ultimo = 0; pos = null; clearTimeout(encaja);
+      const d = alinea ? cercana() : 0;
+      if (Math.abs(d) < 1 || quieto) { pista.classList.remove('auto'); return; }
+      pista.scrollBy({ left: d, behavior: 'smooth' });
+      encaja = setTimeout(() => { if (!raf) pista.classList.remove('auto'); }, 520);
+    };
+    /* La posición se lleva en decimales: sumar 0,3 px por fotograma a scrollLeft lo redondeaba a cero y no avanzaba nunca */
     const anima = ahora => {
       if (!raf) return;
       const delta = Math.min(40, ahora - (ultimo || ahora)); ultimo = ahora;
-      pista.scrollLeft -= delta * .008;
-      normaliza();
+      if (pos === null) pos = pista.scrollLeft;
+      const ancho = ciclo();
+      pos -= delta * .008;
+      if (ancho) { if (pos <= 0) pos += ancho; if (pos >= ancho * 2) pos -= ancho; }
+      pista.scrollLeft = pos;
       raf = requestAnimationFrame(anima);
     };
-    const arranca = () => { if (quieto || encima || enfocado || tocando || raf) return; pista.classList.add('auto'); raf = requestAnimationFrame(anima); };
+    const arranca = () => { if (quieto || encima || enfocado || tocando || raf) return; clearTimeout(encaja); pista.classList.add('auto'); raf = requestAnimationFrame(anima); };
     const refresca = () => { if (quieto || encima || enfocado || tocando) para(); else arranca(); };
-    const pausaTemporal = () => { tocando = true; para(); clearTimeout(temporizador); temporizador = setTimeout(() => { tocando = false; refresca(); }, 1800); };
+    const pausaTemporal = () => { tocando = true; para(false); clearTimeout(temporizador); temporizador = setTimeout(() => { tocando = false; refresca(); }, 1800); };
     const mueve = dir => { pausaTemporal(); if (dir < 0 && pista.scrollLeft < 2) pista.scrollLeft = Math.max(0, ciclo() - 2); pista.scrollBy({ left: dir * paso() * (innerWidth >= 1024 ? 2 : 1), behavior: quieto ? 'auto' : 'smooth' }); };
     fl.forEach(b => b.addEventListener('click', () => mueve(+b.dataset.dir)));
     pista.addEventListener('keydown', e => {
@@ -85,7 +99,7 @@
     pista.addEventListener('mouseleave', () => { encima = false; refresca(); });
     pista.addEventListener('focusin', () => { enfocado = true; refresca(); });
     pista.addEventListener('focusout', e => { if (!pista.contains(e.relatedTarget)) { enfocado = false; refresca(); } });
-    pista.addEventListener('pointerdown', () => { tocando = true; para(); });
+    pista.addEventListener('pointerdown', () => { tocando = true; para(false); });
     pista.addEventListener('pointerup', () => { tocando = false; refresca(); });
     pista.addEventListener('pointercancel', () => { tocando = false; refresca(); });
     document.addEventListener('visibilitychange', () => { if (document.hidden) para(); else refresca(); });

@@ -80,7 +80,7 @@
     ultimoFoco = document.activeElement;
     velo = document.createElement('div'); velo.className = 'wa-velo'; velo.addEventListener('click', cierra);
     panel = document.createElement('div'); panel.className = 'wa-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-label', 'Escribir a Plan Despegue por WhatsApp');
-    panel.innerHTML = '<div class="wa-cab"><span class="wa-ava">' + ICONO + '</span><span class="wa-quien"><b>Plan Despegue</b><small><i aria-hidden="true"></i>Contesta al momento</small></span>' +
+    panel.innerHTML = '<div class="wa-cab"><span class="wa-ava">' + ICONO + '</span><span class="wa-quien"><b>Plan Despegue</b><small><i aria-hidden="true"></i>Escríbenos por WhatsApp</small></span>' +
       '<button class="wa-cerrar" type="button" aria-label="Cerrar">' + CRUZ + '</button></div>';
     panel.appendChild(formulario(!enNL));
     panel.querySelector('.wa-cerrar').addEventListener('click', cierra);

@@ -5,8 +5,8 @@
     ['despegue', 'Despegue Negocio Local'],
     ['proceso', 'Tú no haces nada.'],
     ['plan', 'Qué incluye'],
-    ['precios', 'Precios'],
     ['detras', 'Quién hay detrás'],
+    ['precios', 'Precios'],
     ['apuntes', 'Apuntes del Plan'],
     ['preguntas', 'Preguntas']
   ];
